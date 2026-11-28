@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.5.14 — 21.11.2026
+
+Suche per Fernbedienung, QR-Eingabe.
+
+- **0.5.14**: Suche — Bildschirmtastatur nur noch auf GRUEN (vorher sprang die
+  Tastatur bei jedem Zeichen auf); im Line-Eingeben zwei QR-Codes mit
+  Beschriftung.
+- **0.5.13**: QR-Codes (Handy-Eingabe) sind beschriftet — einer für LAN, einer
+  fuer VPN, damit klar ist, welcher im WLAN funktioniert.
+- **0.5.12**: QR-Code und Handy-Eingabe auch beim Line-Eingeben (bisher nur im
+  Unlock-Screen) — Line lokal eintippen oder per Handy-Formular senden.
+- **0.5.11**: Suche filtert auch Filme und Serien nach den eingeblendeten
+  Gruppen (vorher nur Live-TV).
+- **0.5.10**: Suche stuerzt beim Oeffnen nicht mehr ab.
+- **0.5.9**: Suche per Fernbedienung, nur innerhalb der eingeblendeten Gruppen.
+- **0.5.7**: ROT/GRUEN verschiebt sichtbar — innerhalb der Sektion.
+- **0.5.6**: Cursor bleibt an der POSITION, nicht am Gruppennamen.
+- **0.5.5**: Gruppenverwaltung — alle aus, einzeln zurueck, Cursor bleibt
+  stehen.
+- Zwischenversionen **0.5.0–0.5.4** waren Zwischenbauten derselben Linie
+  (Gruppenverwaltung, Suche) ohne eigene Commits.
+
+## 0.4.3 – 0.4.7 — 21.11.2026
+
+- **0.4.7**: zwei QR-Codes auf dem Unlock-Screen — einer fuer LAN, einer fuer
+  VPN.
+- **0.4.5/0.4.6**: Handy-Eingabe zeigt LAN- und VPN-Adresse; EPG bleibt im
+  Klartext-Weg erhalten (`epg_url` fehlte im Config-Zweig).
+- **0.4.4**: Handy-Eingabe zeigte auf die VPN-Adresse statt ins LAN
+  (`lan_ip()` laeuft jetzt ueber die echte LAN-Schnittstelle, nicht ueber die
+  Route zu 8.8.8.8).
+- **0.4.3**: Unlock-Screen entsperrt nicht mehr bei jedem Tastendruck (PBKDF2
+  310k lief pro Zeichen und blockierte die Fernbedienung) — nur noch GRUEN oder
+  Handy-Weg.
+
 ## 0.4.2 — 29.10.2026
 
 **Netzwerk-Merkmale vollständig im Fingerprint.** Bisher zählte nur die erste
