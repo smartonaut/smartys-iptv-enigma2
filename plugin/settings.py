@@ -64,6 +64,7 @@ class SettingsScreen(Screen):
         ("rec", None)     — Aufnahmeverzeichnis waehlen
         ("sort", None)    — Sortierung durchschalten
         ("hidden", None)  — ausgeblendete Gruppen zuruecksetzen
+        ("cache", None)   — EPG-/Logo-Cache verwerfen und neu laden
         """
         entries = []
         for key, label in OPTIONS:
@@ -95,6 +96,9 @@ class SettingsScreen(Screen):
             entries.append((
                 "Ausgeblendete Gruppen:  keine", ("hidden", None)))
 
+        entries.append((
+            "Cache & Logos leeren  (EPG/Daten neu laden)", ("cache", None)))
+
         self["list"].setList(entries)
 
     def _fmt(self, label, val):
@@ -114,6 +118,9 @@ class SettingsScreen(Screen):
             return
         if art == "hidden":
             self._zeige_versteckte()
+            return
+        if art == "cache":
+            self._cache_leeren()
             return
 
         val = bool(self.cfg.get(key, False))
@@ -136,6 +143,15 @@ class SettingsScreen(Screen):
                   "Jetzt neu laden?") % ziel,
                 MessageBox.TYPE_YESNO,
             )
+
+    def _cache_leeren(self):
+        """EPG und Logos verwerfen; die gespeicherte Line bleibt unveraendert."""
+        from . import epgbackup, picon
+        epgbackup.clear_cache()
+        picon.clear_cache()
+        epgbackup.ensure_loaded()
+        self["status"].setText(
+            _("EPG- und Logo-Cache gelöscht. EPG wird neu geladen."))
 
     def _waehle_verzeichnis(self):
         """Oeffnet den Ordner-Browser und uebernimmt die Auswahl."""

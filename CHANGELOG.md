@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.16 — 06.12.2026
+
+- **Infobar wie webOS/Tizen:** halbtransparentes dunkelblaues OSD über die
+  volle Bildschirmbreite, Senderlogo links, Uhrzeit/Auflösung rechts, EPG und
+  goldener Fortschrittsbalken; Auto-Hide nach 5 Sekunden.
+- **EPG-Backup-Kette:** Provider-EPG → `panel.smartys.tech/epg/DE.xml` →
+  Rytec. Das Panel-XML wird gestreamt geparst, ohne die große Datei im RAM zu
+  halten. Vorhandener 24-h-Cache bleibt erhalten.
+- **Cache leeren:** neuer Einstellungspunkt „Cache & Logos leeren“ löscht
+  ausschließlich EPG-/Logo-Cache und lädt das EPG neu. Line, Player-ID,
+  Favoriten und Aufnahmen bleiben unverändert.
+
+## 0.5.15 — 05.12.2026
+
+- **Kanalnamen-Bereinigung (`clean_display_title`):**
+  Entfernt führende internationale Länder-Tags und Kürzel (`[DE]`, `|TR|`, `DE -`, `UK :`, etc.)
+  in der Kanalliste und im Infobar-Player, sodass die Namen sauber und einheitlich dargestellt werden.
+- **Infobar-Timer:**
+  Auto-Hide der Infobar beim Umschalten/Einblenden einheitlich auf 5 Sekunden gesetzt.
+
 ## 0.5.14 — 21.11.2026
 
 Suche per Fernbedienung, QR-Eingabe.

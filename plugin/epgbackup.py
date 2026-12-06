@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Freies EPG als Fallback (Rytec) fuer Kanaele ohne Provider-EPG.
+"""Freies EPG als Fallback fuer Kanaele ohne Provider-EPG.
 
 Backup-Kette im Player:
   1. Provider: short_epg (Xtream-API)
-  2. Provider: xmltv.php
+  2. Eigenes Panel: panel.smartys.tech/epg/DE.xml
   3. Rytec (epg.vuplus-community.net) -- diese Datei
 
 Download + Parse laufen im Hintergrund-Thread, der Index wird als JSON
@@ -76,6 +76,7 @@ def setze_laender(laender):
 
 CACHE_FILE = "/etc/enigma2/smartysiptv_epg.json"
 CACHE_TTL = 24 * 3600
+PANEL_EPG_URL = "https://panel.smartys.tech/epg/DE.xml"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 Chrome/145.0.0.0 Safari/537.36")
 
@@ -88,6 +89,20 @@ _loading = False
 _lock = threading.Lock()
 
 
+def clean_display_title(t):
+    """Bereinigt fuehrende Laender-Praefixe und Tags fuer die Bildschirmanzeige."""
+    if not t:
+        return ""
+    s = str(t).strip()
+    prev = ""
+    while prev != s:
+        prev = s
+        s = re.sub(r"^(?:\[[^\]]{1,10}\]|\([^\)]{1,10}\)|\|[^\|]{1,10}\|)\s*", "", s, flags=re.IGNORECASE)
+        s = re.sub(r"^[A-Za-z]{2,4}\s*[-:|/•~]\s*", "", s)
+        s = re.sub(r"^[A-Za-z]{2}-(?!([A-Za-z]{3,}\b))", "", s)
+    return s.strip() or t
+
+
 def normalize(name):
     """Normalisiert einen Kanalnamen fuer das Matching.
 
@@ -96,7 +111,7 @@ def normalize(name):
     """
     if not name:
         return ""
-    s = name.lower()
+    s = clean_display_title(name).lower()
     for a, b in (("ä", "a"), ("ö", "o"), ("ü", "u"), ("ß", "ss")):
         s = s.replace(a, b)
     s = re.sub(r"[^a-z0-9 ]", " ", s)
@@ -121,7 +136,7 @@ def _parse_ts(text):
 
 
 def _parse_xz_stream(stream):
-    """Parst eine geoeffnete .xz-XMLTV-Datei in den Index."""
+    """Parst einen geoeffneten XMLTV-Stream (xz-dekomprimiert oder HTTP)."""
     if ET is None:
         return {}
     result = {}
@@ -157,6 +172,24 @@ def _quellen():
             if url not in urls:      # NL deckt auch BE ab — nicht doppelt laden
                 urls.append(url)
     return urls
+
+
+def _download_panel():
+    """Laedt das freie Panel-EPG und parst den XMLTV-Stream direkt.
+
+    Kein Zwischenspeichern der grossen XML-Datei: ET.iterparse liest aus der
+    HTTP-Antwort und haelt nur die kompakten Sendungs-Tupel im Speicher.
+    """
+    if ET is None:
+        return {}
+    try:
+        req = urllib.request.Request(PANEL_EPG_URL, headers={"User-Agent": UA})
+        # Fuer das eigene Panel bleibt die TLS-Zertifikatspruefung aktiv.
+        with urllib.request.urlopen(req, timeout=45) as response:
+            return _parse_xz_stream(response)
+    except Exception as e:
+        print("[SmartysIPTV] Panel-EPG fehlgeschlagen: %r" % e)
+        return {}
 
 
 def _download_and_parse(path):
@@ -207,7 +240,10 @@ def _worker():
                 _ready = True
                 _loading = False
             return
-        merged = _download_and_parse(CACHE_FILE)
+        # Erst das eigene Panel (auf unsere Sender abgeglichen), danach Rytec.
+        merged = _download_panel()
+        if not merged:
+            merged = _download_and_parse(CACHE_FILE)
         if merged:
             with _lock:
                 _index = merged
@@ -241,6 +277,19 @@ def _load_cache():
         return True
     except Exception:
         return False
+
+
+def clear_cache():
+    """Verwirft EPG-RAM-Index und Cache-Datei, ohne die Line anzufassen."""
+    global _index, _ready
+    with _lock:
+        _index = {}
+        _ready = False
+    for path in (CACHE_FILE, CACHE_FILE + ".tmp"):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
 
 
 def ready():

@@ -220,6 +220,8 @@ class LiveListScreen(BaseListScreen):
         eintraege = []
         for s in echte:
             name = s.get("name", "?")
+            from .epgbackup import clean_display_title
+            name = clean_display_title(name)
             if str(s.get("stream_id")) in favs:
                 # Kein Emoji: die Box rendert sie als leeres Kaestchen.
                 name = "* " + name
@@ -280,7 +282,9 @@ class LiveListScreen(BaseListScreen):
 
     def _open_player(self, url, name="", stream_id=None, stream_icon=None):
         """Vollbild: StreamPlayer-Screen öffnen (rendert das Video + EPG)."""
-        vlc_player.open_player(self.session, url, name=name,
+        from .epgbackup import clean_display_title
+        sauberer_name = clean_display_title(name)
+        vlc_player.open_player(self.session, url, name=sauberer_name,
                                stream_id=stream_id, api=self.api,
                                stream_icon=stream_icon)
 

@@ -72,16 +72,17 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         self._ts_end_timer = None
 
         w, h = theme.osd_size()
-        # Transparenter Vollbild-Skin + Infobar unten (Android-Stil: linksbündiges
-        # Panel mit Abstand, 40% alpha Dunkelblau #660b0e14, abgerundete Optik).
+        # Transparenter Vollbild-Skin + Infobar unten ueber die volle Breite.
+        # Wie webOS/Tizen: dunkelblau, halbtransparent, Logo links und 5 s
+        # Auto-Hide. Alle Koordinaten skalieren ueber theme mit der OSD-Aufloesung.
         self.skin = (
             '<screen name="SmartysStreamPlayer" position="0,0" '
             'size="%d,%d" backgroundColor="transparent" flags="wfNoBorder">'
             '<widget name="actions" position="0,0" size="1,1" '
             'transparent="1" zPosition="0"/>'
-            # --- Infobar (unten links) ---
-            '<widget name="infobar_bg" position="%d,%d" '
-            'size="%d,%d" backgroundColor="#660b0e14" zPosition="3"/>'
+            # --- Infobar (unten, volle Breite) ---
+            '<widget name="infobar_bg" position="0,%d" '
+            'size="%d,%d" backgroundColor="#a0141c30" zPosition="3"/>'
             # Picon (Programm-Logo)
             '<widget name="logo" position="%d,%d" size="%d,%d" '
             'alphatest="blend" zPosition="4"/>'
@@ -111,35 +112,34 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             'halign="left" valign="center" noWrap="1" zPosition="4"/>'
             '</screen>' % (
                 w, h,
-                # Infobar-Hintergrund: unten links, Android-Stil
-                theme.scale(20), theme.scale_y(580), theme.scale(800),
-                theme.scale_y(140),
+                # Infobar-Hintergrund: unten, volle OSD-Breite
+                theme.scale_y(580), w, theme.scale_y(140),
                 # logo (Picon)
                 theme.scale(36), theme.scale_y(594), theme.scale(56),
                 theme.scale_y(56),
-                # nowchannel (Sendername)
-                theme.scale(104), theme.scale_y(592), theme.scale(400),
+                # nowchannel (Sendername, bis vor die Uhr)
+                theme.scale(104), theme.scale_y(592), w - theme.scale(328),
                 theme.scale_y(28), theme.font(23),
-                # nowtime (Uhrzeit, rechts)
-                theme.scale(660), theme.scale_y(592), theme.scale(144),
+                # nowtime (Uhrzeit, am rechten Bildrand)
+                w - theme.scale(180), theme.scale_y(592), theme.scale(144),
                 theme.scale_y(28), theme.font(21),
                 # recbadge (Aufnahme-Laufanzeige)
                 theme.scale(104), theme.scale_y(622), theme.scale(220),
                 theme.scale_y(20), theme.font(14),
                 # videoinfo (Auflösung, rechts)
-                theme.scale(660), theme.scale_y(622), theme.scale(144),
+                w - theme.scale(180), theme.scale_y(622), theme.scale(144),
                 theme.scale_y(20), theme.font(14),
                 # nowtitle (EPG jetzt, mit Zeiten)
-                theme.scale(104), theme.scale_y(646), theme.scale(700),
+                theme.scale(104), theme.scale_y(646), w - theme.scale(140),
                 theme.scale_y(28), theme.font(18),
                 # nexttitle (EPG danach)
-                theme.scale(104), theme.scale_y(674), theme.scale(700),
+                theme.scale(104), theme.scale_y(674), w - theme.scale(140),
                 theme.scale_y(20), theme.font(15),
-                # progress (dünner goldener Balken)
-                theme.scale(36), theme.scale_y(694), theme.scale(760),
+                # progress (dünner goldener Balken ueber die ganze Breite)
+                theme.scale(36), theme.scale_y(694), w - theme.scale(72),
                 theme.scale_y(4),
                 # help (Tastenerklärung, ganz unten)
-                theme.scale(20), theme.scale_y(704), theme.scale(800),
+                theme.scale(36), theme.scale_y(704), w - theme.scale(72),
                 theme.scale_y(14), theme.font(13),
             )
         )
@@ -496,7 +496,8 @@ class StreamPlayerScreen(InfoBarBase, Screen):
     def _show_infobar(self):
         self._infobar_visible = True
         for w in ("nowchannel", "nowtitle", "nowtime", "videoinfo",
-                  "recbadge", "nexttitle", "progress", "help", "infobar_bg"):
+                  "recbadge", "nexttitle", "progress", "help", "infobar_bg",
+                  "logo"):
             try:
                 self[w].show()
             except Exception:
@@ -504,7 +505,7 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         self._refresh_recbadge()
         self._refresh_clock()
         self._progress_timer.start(30000, False)
-        self._hide_timer.start(6000, True)
+        self._hide_timer.start(5000, True)
 
     def _hide_infobar(self):
         self._infobar_visible = False

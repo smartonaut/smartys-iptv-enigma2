@@ -129,6 +129,24 @@ def _worker_loop():
             pass
 
 
+def clear_cache():
+    """Loescht nur die Logo-Dateien; Lines und Einstellungen bleiben."""
+    global _queue, _failed
+    with _lock:
+        _queue = []
+        _failed = set()
+    try:
+        for name in os.listdir(CACHE_DIR):
+            path = os.path.join(CACHE_DIR, name)
+            if os.path.isfile(path):
+                try:
+                    os.remove(path)
+                except OSError:
+                    pass
+    except OSError:
+        pass
+
+
 def request(icon_url, stream_id):
     """Fordert das Laden eines Logos an (asynchron, nicht blockierend)."""
     global _worker
