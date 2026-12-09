@@ -8,6 +8,8 @@ ohne zusätzliche Python-Pakete läuft.
 """
 
 import json
+import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -34,6 +36,13 @@ USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
 
 class ApiError(Exception):
     pass
+
+
+# 0.5.19: Last-Good-Liste — das Reseller-Backend antwortet manchmal mit Gate-/
+# Database-Error. Jede einmal sauber geladene Liste wird hier dauerhaft
+# abgelegt (je Line-Account getrennt) und beim nächsten Backend-Fehler
+# genutzt, damit die App ohne Netz-Zauberei nutzbar bleibt.
+LIST_CACHE_PATH = "/etc/enigma2/.smartysiptv-listcache.json"
 
 
 class Credentials(object):
@@ -122,6 +131,45 @@ class XtreamApi(object):
             raise ApiError("Line nicht erreichbar — prüfe Internet oder Server")
         except Exception as e:
             raise ApiError(str(e))
+
+    # ---- Last-Good-Liste (0.5.19) ----
+    def _list_cache_all(self):
+        try:
+            with open(LIST_CACHE_PATH, "r") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+
+    def list_cache_get(self, key, sub=None):
+        """Letzte gute Listen-Antwort (Last-Good-Cache) oder None."""
+        entry = self._list_cache_all().get(self.creds.user)
+        if not isinstance(entry, dict):
+            return None
+        if sub is None:
+            v = entry.get(key)
+            return v if isinstance(v, list) and v else None
+        m = entry.get(key)
+        if isinstance(m, dict):
+            v = m.get(str(sub))
+            return v if isinstance(v, list) and v else None
+        return None
+
+    def list_cache_put(self, key, data, sub=None):
+        """Gute Listen-Antwort dauerhaft speichern (Last-Good-Cache)."""
+        all_ = self._list_cache_all()
+        entry = all_.setdefault(self.creds.user, {})
+        if sub is None:
+            entry[key] = data
+        else:
+            entry.setdefault(key, {})[str(sub)] = data
+        entry["saved_at"] = time.strftime("%Y-%m-%d %H:%M")
+        try:
+            tmp = LIST_CACHE_PATH + ".tmp"
+            with open(tmp, "w") as f:
+                json.dump(all_, f)
+            os.replace(tmp, LIST_CACHE_PATH)
+        except Exception:
+            pass
 
     # ---- Auth ----
     def auth(self):

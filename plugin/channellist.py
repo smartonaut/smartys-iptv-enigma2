@@ -193,7 +193,26 @@ class LiveListScreen(BaseListScreen):
                 pass
 
     def _fetch(self):
-        streams = self.api.live_streams(self.category_id)
+        # 0.5.19: Live-Laden mit Last-Good-Fallback (pro Kategorie).
+        err = None
+        streams = None
+        try:
+            streams = self.api.live_streams(self.category_id)
+        except Exception as e:
+            err = str(e)
+        if err is None and isinstance(streams, list) and streams:
+            self.api.list_cache_put("live_streams", streams, self.category_id)
+        else:
+            streams = self.api.list_cache_get("live_streams", self.category_id)
+            if streams:
+                self["status"].setText(
+                    _("Backend blockt — Senderliste aus lokalem Speicher (%s)")
+                    % self.api._list_cache_all().get(self.api.creds.user, {}).get(
+                        "saved_at", "?"))
+            else:
+                self["list"].setList([(
+                    _("Fehler: %s") % (err or _("unerwartete Daten der Line")), None)])
+                return
         # Manche Panels liefern Kategorie-Trenner als Pseudo-Sender mit
         # ("##### BELGIUM HD #####"). Sie haben keinen spielbaren Stream und
         # stehen als erste Zeile in der Liste — dann bleibt die Vorschau

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.19 — 09.12.2026
+
+### Neu
+- **Last-Good-Liste:** jede einmal sauber geladene Senderliste (Kategorien von Live TV, Filme, Serien sowie die Inhalte je Kategorie) wird dauerhaft in `/etc/enigma2/.smartysiptv-listcache.json` gespeichert — je Line-Account getrennt (Liste teilen sich Lines desselben Hosters nicht: jede Line hat ihre eigene Kopie).
+- Bei Backend-Fehlern (Gate, Database-Error) nutzt die App automatisch die letzte gute Liste und zeigt in der Statuszeile "Backend blockt — Liste aus lokalem Speicher (Zeitstempel)". Der Stream selbst läuft dann direkt über die Origin-IP (siehe `/etc/hosts`-Trick).
+- Filme- und Serien-Screens brechen nicht mehr mit Fehler-Eintrag, sondern zeigen leer weiter, bis der Backend wieder liefert.
+
 ## 0.5.18 — 09.12.2026
 
 ### Neu

@@ -132,9 +132,16 @@ class SeriesListScreen(Screen):
             return
         try:
             series = self.api.series_streams(self.category_id)
-        except Exception as e:
-            self["list"].setList([(_("Fehler: %s") % str(e), None)])
-            return
+        except Exception:
+            series = None
+        if isinstance(series, list) and series:
+            self.api.list_cache_put("series_streams", series, self.category_id)
+        else:
+            series = self.api.list_cache_get("series_streams", self.category_id)
+            if series:
+                self["status"].setText(_("Backend blockt — Serien aus lokalem Speicher"))
+            else:
+                series = []
         self["list"].setList([(s.get("name", "?"), s) for s in series])
         self["status"].setText(_("%d Serien") % len(series))
         self._on_selection_changed()

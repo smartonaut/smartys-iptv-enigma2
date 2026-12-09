@@ -115,9 +115,16 @@ class VodListScreen(Screen):
             return
         try:
             movies = self.api.vod_streams(self.category_id)
-        except Exception as e:
-            self["list"].setList([(_("Fehler: %s") % str(e), None)])
-            return
+        except Exception:
+            movies = None
+        if isinstance(movies, list) and movies:
+            self.api.list_cache_put("vod_streams", movies, self.category_id)
+        else:
+            movies = self.api.list_cache_get("vod_streams", self.category_id)
+            if movies:
+                self["status"].setText(_("Backend blockt — Filme aus lokalem Speicher"))
+            else:
+                movies = []
         self["list"].setList(
             [(m.get("name", "?"), m) for m in movies])
         self["status"].setText(_("%d Filme") % len(movies))

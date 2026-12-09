@@ -382,16 +382,27 @@ class CategoryListScreen(Screen):
         if not self.api:
             self["list"].setList([(_("Nicht verbunden"), None)])
             return
+        # 0.5.19: Erst Live-Laden; bei Gate-/Backend-Fehlern die letzte gute
+        # Liste aus dem Last-Good-Cache (pro Line-Account) statt Fehlerbild.
+        err = None
+        cats = None
         try:
             cats = getattr(self.api, self.category_action)()
         except Exception as e:
-            self["list"].setList([(_("Fehler: %s") % str(e), None)])
-            return
-        # 0.5.17: Defensivnetz — falls eine API-Fassung doch ein dict (z. B.
-        # Fehler-Objekt) durchreicht, zeigen wir einen Eintrag statt zu crashen.
-        if not isinstance(cats, list):
-            self["list"].setList([(_("Fehler: unerwartete Daten der Line"), None)])
-            return
+            err = str(e)
+        if err is None and isinstance(cats, list) and cats:
+            self.api.list_cache_put(self.category_action, cats)
+        else:
+            cats = self.api.list_cache_get(self.category_action)
+            if isinstance(cats, list) and cats:
+                self["status"].setText(
+                    _("Backend blockt — Liste aus lokalem Speicher (%s)")
+                    % self.api._list_cache_all().get(self.creds.user, {}).get(
+                        "saved_at", "?"))
+            else:
+                self["list"].setList([(
+                    _("Fehler: %s") % (err or _("unerwartete Daten der Line")), None)])
+                return
         self._alle = self._sortiere_gruppen(cats)
         versteckt = set(self._hidden())
 
