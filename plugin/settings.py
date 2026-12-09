@@ -46,6 +46,9 @@ class SettingsScreen(Screen):
         self["list"] = MenuList([])
         self["status"] = Label(_(""))
 
+        self._wan_cached = None
+        self._refresh_wan_ip()
+
         self["actions"] = ActionMap(
             ["OkCancelActions"],
             {
@@ -99,9 +102,14 @@ class SettingsScreen(Screen):
         entries.append((
             "Cache & Logos leeren  (EPG/Daten neu laden)", ("cache", None)))
 
-        # 0.5.18: Line-Verbindung direkt aus den Einstellungen testen
+        # 0.5.19: Line-Verbindung direkt aus den Einstellungen testen
         entries.append((
             "Line aktualisieren  (Verbindung testen)", ("line", None)))
+
+        # 0.5.20: Info-Zeilen — LAN- und externe IP
+        entries.append(("LAN-IP:  %s" % self._lan_ip(), ("info", None)))
+        entries.append(("Externe IP:  %s  (OK = neu laden)" % (
+            self._wan_cached if self._wan_cached else "lädt …"), ("wanip", None)))
 
         self["list"].setList(entries)
 
@@ -128,6 +136,9 @@ class SettingsScreen(Screen):
             return
         if art == "line":
             self._line_aktualisieren()
+            return
+        if art == "wanip":
+            self._refresh_wan_ip()
             return
 
         val = bool(self.cfg.get(key, False))
@@ -187,6 +198,54 @@ class SettingsScreen(Screen):
             return
         self["status"].setText(
             _("Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."))
+
+    # ---- 0.5.20: LAN-/Externe IP ----
+    def _lan_ip(self):
+        """IP des Interface mit dem Default-Route (LAN/WLAN)."""
+        import socket
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("10.254.254.254", 1))
+            ip = s.getsockname()[0]
+            s.close()
+            return ip or "?"
+        except Exception:
+            return "?"
+
+    def _wan_ip(self):
+        """Externe IP (WAN) — non-blockierend via Thread, UI-Poll per Timer."""
+        try:
+            import urllib.request
+            req = urllib.request.Request(
+                "http://ifconfig.me/ip",
+                headers={"User-Agent": "SmartysPlayer/1.0"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                return (r.read().decode("utf-8").strip() or "?")
+        except Exception:
+            return "?"
+
+    def _refresh_wan_ip(self):
+        """0.5.20: Externe IP im Hintergrund laden; Timer liest das Ergebnis ab."""
+        from enigma import eTimer
+        import threading
+        self._e_timer = eTimer()
+        self._e_timer.callback.append(self._wan_ip_poll)
+        self._wan_cached = None
+        threading.Thread(target=self._wan_ip_load, daemon=True).start()
+        self._e_timer.start(1000, False)
+
+    def _wan_ip_load(self):
+        self._wan_cached = self._wan_ip()
+
+    def _wan_ip_poll(self):
+        if self._wan_cached:
+            try:
+                self._e_timer.stop()
+            except Exception:
+                pass
+        self._rebuild()
+        self["status"].setText(
+            _("Externe IP: %s") % (self._wan_cached or _("lädt …")))
 
     def _waehle_verzeichnis(self):
         """Oeffnet den Ordner-Browser und uebernimmt die Auswahl."""

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.20 — 09.12.2026
+
+### Neu
+- **Einstellungen → IPs:** zeigt jetzt **LAN-IP** (Interface mit Default-Route) und **Externe IP (WAN)** — die externe lädt non-blocking im Hintergrund (Thread + eTimer-Poll), OK auf der Zeile lädt sie neu. Grundlage für Fern-Fernwartung und Diagnose.
+
 ## 0.5.19 — 09.12.2026
 
 ### Neu
