@@ -387,6 +387,11 @@ class CategoryListScreen(Screen):
         except Exception as e:
             self["list"].setList([(_("Fehler: %s") % str(e), None)])
             return
+        # 0.5.17: Defensivnetz — falls eine API-Fassung doch ein dict (z. B.
+        # Fehler-Objekt) durchreicht, zeigen wir einen Eintrag statt zu crashen.
+        if not isinstance(cats, list):
+            self["list"].setList([(_("Fehler: unerwartete Daten der Line"), None)])
+            return
         self._alle = self._sortiere_gruppen(cats)
         versteckt = set(self._hidden())
 

@@ -103,7 +103,14 @@ class XtreamApi(object):
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(req, timeout=15, context=_SSL_CTX) as r:
-                return json.loads(r.read().decode("utf-8"))
+                data = json.loads(r.read().decode("utf-8"))
+                # 0.5.17: Reseller-Backends liefern bei Gate/Fehlversuch
+                # {"error": ..., "status": false} mit HTTP 200 — ohne diesen
+                # Check landet das dict in Screens, die eine Liste erwarten,
+                # und crasht dort als 'str' object has no attribute 'get'.
+                if isinstance(data, dict) and "error" in data and not data.get("status", True):
+                    raise ApiError(str(data.get("error") or "Backend-Fehler"))
+                return data
         except urllib.error.HTTPError as e:
             raise ApiError("HTTP %s" % e.code)
         except Exception as e:

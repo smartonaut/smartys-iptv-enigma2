@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.17 — 09.12.2026
+
+### Neu
+- **Live-TV-Crash bei Gate-/Backend-Fehlern gefixt:** Fehlschlagende Line-APIs antworten mit HTTP 200 und dem Objekt `{"error": ..., "status": false}` statt einer Liste; das Objekt landete in der Kategorie-Sortierung und riss Enigma2 mit (`'str' object has no attribute 'get'`, Crash beim Öffnen von Live-TV). `api.py` erkennt solche Antworten jetzt und wirft `ApiError`; der Kategorie-Screen zeigt stattdessen einen Fehlereintrag in der Liste.
+
 ## 0.5.16 — 06.12.2026
 
 - **Infobar wie webOS/Tizen:** halbtransparentes dunkelblaues OSD über die
