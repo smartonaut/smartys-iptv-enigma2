@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.18 — 09.12.2026
+
+### Neu
+- **"Line aktualisieren" in den Einstellungen:** testet die Line-Verbindung (Auth der ersten Line) und zeigt das Ergebnis in der Statuszeile.
+- **Verständliche Fehlermeldungen statt Hoster-Fachtext:** Backend-Fehler wie "There is an Database Error" werden jetzt als "Line konnte nicht geladen werden — wahrscheinlicher Provider-Block" gemeldet; abgewiesene Zugänge (407/512/884) als "Line-Zugang abgelehnt (HTTP ...) — wahrscheinlicher Provider-Block"; Netzprobleme als "Line nicht erreichbar — prüfe Internet oder Server".
+
 ## 0.5.17 — 09.12.2026
 
 ### Neu

@@ -104,15 +104,22 @@ class XtreamApi(object):
         try:
             with urllib.request.urlopen(req, timeout=15, context=_SSL_CTX) as r:
                 data = json.loads(r.read().decode("utf-8"))
-                # 0.5.17: Reseller-Backends liefern bei Gate/Fehlversuch
+                # 0.5.18: Reseller-Backends liefern bei Gate/Fehlversuch
                 # {"error": ..., "status": false} mit HTTP 200 — ohne diesen
                 # Check landet das dict in Screens, die eine Liste erwarten,
                 # und crasht dort als 'str' object has no attribute 'get'.
+                # Der Hoster-Fachtext (z. B. "There is an Database Error")
+                # wird nicht angezeigt: wir melden klar, was es fuer den
+                # Nutzer bedeutet.
                 if isinstance(data, dict) and "error" in data and not data.get("status", True):
-                    raise ApiError(str(data.get("error") or "Backend-Fehler"))
+                    raise ApiError(
+                        "Line konnte nicht geladen werden — wahrscheinlicher Provider-Block")
                 return data
         except urllib.error.HTTPError as e:
-            raise ApiError("HTTP %s" % e.code)
+            raise ApiError(
+                "Line-Zugang abgelehnt (HTTP %s) — wahrscheinlicher Provider-Block" % e.code)
+        except urllib.error.URLError:
+            raise ApiError("Line nicht erreichbar — prüfe Internet oder Server")
         except Exception as e:
             raise ApiError(str(e))
 

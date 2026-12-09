@@ -99,6 +99,10 @@ class SettingsScreen(Screen):
         entries.append((
             "Cache & Logos leeren  (EPG/Daten neu laden)", ("cache", None)))
 
+        # 0.5.18: Line-Verbindung direkt aus den Einstellungen testen
+        entries.append((
+            "Line aktualisieren  (Verbindung testen)", ("line", None)))
+
         self["list"].setList(entries)
 
     def _fmt(self, label, val):
@@ -121,6 +125,9 @@ class SettingsScreen(Screen):
             return
         if art == "cache":
             self._cache_leeren()
+            return
+        if art == "line":
+            self._line_aktualisieren()
             return
 
         val = bool(self.cfg.get(key, False))
@@ -152,6 +159,34 @@ class SettingsScreen(Screen):
         epgbackup.ensure_loaded()
         self["status"].setText(
             _("EPG- und Logo-Cache gelöscht. EPG wird neu geladen."))
+
+    def _line_aktualisieren(self):
+        """0.5.18: Die Line testen und das Ergebnis klar melden.
+
+        Ruft die Authentifizierung der ersten Line auf und zeigt das
+        Ergebnis in der Statuszeile. Die Senderlisten (Live TV, Filme,
+        Serien) laden ohnehin bei jedem Oeffnen neu vom Server.
+        """
+        from .api import XtreamApi, Credentials, ApiError
+        providers = self.cfg.providers()
+        if not providers:
+            self["status"].setText(_("Keine Line gespeichert."))
+            return
+        self["status"].setText(_("Line wird geprüft …"))
+        p = providers[0]
+        api = XtreamApi(Credentials(
+            p["server_url"], p["username"], p["password"]))
+        try:
+            api.auth()
+        except ApiError as e:
+            self["status"].setText(_("Line: %s") % str(e))
+            return
+        except Exception:
+            self["status"].setText(
+                _("Line nicht erreichbar — prüfe Internet oder Server"))
+            return
+        self["status"].setText(
+            _("Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."))
 
     def _waehle_verzeichnis(self):
         """Oeffnet den Ordner-Browser und uebernimmt die Auswahl."""
