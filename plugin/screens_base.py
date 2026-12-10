@@ -114,6 +114,16 @@ class BaseListScreen(Screen):
         try:
             items, status = self._fetch()
         except Exception as e:
+            # 0.5.28: Traceback in eine DATEI schreiben — stdout der
+            # Enigma2-Instanz wird sonst nirgends geloggt und die
+            # Fehlerdianostik bleibt blind.
+            try:
+                import traceback, time as _t
+                with open("/home/root/logs/smarty_debug.log", "a") as _f:
+                    _f.write("[%s] BaseListScreen %s\n" % (_t.strftime("%Y-%m-%d %H:%M:%S"), str(e)))
+                    traceback.print_exc(file=_f)
+            except Exception:
+                pass
             self["list"].setList([(_("Fehler: %s") % str(e), None)])
             return
         self["list"].setList(items)

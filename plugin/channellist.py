@@ -199,6 +199,13 @@ class LiveListScreen(BaseListScreen):
         try:
             streams = self.api.live_streams(self.category_id)
         except Exception as e:
+            try:
+                import traceback, time as _t
+                with open("/home/root/logs/smarty_debug.log", "a") as _f:
+                    _f.write("[%s] channellist._fetch %s\n" % (_t.strftime("%Y-%m-%d %H:%M:%S"), str(e)))
+                    traceback.print_exc(file=_f)
+            except Exception:
+                pass
             err = str(e)
         if err is None and isinstance(streams, list) and streams:
             self.api.list_cache_put("live_streams", streams, self.category_id)
@@ -212,7 +219,11 @@ class LiveListScreen(BaseListScreen):
             else:
                 self["list"].setList([(
                     _("Fehler: %s") % (err or _("unerwartete Daten der Line")), None)])
-                return
+                # 0.5.23: CRITICAL FIX fuer "cannot unpack non-iterable":
+                # Diese Methode MUSS IMMER ein Tupel zurueckgeben, da der
+                # Aufrufer (_reload) `items, status = self._fetch()`
+                # destrukturiert. Ein blankes `return` (None) ruinierte es.
+                return ([], _("Fehler beim Laden"))
         # Manche Panels liefern Kategorie-Trenner als Pseudo-Sender mit
         # ("##### BELGIUM HD #####"). Sie haben keinen spielbaren Stream und
         # stehen als erste Zeile in der Liste — dann bleibt die Vorschau
@@ -303,9 +314,43 @@ class LiveListScreen(BaseListScreen):
         """Vollbild: StreamPlayer-Screen öffnen (rendert das Video + EPG)."""
         from .epgbackup import clean_display_title
         sauberer_name = clean_display_title(name)
-        vlc_player.open_player(self.session, url, name=sauberer_name,
-                               stream_id=stream_id, api=self.api,
-                               stream_icon=stream_icon)
+        # 0.5.30/0.5.31: Vor dem Vollbild-Open den Vorschau-Service sauber
+        # stoppen. Die Vorschau haelt den Kernel-Decoder (VIDEO_FREEZE im
+        # Kernel-Log) — ohne Reset bleibt das Bild als Standbild haengen.
+        try:
+            self._preview_timer.stop()
+        except Exception:
+            pass
+        if self._preview_started:
+            try:
+                self.session.nav.stopService()
+            except Exception:
+                pass
+            self._preview_started = False
+        # 0.5.31: Decoder-Reset: playService(None) schaltet den Service
+        # komplett ab, so dass der nächste playService-Call den Kernel-Decoder
+        # neu anwirft (VIDEO_PLAY im Kernel-Log) statt FREEZE zu behalten.
+        try:
+            from enigma import eServiceReference
+            self.session.nav.playService(eServiceReference())
+        except Exception:
+            pass
+
+        def _open():
+            try:
+                vlc_player.open_player(self.session, url, name=sauberer_name,
+                                       stream_id=stream_id, api=self.api,
+                                       stream_icon=stream_icon)
+            except Exception:
+                pass
+
+        try:
+            from enigma import eTimer
+            self._open_timer = eTimer()
+            self._open_timer.callback.append(_open)
+            self._open_timer.start(600, True)
+        except Exception:
+            _open()
 
     def _on_selection_changed(self):
         # Vorschau + EPG + Picon verzögert starten.
@@ -350,6 +395,14 @@ class LiveListScreen(BaseListScreen):
 
     def _update_epg(self):
         """Lädt short_epg asynchron (Thread) und zeigt 'Jetzt / Danach' unter der Liste."""
+        # 0.5.32: Falls der Panel-EPG-Cache veraltet ist, im Hintergrund
+        # frisch laden (Vollbild-/Aufnahme-EPG nutzt epgbackup). Lock-gesichert,
+        # kostet nur os.stat je Timer-Tick.
+        try:
+            from .epgbackup import refresh_if_stale
+            refresh_if_stale()
+        except Exception:
+            pass
         ch = self._current_stream()
         if not ch:
             self["epg"].setText("")
@@ -385,12 +438,12 @@ class LiveListScreen(BaseListScreen):
             if tok != getattr(self, "_epg_token", 0) or \
                     (cur and cur.get("stream_id") != sid):
                 return  # veraltet — Sender hat gewechselt
-            if not data:
-                self["epg"].setText(_("Keine EPG-Daten"))
-                return
-            listings = data.get("epg_listings", []) or []
+            listings = (data or {}).get("epg_listings", []) or []
             if not listings:
-                self["epg"].setText(_("Keine EPG-Daten"))
+                # 0.5.33: Fallback auf das Backup-EPG (Panel-XML über den
+                # eigenen Server) — genau dafür ist es da, wenn der
+                # Line-Server kein short_epg liefert (gemessen: 0 listings).
+                self._epg_backup_show()
                 return
             now = listings[0]
             txt = "Jetzt: %s  (%s–%s)" % (
@@ -405,6 +458,55 @@ class LiveListScreen(BaseListScreen):
                     _fmt_time(nxt.get("start", "")),
                 )
             self["epg"].setText(txt)
+
+    def _epg_backup_show(self):
+        """0.5.33: Jetzt/Danach aus dem Backup-EPG (epgbackup) anzeigen.
+
+        Läuft synchron im Mainloop, bedient aber nur den RAM-Index
+        (al le_sendungen löst keine Downloads aus). Ohne geladenen Index
+        bleibt die Zeile leer — ensure_loaded() ist über refresh_if_stale
+        angestoßen und beim nächsten Timer-Tick ist das Backup da.
+        """
+        try:
+            from .epgbackup import alle_sendungen, ensure_loaded
+        except Exception:
+            return
+        ch = self._current_stream()
+        name = (ch or {}).get("name") or ""
+        if not name:
+            return
+        ensure_loaded()
+        import time as _time
+        jetzt = _time.time()
+        prog = alle_sendungen(name)
+        if not prog:
+            self["epg"].setText(_("Keine EPG-Daten"))
+            return
+        current = [p for p in prog if p[0] <= jetzt <= p[1]]
+        if not current:
+            # Sender hat Programm umgebaut, aber Cache ist frisch —
+            # dann den nächsten Einstieg als Hinweis zeigen.
+            nxt = [p for p in prog if p[0] > jetzt][:1]
+            if nxt:
+                self["epg"].setText(_("(Backup) Naechste: %s (%s)" % (
+                    nxt[0][2],
+                    _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(nxt[0][0]))))))
+            else:
+                self["epg"].setText(_("Keine EPG-Daten"))
+            return
+        s, e, titel = current[0]
+        naechste = [p for p in prog if p[0] > jetzt][:1]
+        txt = "Jetzt: %s  (%s–%s)  [Backup]" % (
+            titel,
+            _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(s))),
+            _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(e))),
+        )
+        if naechste:
+            txt += "    ·    Danach: %s  (%s)" % (
+                naechste[0][2],
+                _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(naechste[0][0]))),
+            )
+        self["epg"].setText(txt)
 
         self._epg_poll_timer = eTimer()
         try:

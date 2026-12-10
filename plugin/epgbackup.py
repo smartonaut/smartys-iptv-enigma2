@@ -75,7 +75,11 @@ def setze_laender(laender):
 
 
 CACHE_FILE = "/etc/enigma2/smartysiptv_epg.json"
-CACHE_TTL = 24 * 3600
+# 0.5.32: 24 h -> 3 h. Sender bauen ihr Programm tagsueber um; ein ganztages-
+# gueltiger Cache zeigt dann veraltete Sendungen an (gemessen: ProSieben Maxx
+# lieferte abends noch den Vormittags-Stand). 3 h halten den Reload machbar
+# (Panel-XML ~37 MB) und bleiben aktuell genug.
+CACHE_TTL = 3 * 3600
 PANEL_EPG_URL = "https://panel.smartys.tech/epg/DE.xml"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 Chrome/145.0.0.0 Safari/537.36")
@@ -225,6 +229,28 @@ def ensure_loaded():
     global _loading
     with _lock:
         if _ready or _loading:
+            return
+        _loading = True
+    t = threading.Thread(target=_worker, daemon=True)
+    t.start()
+
+
+def refresh_if_stale():
+    """0.5.32: Cache-Aelter-Check beim Senderlisten-Start.
+
+    Ist die Cache-Datei aelter als CACHE_TTL, wird der Lade-Thread neu
+    gestartet. Der alte Index bleibt bis zum fertigen Reload verfuegbar —
+    die Anzeige blockiert nicht (Hintergrund-Refresh).
+    """
+    global _loading
+    try:
+        st = os.stat(CACHE_FILE)
+        if time.time() - st.st_mtime <= CACHE_TTL:
+            return
+    except OSError:
+        return  # kein Cache -> ensure_loaded() deckt das ab
+    with _lock:
+        if _loading:
             return
         _loading = True
     t = threading.Thread(target=_worker, daemon=True)

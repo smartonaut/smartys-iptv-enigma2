@@ -1,5 +1,82 @@
 # Changelog
 
+## 0.5.32 — 10.12.2026
+
+### Fix (EPG passt nicht — veralteter Panel-EPG-Cache)
+- **CACHE_TTL von 24 h auf 3 h reduziert.** Gemessener Fall: ProSieben Maxx lieferte abends noch den Vormittags-Stand (Storage Wars statt Zeichentrick), weil der Sender sein Programm nach der Mittags-EPG-Erzeugung umgebaut hatte — der Cache lief aber weiter.
+- **refresh_if_stale():** Beim Öffnen der Senderliste prüft das Plugin das Cache-Alter und lädt bei Überschreitung der TTL im Hintergrund frisch (Anzeige blockiert nicht, der alte Index bleibt bis zum fertigen Reload sichtbar).
+
+
+## 0.5.31 — 10.12.2026
+
+### Fix (Box .54 — Standbild im Vollbild)
+- **Kernel-Decoder-Reset:** Vor dem Öffnen des Vollbild-Players wird der Service-Reset über playService(None) ausgeführt. Der Kernel schaltet damit den Decoder komplett ab (VIDEO_FREEZE → Video-Stop), danach startet der Vollbild-Service eine neue Decode-Session — statt im Standbild zu hängen.
+
+
+## 0.5.30 — 10.12.2026
+
+### Fixes (Box .54 — Live-TV läuft dort)
+- **Vollbild-Standbild gefixt:** Die Live-Vorschau hält den exteplayer3-Decoder-Prozess. Vor dem Öffnen des Vollbild-Players wird der Vorschau-Service sauber gestoppt und der Player leicht verzögert (400 ms) gestartet, damit der Decoder frei ist — Videobild läuft wieder.
+- **App-Exit → Rück-Channel:** Der TV-Sender, der vor dem Player-Start lief, wird gemerkt und beim Beenden der App automatisch zurückgeholt (statt schwarz zu bleiben).
+
+
+## 0.5.29 — 10.12.2026
+
+### Fix (KRITISCH, Live-TV-Senderliste)
+- **"list indices must be integers or slices, not str" ENDGÜLTIG gefixt (Messung auf der Test-Box im Buero):** In der Cache-Datei `.smartysiptv-listcache.json` lag `live_streams` als *Liste* statt *dict* (Altbestand). Jeder Aufruf von `list_cache_put("live_streams", streams, category_id)` — also das Öffnen einer Sendergruppe — knallte bei `entry[key][str(sub)] = data`. Fix: `list_cache_put` erzwingt beim Sub-Key das dict-Schema; ungültige Altbestände werden sauber überschrieben.
+
+
+## 0.5.28 — 10.12.2026
+
+### Debug
+- **Traceback in Datei:** Fehler der Senderliste/Kategorien schreiben jetzt in `/home/root/logs/smarty_debug.log` (stdout der Enigma2-Instanz wird beim Live-Betrieb sonst nirgends geloggt).
+
+
+## 0.5.27 — 10.12.2026
+
+### Debug
+- **Traceback-Logging** in Live-TV-Senderliste und Kategorien (screens_base, channellist, categories) — Fehler beim Laden schreiben jetzt den vollen Python-Traceback in den Enigma2-Log, damit die exakte Zeile lokalisiert werden kann.
+
+
+## 0.5.26 — 10.12.2026
+
+### Fix (Wichtig für Updates)
+- **"Alte Version" beim Wiederoeffnen gefixt:** Enigma2 hält Python-Module im Speicher — nach einem Plugin-Update startete beim Wiederoeffnen der alte Code statt der installierten Version (ohne GUI-Neustart). `plugin.py` leert jetzt beim Öffnen den Modul-Cache des Plugin-Packs, so dass immer die installierte Version geladen wird.
+
+
+## 0.5.25 — 10.12.2026
+
+### Neu
+- **EXIT-Abfrage im Hauptmenü:** Beim Drücken der EXIT-Taste fragt der Player jetzt "Willst du den Player wirklich beenden?" (Ja/Nein). Bei "Ja" werden alle laufenden Streams gestoppt und die App sauber beendet — kein Rest-Stream im Hintergrund.
+
+
+## 0.5.24 — 10.12.2026
+
+### Bugfix (KRITISCH, betrifft Boxen mit altem Cache)
+- **"list indices must be integers or slices, not str" beim Öffnen der Senderliste gefixt:** Die Last-Good-Cache-Datei (`.smartysiptv-listcache.json`) kann durch eine Vorab-Version ein *Liste* statt eines *Dicts* enthalten. `_list_cache_all()` validiert jetzt das Datei-Schema: nicht-Dict-Inhalte werden ignoriert, der Cache baut sich sauber neu auf.
+- Betroffene Boxen (z.B. die Test-Box im Buero) laden Live-TV wieder normal.
+
+
+## 0.5.23 — 10.12.2026
+
+### Bugfix (KRITISCH)
+- **Live-TV-Senderliste komplett gefixt:** Beim Öffnen einer Kategorie-Gruppe gab `Channellist._fetch()` im Fehlerfall ein einzelnes `None` (blankes `return`) zurück, statt `(items, status)`. Das löste beim Destrukturieren `cannot unpack non-iterable NoneType object` aus. Die Methode gibt jetzt garantiert immer ein Tupel zurück.
+
+
+## 0.5.22 — 10.12.2026
+
+### Neu
+- **Einstellungen → Footer:** LAN-IP, WAN-IP und App-Version sind jetzt zusammen in der Statuszeile (Footer) — der doppelte Listen-Eintrag ist raus.
+
+### Bugfix
+- **Live-TV "cannot unpack non-iterable NoneType object" gefixt:** Die Selektions-Entpackungen in `search.py` (und `channellist.py`) sind jetzt defensive gegen leere Einträge (None statt Tupel).
+
+
+## 0.5.21 — 10.12.2026
+
+### Bugfix
+- **Live-TV-Crash "cannot unpack non-iterable NoneType object" gefixt:** `epgbackup.lookup()` kann bei fehlender Quelle `None` zurückgeben statt des erwarteten `(now, next)`-Tupels; `streamplayer.py` prüft jetzt das Ergebnis, bevor es destrukturiert wird.
+
 ## 0.5.20 — 09.12.2026
 
 ### Neu

@@ -136,7 +136,15 @@ class XtreamApi(object):
     def _list_cache_all(self):
         try:
             with open(LIST_CACHE_PATH, "r") as f:
-                return json.load(f)
+                data = json.load(f)
+            if not isinstance(data, dict):
+                # 0.5.24: Altbestand mit falschem Schema (Liste statt Dict,
+                # z.B. von Vorab-Versionen) zerfuhr _list_cache_all beim
+                # all_.setdefault(user, {}) mit
+                # "list indices must be integers or slices, not str".
+                # Solche Caches werden ignoriert und sauber neu aufgebaut.
+                return {}
+            return data
         except Exception:
             return {}
 
@@ -161,7 +169,15 @@ class XtreamApi(object):
         if sub is None:
             entry[key] = data
         else:
-            entry.setdefault(key, {})[str(sub)] = data
+            # 0.5.29: Altbestand kann an dieser Stelle eine LISTE statt
+            # eines dict enthalten (z.B. "live_streams": [...]). Dann hat
+            # entry.setdefault(key, {})[str(sub)] = data mit
+            # "list indices must be integers or slices, not str" geknallt —
+            # genaue Messung auf der Test-Box im Buero am 10.12.2026.
+            # Fix: Schema erzwingen (dict), alles Andere wird ueberschrieben.
+            if not isinstance(entry.get(key), dict):
+                entry[key] = {}
+            entry[key][str(sub)] = data
         entry["saved_at"] = time.strftime("%Y-%m-%d %H:%M")
         try:
             tmp = LIST_CACHE_PATH + ".tmp"

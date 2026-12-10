@@ -28,6 +28,18 @@ def main(*args, **kwargs):
     session = _session_finden(args, kwargs)
     if session is None:
         return
+    # 0.5.26: Modul-Cache des Plugin-Packs leeren. Enigma2 hält Python-
+    # Module im Speicher; ohne Reset läuft beim Wiederoeffnen die "alte
+    # Version". Nach dem Reset lädt der relative Import unten frisch.
+    import sys
+    try:
+        pkg = __name__.rsplit(".", 1)[0]
+    except Exception:
+        pkg = ""
+    if pkg:
+        for modname in list(sys.modules.keys()):
+            if modname == pkg or modname.startswith(pkg + "."):
+                del sys.modules[modname]
     from .mainmenu import MainMenuScreen
     session.open(MainMenuScreen)
 

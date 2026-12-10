@@ -106,12 +106,10 @@ class SettingsScreen(Screen):
         entries.append((
             "Line aktualisieren  (Verbindung testen)", ("line", None)))
 
-        # 0.5.20: Info-Zeilen — LAN- und externe IP
-        entries.append(("LAN-IP:  %s" % self._lan_ip(), ("info", None)))
-        entries.append(("Externe IP:  %s  (OK = neu laden)" % (
-            self._wan_cached if self._wan_cached else "lädt …"), ("wanip", None)))
-
+        # 0.5.22: LAN-IP nicht mehr als Listen-Eintrag, sondern im Footer
+        # (Statuszeile) zusammen mit WAN-IP und App-Version.
         self["list"].setList(entries)
+        self._update_footer()
 
     def _fmt(self, label, val):
         return "%s   [%s]" % (label, "AN" if val else "AUS")
@@ -244,8 +242,26 @@ class SettingsScreen(Screen):
             except Exception:
                 pass
         self._rebuild()
-        self["status"].setText(
-            _("Externe IP: %s") % (self._wan_cached or _("lädt …")))
+        self._update_footer()
+
+    # ---- 0.5.30: Footer mit LAN-IP, WAN-IP und App-Version ----
+    # Die Version wird aus version.py gelesen, die der Build AUTOMATISCH aus
+    # CONTROL/control generiert — die Anzeige stimmt IMMER mit dem
+    # installierten Paket ueberein (frueher: fest verdrahtet, 0.5.22).
+    try:
+        from .version import APP_VERSION
+    except Exception:
+        APP_VERSION = "?"
+
+    def _update_footer(self):
+        try:
+            self["status"].setText(
+                "LAN: %s  ·  WAN: %s  ·  Smartys IPTV v%s" % (
+                    self._lan_ip(),
+                    self._wan_cached or _("lädt …"),
+                    self.APP_VERSION))
+        except Exception:
+            pass
 
     def _waehle_verzeichnis(self):
         """Oeffnet den Ordner-Browser und uebernimmt die Auswahl."""

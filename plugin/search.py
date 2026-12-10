@@ -340,7 +340,9 @@ class SearchScreen(Screen):
         sel = self["list"].getCurrent()
         if not sel or not sel[1]:
             return
-        kind, item = sel[1]
+        sel = self["list"].getCurrent()
+        payload = sel[1] if isinstance(sel[1], (tuple, list)) and sel[1] else None
+        kind, item = payload if payload else (None, None)
         if kind == "live":
             from . import vlc_player
             url = self.api.creds.stream_url(item.get("stream_id"), "ts")

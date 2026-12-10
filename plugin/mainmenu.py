@@ -24,14 +24,55 @@ class MainMenuScreen(Screen):
         self["list"] = MenuList([])
         self["status"] = Label(_(""))
 
+        # 0.5.30: Den TV-Sender merken, der lief bevor der Player gestartet
+        # ist — beim Beenden wird dieser Sender zurückgeholt (statt schwarz
+        # dazubleiben).
+        self._prev_service = None
+        try:
+            self._prev_service = self.session.nav.currentlyPlayingServiceReference()
+        except Exception:
+            self._prev_service = None
+
         self["actions"] = ActionMap(
             ["OkCancelActions", "ColorActions"],
             {
                 "ok": self.ok,
-                "cancel": self.close,
+                # 0.5.25: EXIT im Hauptmenue fragt nach, ob der Player
+                # wirklich beendet werden soll (statt plötzlich zu schliessen).
+                "cancel": self.exit_confirm,
             },
         )
         self.onLayoutFinish.append(self._refresh)
+
+    def exit_confirm(self):
+        from Screens.MessageBox import MessageBox
+        self.session.openWithCallback(
+            self._exit_bestaedigt,
+            MessageBox,
+            _("Willst du den Player wirklich beenden?"),
+            MessageBox.TYPE_YESNO)
+
+    def _exit_bestaedigt(self, ja):
+        if not ja:
+            return
+        # 0.5.30: Zum TV-Sender zurückschalten, der lief bevor der Player
+        # gestartet wurde. Nur wenn wir einen gemerkten Service haben —
+        # sonst den aktuellen Service sauber stoppen.
+        prev = self._prev_service
+        if prev is not None:
+            try:
+                self.session.nav.playService(prev)
+            except Exception:
+                try:
+                    self.session.nav.stopService()
+                except Exception:
+                    pass
+        else:
+            try:
+                self.session.nav.stopService()
+            except Exception:
+                pass
+        self.close(True)
 
     def _refresh(self):
         paired = bool(self.cfg.providers())

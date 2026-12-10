@@ -341,7 +341,8 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             if not epgbackup.ready():
                 return
             self._backup_tried = True
-            now_ev, next_ev = epgbackup.lookup(self.stream_name or "")
+            res = epgbackup.lookup(self.stream_name or "")
+            now_ev, next_ev = res if res else (None, None)
             if now_ev:
                 self._epg_now = {
                     "title": now_ev[2],

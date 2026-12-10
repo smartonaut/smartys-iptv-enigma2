@@ -13,6 +13,11 @@ echo "== Baue $PKG =="
 
 # --- data.tar.gz: Plugin-Dateien -------------------------------------------
 mkdir -p "$PLUGIN_DIR"
+# version.py wird JEDEM Build automatisch generiert: Die UI liest die
+# Versions-Anzeige (Einstellungen-Footer) aus dieser Datei — so stimmt die
+# angezeigte Version IMMER mit der installierten Packet-Version ueberein
+# (bug: settings.py hatte APP_VERSION = "0.5.22" hart einkodiert).
+printf '# Automatisch von build.sh generiert — NICHT manuell editieren.\nAPP_VERSION = "%s"\n' "$VERSION" > "$PLUGIN_DIR/version.py"
 cp -r plugin/. "$PLUGIN_DIR/"
 # Root-Cause-Artefakte ausschließen (funktionierender Box-Zustand)
 rm -f "$PLUGIN_DIR/__init__.py"
