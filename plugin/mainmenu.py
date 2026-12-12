@@ -135,6 +135,20 @@ class MainMenuScreen(Screen):
         # zurückschalten.
         gueltig = prev is not None and not _ref_is_leer(prev)
         _debug("exit: prev=%r gueltig=%s" % (prev, gueltig))
+        # 0.5.33 FIX (Decoder-Reset — vom Nutzer diagnostiziert): Nach dem
+        # Player-Ende haelt der Kernel-Decoder den letzten Gstreamer-Frame im
+        # VIDEO_FREEZE-Zustand — das Bild bleibt als STANDBILD haengen. Ein
+        # nacktes stopService() gibt den Decoder NICHT frei. playService(leere
+        # Referenz) schaltet den Service komplett ab und wirft den
+        # Kernel-Decoder neu an, damit der naechste playService-Call (unser
+        # DVB-Ziel) sauber startet (VIDEO_PLAY statt FREEZE). Genau der
+        # bewahrte Weg aus dem Vorschau-Pfad (channellist, 0.5.31).
+        try:
+            from enigma import eServiceReference
+            nav.playService(eServiceReference())
+            _debug("exit: Decoder-Reset (playService leer) ausgelöst")
+        except Exception as _e:
+            _debug("exit: Decoder-Reset FAILED: %s" % _e)
         if gueltig:
             try:
                 nav.playService(prev)
