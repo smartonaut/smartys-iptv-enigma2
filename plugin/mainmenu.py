@@ -85,7 +85,17 @@ class MainMenuScreen(Screen):
         # dazubleiben).
         self._prev_service = None
         try:
-            self._prev_service = self.session.nav.currentlyPlayingServiceReference()
+            nav = self.session.nav
+            ref = nav.currentlyPlayingServiceReference
+            # 0.5.33 FIX: Auf openATV 8.1 ist currentlyPlayingServiceReference
+            # eine PROPERTY (gibt direkt die eServiceReference zurück), KEINE
+            # Methode. Der alte Code rief sie mit "()" auf -> "'eServiceReference'
+            # object is not callable" -> Exception -> prev=None -> die
+            # Rueckschaltung lief seit 0.5.30 NIE. Robust beide Faelle abfangen:
+            # Property-Wert direkt nehmen, nur bei einer Methode aufrufen.
+            if callable(ref):
+                ref = ref()
+            self._prev_service = ref
         except Exception as _e:
             self._prev_service = None
             _debug("capture exception: %s" % _e)
