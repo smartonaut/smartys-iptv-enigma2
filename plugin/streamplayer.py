@@ -73,6 +73,7 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         self._ts_end_timer = None
 
         w, h = theme.osd_size()
+        logo_b, logo_h = theme.logo_groesse()
         # Transparenter Vollbild-Skin + Infobar unten ueber die volle Breite.
         # Wie webOS/Tizen: dunkelblau, halbtransparent, Logo links und 5 s
         # Auto-Hide. Alle Koordinaten skalieren ueber theme mit der OSD-Aufloesung.
@@ -115,26 +116,25 @@ class StreamPlayerScreen(InfoBarBase, Screen):
                 w, h,
                 # Infobar-Hintergrund: unten, volle OSD-Breite
                 theme.scale_y(580), w, theme.scale_y(140),
-                # logo (Picon)
-                theme.scale(36), theme.scale_y(594), theme.scale(56),
-                theme.scale_y(56),
+                # logo (Senderlogo, links unten im eigenen Kasten)
+                theme.scale(36), theme.scale_y(598), logo_b, logo_h,
                 # nowchannel (Sendername, bis vor die Uhr)
-                theme.scale(104), theme.scale_y(592), w - theme.scale(328),
+                theme.scale(136), theme.scale_y(592), w - theme.scale(360),
                 theme.scale_y(28), theme.font(23),
                 # nowtime (Uhrzeit, am rechten Bildrand)
                 w - theme.scale(180), theme.scale_y(592), theme.scale(144),
                 theme.scale_y(28), theme.font(21),
                 # recbadge (Aufnahme-Laufanzeige)
-                theme.scale(104), theme.scale_y(622), theme.scale(220),
+                theme.scale(136), theme.scale_y(622), theme.scale(220),
                 theme.scale_y(20), theme.font(14),
                 # videoinfo (Auflösung, rechts)
                 w - theme.scale(180), theme.scale_y(622), theme.scale(144),
                 theme.scale_y(20), theme.font(14),
                 # nowtitle (EPG jetzt, mit Zeiten)
-                theme.scale(104), theme.scale_y(646), w - theme.scale(140),
+                theme.scale(136), theme.scale_y(646), w - theme.scale(172),
                 theme.scale_y(28), theme.font(18),
                 # nexttitle (EPG danach)
-                theme.scale(104), theme.scale_y(674), w - theme.scale(140),
+                theme.scale(136), theme.scale_y(674), w - theme.scale(172),
                 theme.scale_y(20), theme.font(15),
                 # progress (dünner goldener Balken ueber die ganze Breite)
                 theme.scale(36), theme.scale_y(694), w - theme.scale(72),
@@ -189,6 +189,16 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         except Exception:
             self._hide_timer.timeout.connect(self._auto_hide)
 
+        # Logo: Kommt es erst im Hintergrund an, setzt dieser Timer es nach.
+        self._logo_timer = eTimer()
+        try:
+            self._logo_timer.callback.append(self._logo_nachsehen)
+        except Exception:
+            self._logo_timer.timeout.connect(self._logo_nachsehen)
+        self._logo_groesse = theme.logo_groesse()
+        self._logo_sid = None
+        self._logo_versuche = 0
+
         self._infobar_visible = True
 
         self.onFirstExecBegin.append(self.play_stream)
@@ -200,7 +210,8 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         try:
             # Verbindungswaechter anhalten, sonst greift er nach dem
             # Verlassen des Bildschirms noch in die Wiedergabe ein.
-            for t in (getattr(self, "_wd_timer", None), self._end_timer):
+            for t in (getattr(self, "_wd_timer", None), self._end_timer,
+                      self._logo_timer):
                 if t is not None:
                     t.stop()
         except Exception:
@@ -395,22 +406,42 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         self._refresh_clock()
 
     def _load_logo(self):
-        """Lädt das Senderlogo (Picon) und setzt das Pixmap (asynchron)."""
+        """Zeigt das Senderlogo, eingepasst in seinen Kasten links unten. Kommt
+        es erst im Hintergrund an, setzt der Logo-Timer es nach."""
         try:
             from . import picon
-            if self.stream_icon and self.stream_id:
-                sid = str(self.stream_id)
-                if picon.has_logo(sid):
-                    self["logo"].instance.setPixmap(LoadPixmap(picon.logo_path(sid)))
+            sid = str(self.stream_id) if self.stream_id else ""
+            if sid != self._logo_sid:
+                self._logo_sid = sid
+                self._logo_versuche = 0
+            pfad = None
+            if self.stream_icon and sid:
+                pfad = picon.anzeige_datei(self.stream_icon, sid,
+                                           self._logo_groesse)
+            if pfad:
+                pix = LoadPixmap(pfad)
+                if pix:
+                    self["logo"].instance.setPixmap(pix)
                     if self._infobar_visible:
                         self["logo"].show()
                     else:
                         self["logo"].hide()
                     return
-                picon.request(self.stream_icon, sid)
+            # (Noch) kein Logo: das des vorigen Senders nicht stehen lassen.
             self["logo"].hide()
+            if sid:
+                self._logo_versuche += 1
+                if self._logo_versuche < 10:
+                    self._logo_timer.start(300, True)
         except Exception:
             self["logo"].hide()
+
+    def _logo_nachsehen(self):
+        """Logo nachsetzen, aber nur für den Sender, der noch läuft."""
+        if self._closed:
+            return
+        if str(self.stream_id) == self._logo_sid:
+            self._load_logo()
 
     def _load_videoinfo(self):
         """Liest die Video-Auflösung aus dem laufenden Stream."""

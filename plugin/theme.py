@@ -74,6 +74,17 @@ def font(size):
     w, h = osd_size()
     return int(round(size * w / REF_W))
 
+# Senderlogo-Kasten in Bezugs-Pixeln (1280x720): gleiche Grösse in der
+# Senderliste und in der Einblendung unten. Das Logo wird beim Laden in
+# diesen Kasten eingepasst (picon.anzeige_datei), damit es nie unter die
+# Schrift reicht.
+LOGO_KASTEN = (84, 84)
+
+
+def logo_groesse():
+    """Pixelgrösse des Senderlogo-Kastens für die jetzige Auflösung."""
+    return (scale(LOGO_KASTEN[0]), scale_y(LOGO_KASTEN[1]))
+
 
 def _images_dir():
     """Absoluter Pfad zum images-Verzeichnis (neben den Plugin-Modulen)."""
@@ -226,19 +237,44 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
         f'transparent="1" zPosition="2" />'
     )
 
-    # Picon (Senderlogo des markierten Senders)
+    # Senderlogo + Programm des markierten Senders
     if picon:
-        teile.append(
-            f'<widget name="picon" position="{scale(48)},{scale_y(596)}" '
-            f'size="{scale(84)},{scale_y(84)}" alphatest="blend" '
-            f'transparent="1" zPosition="2" />'
-        )
+        logo_b, logo_h = logo_groesse()
+        if preview:
+            # Infokarte unter dem Vorschaufenster: Logo, aktueller Titel,
+            # Sendezeit mit Laufzeitbalken, Danach-Titel. Die Karte schliesst
+            # bündig mit der Liste unten ab.
+            info_x, info_y, info_w = 808, 397, 422
+            teile.append(_flaeche(info_x - 12, info_y, info_w + 24, 205, BORDER, z=1))
+            teile.append(_flaeche(info_x - 11, info_y + 1, info_w + 22, 203, CARD, z=1))
+            teile.append(
+                f'<widget name="picon" position="{scale(info_x + (info_w - LOGO_KASTEN[0]) // 2)},'
+                f'{scale_y(info_y + 12)}" size="{logo_b},{logo_h}" '
+                f'alphatest="blend" transparent="1" zPosition="2" />'
+            )
+            teile.append(_widget("epg", info_x, info_y + 100, info_w, 26, 17, GOLD))
+            teile.append(
+                f'<widget name="epg_progress" position="{scale(info_x)},{scale_y(info_y + 132)}" '
+                f'size="{scale(info_w)},{scale_y(8)}" '
+                f'foregroundColor="{GOLD}" backgroundColor="{BORDER_HELL}" '
+                f'zPosition="2" />'
+            )
+            teile.append(_widget("epg_next", info_x, info_y + 150, info_w, 24, 14, TEXT))
+        else:
+            teile.append(
+                f'<widget name="picon" position="{scale(48)},{scale_y(596)}" '
+                f'size="{logo_b},{logo_h}" alphatest="blend" '
+                f'transparent="1" zPosition="2" />'
+            )
 
-    # EPG-Zeile unter der Liste — bewusst gross und in Gold, damit sie
-    # beim Durchscrollen sofort ins Auge faellt.
+    # EPG-Zeile — mit Vorschaufenster steht sie in der Infokarte darunter,
+    # sonst als grosse goldene Zeile unter der Liste.
     if epg:
-        epg_x = 146 if picon else 48
-        teile.append(_widget("epg", epg_x, 596, 1086, 56, 20, GOLD))
+        if preview and picon:
+            pass  # Widgets stehen schon in der Infokarte
+        else:
+            epg_x = 146 if picon else 48
+            teile.append(_widget("epg", epg_x, 596, 1086, 56, 20, GOLD))
 
     # Statuszeile
     teile.append(_widget("status", 48, karte_y + list_h + 34, 1184, 26, 15, MUTED, halign="center"))

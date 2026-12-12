@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.38] — 12.12.2026
+
+### Senderliste
+- Senderlogo, laufender Titel, Laufzeitbalken und Danach-Titel stehen jetzt in einer Karte unter dem Vorschaufenster. Ohne Vorschaufenster bleibt die Programmzeile unter der Liste.
+- Senderlogos werden passend zu ihrem Platz dargestellt und reichen nicht mehr unter die Schrift.
+
+### Wiedergabe
+- Das Senderlogo in der Einblendung unten hat links mehr Platz bekommen; die Schrift beginnt weiter rechts.
+
+### Senderlogos allgemein
+- Ein Logo, das erst im Hintergrund geladen wird, erscheint jetzt von selbst. Bis dahin wird kein Logo des vorigen Senders mehr gezeigt.
+- Logos, die der Anbieter in einem anderen Bildformat liefert, werden jetzt angezeigt.
+
 ## [0.5.37] — 12.12.2026
 
 ### Paket

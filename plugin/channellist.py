@@ -3,10 +3,12 @@
 
 import base64
 import re
+import time
 
 from Screens.MessageBox import MessageBox
 from Components.Label import Label
 from Components.Pixmap import Pixmap
+from Components.ProgressBar import ProgressBar
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
 
@@ -15,6 +17,7 @@ from .screens_base import BaseListScreen
 from . import player as vlc_player
 from . import recorder
 from . import picon
+from . import theme
 
 # Fuehrende Nummerierung in Sendernamen: "1. ", "01 - ", "1) ", "1: ".
 # Nicht "RTL2" oder "3sat" — dort steht die Ziffer mitten im Namen.
@@ -38,6 +41,14 @@ def _fmt_time(s):
         except Exception:
             pass
     return s
+
+
+def _zahl(wert):
+    """Zeitstempel aus der EPG-Antwort als Zahl (0, wenn unbrauchbar)."""
+    try:
+        return int(float(wert or 0))
+    except Exception:
+        return 0
 
 
 class LiveListScreen(BaseListScreen):
@@ -85,6 +96,20 @@ class LiveListScreen(BaseListScreen):
         self["epg"] = Label()
         self["picon"] = Pixmap()
 
+        # Infokarte unter dem Vorschaufenster (siehe theme.build_skin):
+        # Danach-Zeile und Laufzeitbalken der laufenden Sendung.
+        self._epg_karte = 'name="epg_next"' in (self.skin or "")
+        if self._epg_karte:
+            self["epg_next"] = Label()
+            self["epg_progress"] = ProgressBar()
+        self._epg_start = 0
+        self._epg_stop = 0
+        self._epg_balken_timer = eTimer()
+        try:
+            self._epg_balken_timer.callback.append(self._epg_balken)
+        except Exception:
+            self._epg_balken_timer.timeout.connect(self._epg_balken)
+
         # Debounce-Timer: Vorschau erst nach kurzem Verharren auf einem Sender.
         self._preview_timer = eTimer()
         try:
@@ -105,6 +130,17 @@ class LiveListScreen(BaseListScreen):
             self._picon_timer.callback.append(self._update_picon)
         except Exception:
             self._picon_timer.timeout.connect(self._update_picon)
+
+        # Logo-Nachsetz-Timer: Kommt das Logo erst im Hintergrund an, wird
+        # es hier nachgesetzt (sonst bliebe das Logo des vorigen Senders stehen).
+        self._logo_timer = eTimer()
+        try:
+            self._logo_timer.callback.append(self._logo_nachsehen)
+        except Exception:
+            self._logo_timer.timeout.connect(self._logo_nachsehen)
+        self._logo_sid = None
+        self._logo_versuche = 0
+        self._logo_groesse = None
 
         self["list"].onSelectionChanged.append(self._on_selection_changed)
         # Beim Verlassen der Liste: Vorschau stoppen (läuft sonst im
@@ -179,13 +215,17 @@ class LiveListScreen(BaseListScreen):
     def _on_close(self):
         self._closed = True
         for t in (self._preview_timer, self._epg_timer, self._picon_timer,
-                  getattr(self, "_open_timer", None)):
+                  self._logo_timer, getattr(self, "_open_timer", None)):
             try:
                 t.stop()
             except Exception:
                 pass
         try:
             self._epg_poll_timer.stop()
+        except Exception:
+            pass
+        try:
+            self._epg_balken_timer.stop()
         except Exception:
             pass
         if self._preview_started:
@@ -374,21 +414,48 @@ class LiveListScreen(BaseListScreen):
             self._preview_started = True
 
     def _update_picon(self):
-        """Lädt/zeigt das Senderlogo des markierten Senders."""
+        """Lädt/zeigt das Senderlogo des markierten Senders (eingepasst in
+        seinen Kasten, damit es nicht unter die Schrift reicht)."""
         ch = self._current_stream()
         if not ch:
             return
         sid = str(ch.get("stream_id", ""))
-        icon_url = ch.get("stream_icon", "")
-        picon.request(icon_url, sid)
-        path = picon.logo_path(sid)
-        if picon.has_logo(sid):
-            try:
-                pix = LoadPixmap(path)
+        if sid != self._logo_sid:
+            self._logo_sid = sid
+            self._logo_versuche = 0
+        if self._logo_groesse is None:
+            self._logo_groesse = theme.logo_groesse()
+        self._setze_logo(ch.get("stream_icon", ""), sid)
+
+    def _setze_logo(self, icon_url, sid):
+        """Setzt das Logo des markierten Senders; kommt es erst im Hintergrund
+        an, sieht der Nachsetz-Timer nach kurzer Zeit erneut nach."""
+        try:
+            pfad = picon.anzeige_datei(icon_url, sid, self._logo_groesse)
+            if pfad:
+                pix = LoadPixmap(pfad)
                 if pix:
                     self["picon"].instance.setPixmap(pix)
-            except Exception:
-                pass
+                    self["picon"].show()
+                    return
+            # Noch nicht da: das Logo des vorigen Senders nicht stehen lassen.
+            self["picon"].hide()
+        except Exception:
+            pass
+        self._logo_versuche += 1
+        if self._logo_versuche < 10:
+            self._logo_timer.start(300, True)
+
+    def _logo_nachsehen(self):
+        """Nachsetzen, aber nur für den Sender, der noch markiert ist."""
+        if self._closed:
+            return
+        ch = self._current_stream()
+        if not ch:
+            return
+        sid = str(ch.get("stream_id", ""))
+        if sid == self._logo_sid:
+            self._setze_logo(ch.get("stream_icon", ""), sid)
 
     def _update_epg(self):
         """Lädt short_epg asynchron (Thread) und zeigt 'Jetzt / Danach' unter der Liste."""
@@ -402,7 +469,7 @@ class LiveListScreen(BaseListScreen):
             pass
         ch = self._current_stream()
         if not ch:
-            self["epg"].setText("")
+            self._epg_anzeigen("")
             return
         stream_id = ch.get("stream_id")
         # Token: eine veraltete Antwort (Nutzer ist weitergescrollt) darf nicht
@@ -458,18 +525,60 @@ class LiveListScreen(BaseListScreen):
             self._epg_backup_show()
             return
         now = listings[0]
-        txt = _("Jetzt: %s  (%s–%s)") % (
+        jetzt = _("Jetzt: %s  (%s–%s)") % (
             _b64(now.get("title", "")),
             _fmt_time(now.get("start", "")),
             _fmt_time(now.get("end", "")),
         )
+        danach = ""
         if len(listings) > 1:
             nxt = listings[1]
-            txt += _("    ·    Danach: %s  (%s)") % (
+            danach = _("    ·    Danach: %s  (%s)") % (
                 _b64(nxt.get("title", "")),
                 _fmt_time(nxt.get("start", "")),
             )
-        self["epg"].setText(txt)
+        self._epg_anzeigen(jetzt, danach, _zahl(now.get("start_timestamp")),
+                           _zahl(now.get("stop_timestamp")))
+
+    def _epg_anzeigen(self, jetzt, danach="", start=0, stop=0):
+        """Zeigt das Programm des markierten Senders.
+
+        Mit Vorschaufenster steht es in der Karte darunter (Titel der
+        laufenden Sendung, Laufzeitbalken, Danach-Titel), sonst in einer
+        Zeile unter der Liste.
+        """
+        self._epg_start, self._epg_stop = start or 0, stop or 0
+        try:
+            if getattr(self, "_epg_karte", False):
+                self["epg"].setText(jetzt)
+                self["epg_next"].setText(
+                    danach.split("·")[-1].strip() if danach else "")
+            else:
+                self["epg"].setText(jetzt + danach)
+        except Exception:
+            pass
+        self._epg_balken()
+
+    def _epg_balken(self):
+        """Laufzeitbalken: wie weit die laufende Sendung schon ist (alle 30 s neu)."""
+        try:
+            if not getattr(self, "_epg_karte", False):
+                return
+            timer = getattr(self, "_epg_balken_timer", None)
+            start, stop = self._epg_start, self._epg_stop
+            if stop > start > 0:
+                prozent = max(0, min(100, int((time.time() - start) * 100
+                                              / (stop - start))))
+                self["epg_progress"].setValue(prozent)
+                self["epg_progress"].show()
+                if timer is not None:
+                    timer.start(30000)
+                return
+            self["epg_progress"].hide()
+            if timer is not None:
+                timer.stop()
+        except Exception:
+            pass
 
     def _epg_backup_show(self):
         """0.5.33: Jetzt/Danach aus dem Backup-EPG (epgbackup) anzeigen.
@@ -492,7 +601,7 @@ class LiveListScreen(BaseListScreen):
         jetzt = _time.time()
         prog = alle_sendungen(name)
         if not prog:
-            self["epg"].setText(_("Keine EPG-Daten"))
+            self._epg_anzeigen(_("Keine EPG-Daten"))
             return
         current = [p for p in prog if p[0] <= jetzt <= p[1]]
         if not current:
@@ -500,25 +609,26 @@ class LiveListScreen(BaseListScreen):
             # dann den nächsten Einstieg als Hinweis zeigen.
             nxt = [p for p in prog if p[0] > jetzt][:1]
             if nxt:
-                self["epg"].setText(_("(Backup) Naechste: %s (%s)" % (
+                self._epg_anzeigen(_("(Backup) Naechste: %s (%s)" % (
                     nxt[0][2],
                     _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(nxt[0][0]))))))
             else:
-                self["epg"].setText(_("Keine EPG-Daten"))
+                self._epg_anzeigen(_("Keine EPG-Daten"))
             return
         s, e, titel = current[0]
         naechste = [p for p in prog if p[0] > jetzt][:1]
-        txt = _("Jetzt: %s  (%s–%s)  [Backup]") % (
+        jetzt_txt = _("Jetzt: %s  (%s–%s)  [Backup]") % (
             titel,
             _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(s))),
             _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(e))),
         )
+        danach = ""
         if naechste:
-            txt += _("    ·    Danach: %s  (%s)") % (
+            danach = _("    ·    Danach: %s  (%s)") % (
                 naechste[0][2],
                 _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(naechste[0][0]))),
             )
-        self["epg"].setText(txt)
+        self._epg_anzeigen(jetzt_txt, danach, s, e)
 
     def on_red(self):
         """ROT = Aufnahme starten/stoppen für den markierten Sender."""
