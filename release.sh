@@ -185,23 +185,37 @@ WEBSITE
 ssh -o ConnectTimeout=8 "$VPS_HOST" "cd $VPS_BASE/iptv-backend \
     && docker compose up -d --build player-site >/dev/null 2>&1" \
     || tot "Website-Neubau fehlgeschlagen"
-sleep 5
-curl -s --max-time 15 https://player.smartys.tech/ | grep -q "v$VERSION" \
+# Der neue Stand braucht nach dem Neubau einige Sekunden, bis er ausgeliefert wird.
+for VERSUCH in 1 2 3 4 5; do
+    sleep 6
+    curl -s --max-time 15 "https://player.smartys.tech/?ab=$VERSION-$VERSUCH" | grep -q "v$VERSION" && break
+done
+curl -s --max-time 15 "https://player.smartys.tech/?ab=$VERSION" | grep -q "v$VERSION" \
     || tot "Website zeigt v$VERSION nicht"
 ok "Website zeigt v$VERSION"
 
 echo
 echo "== 8) Forum =="
-if scp -q -o ConnectTimeout=8 ~/.hermes/cache/scratch/forum_release.py \
-        $VPS_HOST:/tmp/ 2>/dev/null; then
-    ssh -o ConnectTimeout=8 "$VPS_HOST" "cd /tmp && VERSION=$VERSION python3 forum_release.py 2>&1 | tail -3" \
-        || warn "Forum-Beitrag fehlgeschlagen — bitte manuell nachtragen"
+# Der Text ist der Abschnitt dieser Version aus dem CHANGELOG; die Ueberschrift
+# steht im Versionslog ohne eckige Klammern.
+if [ -f tools/forum_log.py ]; then
+    ABSCHRIFT=$(awk -v v="$VERSION" '
+        /^## / { if (drin) exit; drin = ($0 ~ ("^## \\[?" v "\\]?([^0-9]|$)")) }
+        drin { print }' CHANGELOG.md | sed -E 's/^## \[([0-9.]+)\]/## \1/')
+    if scp -q -o ConnectTimeout=8 tools/forum_log.py "$VPS_HOST:/tmp/forum_log.py" 2>/dev/null \
+        && printf '%s\n' "$ABSCHRIFT" | ssh -o ConnectTimeout=8 "$VPS_HOST" 'cat > /tmp/forum_neu.md' \
+        && ssh -o ConnectTimeout=8 "$VPS_HOST" 'python3 /tmp/forum_log.py schreiben /tmp/forum_neu.md 2>&1 | tail -3' \
+        && ssh -o ConnectTimeout=8 "$VPS_HOST" 'rm -f /tmp/forum_log.py /tmp/forum_neu.md'; then
+        ok "Versionslog im Forum nachgetragen (Board Smartys IPTV Enigma2)"
+    else
+        warn "Forum-Beitrag fehlgeschlagen — bitte manuell nachtragen"
+    fi
 else
-    warn "forum_release.py nicht gefunden — Forum-Schritt uebersprungen"
+    warn "tools/forum_log.py nicht gefunden — Forum-Schritt uebersprungen"
 fi
 
 echo
 echo "${GRUEN}== Fertig: $VERSION ist ueberall veroeffentlicht ==${AUS}"
 echo "  Download: https://player.smartys.tech/download/enigma2"
 echo "  Release:  https://github.com/smartonaut/smartys-iptv-enigma2/releases/tag/v$VERSION"
-echo "  Forum:    https://forum.smartys.tech/d/13"
+echo "  Forum:    https://forum.smartys.tech/d/14"
