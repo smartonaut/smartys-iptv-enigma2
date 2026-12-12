@@ -13,6 +13,11 @@ from . import theme
 # dass der Screen schon geschlossen ist).
 _zap_timer = None
 
+# 0.5.34: Vom plugin.main() FRUEH gemerkter TV-Sender (VOR dem Screen-
+# Öffnen). Das Hauptmenü nutzt ihn, wenn seine eigene Abfrage None
+# liefert — so geht der Rückkanal nicht mehr verloren.
+_VORGER_SERVICE = None
+
 
 def _debug(msg):
     """0.5.33: Anhängen an /home/root/logs/smarty_debug.log.
@@ -83,22 +88,27 @@ class MainMenuScreen(Screen):
         # 0.5.30: Den TV-Sender merken, der lief bevor der Player gestartet
         # ist — beim Beenden wird dieser Sender zurückgeholt (statt schwarz
         # dazubleiben).
-        self._prev_service = None
-        try:
-            nav = self.session.nav
-            ref = nav.currentlyPlayingServiceReference
-            # 0.5.33 FIX: Auf openATV 8.1 ist currentlyPlayingServiceReference
-            # eine PROPERTY (gibt direkt die eServiceReference zurück), KEINE
-            # Methode. Der alte Code rief sie mit "()" auf -> "'eServiceReference'
-            # object is not callable" -> Exception -> prev=None -> die
-            # Rueckschaltung lief seit 0.5.30 NIE. Robust beide Faelle abfangen:
-            # Property-Wert direkt nehmen, nur bei einer Methode aufrufen.
-            if callable(ref):
-                ref = ref()
-            self._prev_service = ref
-        except Exception as _e:
-            self._prev_service = None
-            _debug("capture exception: %s" % _e)
+        # 0.5.34: ZUERST den Sender nutzen, den plugin.main() FRUEH gemerkt
+        # hat (VOR dem Screen-Open). Im __init__ ist currentlyPlayingService-
+        # Reference zu diesem Build mitunter schon None — dann ist der
+        # früh gemerkte Wert der Retter der Rueckschaltung.
+        self._prev_service = _VORGER_SERVICE
+        if self._prev_service is None or _ref_is_leer(self._prev_service):
+            try:
+                nav = self.session.nav
+                ref = nav.currentlyPlayingServiceReference
+                # 0.5.33 FIX: Auf openATV 8.1 ist currentlyPlayingServiceReference
+                # eine PROPERTY (gibt direkt die eServiceReference zurück), KEINE
+                # Methode. Der alte Code rief sie mit "()" auf -> "'eServiceReference'
+                # object is not callable" -> Exception -> prev=None -> die
+                # Rueckschaltung lief seit 0.5.30 NIE. Robust beide Faelle abfangen:
+                # Property-Wert direkt nehmen, nur bei einer Methode aufrufen.
+                if callable(ref):
+                    ref = ref()
+                self._prev_service = ref
+            except Exception as _e:
+                self._prev_service = None
+                _debug("capture exception: %s" % _e)
         # 0.5.33: Diagnose — was wurde überhaupt gemerkt?
         _debug("Hauptmenü geöffnet, prev service: %r" % (self._prev_service,))
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.34 — 12.12.2026
+
+### Fix (Box .4 — Standbild nach Player-Ende, Rückschalten weiterhin aus)
+- **Sender-Merkung vorgezogen:** Der 0.5.33-Fix las `currentlyPlayingServiceReference` zwar korrekt (Property statt Methode), doch im Screen-`__init__` liefert sie zu diesem Build mitunter `None` — zu dem Zeitpunkt ist der TV-Dienst „nicht mehr aktuell". Dadurch blieb `prev` `None` und beim Beenden lief nur `stopService()` (Standbild bleibt). Jetzt wird der vorherige DVB-Kanal **so früh wie möglich** gemerkt — in `plugin.main()`, *vor* dem Öffnen des Hauptmenü-Screens — und in `mainmenu._VORGER_SERVICE` abgelegt. Das Hauptmenü nutzt diesen Wert zuerst und greift nur auf die eigene Abfrage zurück, wenn er fehlt/leer ist.
+- **Diagnose:** `plugin.main` loggt den früh gemerkten Sender samt `getCurrentService()` nach `/home/root/logs/smarty_debug.log`.
+
 ## 0.5.33 — 12.12.2026
 
 ### Fixes (Box .4 — Standbild nach Player-Ende, kein Rückschalten auf den vorherigen Sender)

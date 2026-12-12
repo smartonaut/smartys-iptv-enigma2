@@ -40,6 +40,27 @@ def main(*args, **kwargs):
         for modname in list(sys.modules.keys()):
             if modname == pkg or modname.startswith(pkg + "."):
                 del sys.modules[modname]
+    from . import mainmenu
+    # 0.5.34: Den vorherigen TV-Sender so FRUEH wie möglich merken — VOR
+    # dem Öffnen des Hauptmenü-Screens. Im Moment des Plugin-Klicks
+    # läuft der DVB-Kanal i.d.R. noch; im Screen-__init__ ist er zu
+    # diesem Build teils schon weg (None) -> Rueckschaltung ging ins
+    # Leere und es blieb das IPTV-Standbild.
+    prev = None
+    try:
+        nav = session.nav
+        ref = nav.currentlyPlayingServiceReference
+        if callable(ref):
+            ref = ref()
+        prev = ref
+    except Exception:
+        prev = None
+    mainmenu._VORGER_SERVICE = prev
+    try:
+        svc = session.nav.getCurrentService()
+        mainmenu._debug("plugin.main: gemerkt=%r | getCurrentService=%r" % (prev, svc))
+    except Exception:
+        pass
     from .mainmenu import MainMenuScreen
     session.open(MainMenuScreen)
 
