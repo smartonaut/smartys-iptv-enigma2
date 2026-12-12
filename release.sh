@@ -10,7 +10,7 @@ set -euo pipefail
 
 # Ziel-VPS (SSH-Alias) und Basispfad nicht hart verdrahten
 VPS_HOST="${VPS_HOST:-hostinger}"
-VPS_BASE="${VPS_BASE:-/opt}"
+VPS_BASE="${VPS_BASE:-/home/smarty/docker-host}"
 cd "$(dirname "$0")"
 
 NUR_PRUEFEN=0
@@ -156,9 +156,9 @@ ok "Asset am Release nachgeprueft"
 
 echo
 echo "== 6) Download-Server =="
-scp -q -o ConnectTimeout=8 "$IPK" "$VPS_HOST:/opt/camviewer-dl/data/" \
+scp -q -o ConnectTimeout=8 "$IPK" "$VPS_HOST:$VPS_BASE/camviewer-dl/data/" \
     || tot "Upload fehlgeschlagen"
-ssh -o ConnectTimeout=8 "$VPS_HOST" "cd /opt/camviewer-dl/data \
+ssh -o ConnectTimeout=8 "$VPS_HOST" "cd $VPS_BASE/camviewer-dl/data \
     && cp apps.json apps.json.bak.\$(date +%Y%m%d-%H%M%S) \
     && sed -i 's|enigma2-plugin-extensions-smartysiptv_[0-9.]*_all\.ipk|$IPK|g' apps.json" \
     || tot "apps.json aktualisieren fehlgeschlagen"
@@ -173,10 +173,16 @@ rm -f /tmp/_dl.ipk
 
 echo
 echo "== 7) Website =="
-ssh -o ConnectTimeout=8 "$VPS_HOST" "sed -i 's|v[0-9]\+\.[0-9]\+\.[0-9]\+|v$VERSION|g' \
-    /opt/iptv-backend/site-player/index.html" \
-    || tot "Website-Badge fehlgeschlagen"
-ssh -o ConnectTimeout=8 "$VPS_HOST" "cd /opt/iptv-backend \
+# Zwei Stellen der Seite: das sichtbare Zeichen (vX.Y.Z) und die Angabe im
+# Datenblock des Enigma2-Plugins. Sonst zeigt die Seite zwei Versionen.
+ssh -o ConnectTimeout=8 "$VPS_HOST" "export WEB=$VPS_BASE/iptv-backend/site-player/index.html VERSION=$VERSION; bash -s" <<'WEBSITE' \
+    || tot "Website-Version fehlgeschlagen"
+ALT=$(grep -o 'build-badge">v[0-9.]*' "$WEB" | head -n 1 | sed 's/.*v//')
+sed -i -e "s|build-badge\">v[0-9.]*|build-badge\">v$VERSION|" \
+       -e "s|\"softwareVersion\": \"$ALT\"|\"softwareVersion\": \"$VERSION\"|" "$WEB"
+grep -q "v$VERSION" "$WEB" && grep -q "\"softwareVersion\": \"$VERSION\"" "$WEB"
+WEBSITE
+ssh -o ConnectTimeout=8 "$VPS_HOST" "cd $VPS_BASE/iptv-backend \
     && docker compose up -d --build player-site >/dev/null 2>&1" \
     || tot "Website-Neubau fehlgeschlagen"
 sleep 5
