@@ -1,27 +1,43 @@
 # Smartys IPTV — Enigma2-Plugin
 
-IPTV-Client für Enigma2-Receiver (VU+, openATV) über Xtream-Codes.
+IPTV-Player für Enigma2-Receiver (VU+, openATV), der eine Xtream-Code-Line direkt auf dem Receiver abspielt. Bedient wird alles mit der Fernbedienung.
 
-## Features
+## Funktionen
 
-- **Live-TV** mit EPG (asynchron geladen, keine UI-Freezes)
-- **VOD** (Filme) und **Serien** (Staffeln & Episoden)
-- **Timeshift / echte Pause** — Aufnahme läuft im Hintergrund bis Sendungsende weiter
-- **Timer-Aufnahmen** (anzeigen + abbrechen)
-- **Trailer-Wiedergabe** (Hintergrund-Download, kein UI-Freeze)
-- **Picons** mit Negativ-Cache
+- **Live-TV:** Senderlisten nach Gruppen, Gruppen ein- und ausblenden, Favoriten, Sortierung, Vorschau im kleinen Fenster, „Jetzt / Danach“ unter der Liste, Programm-Übersicht über mehrere Sender.
+- **Filme und Serien:** mit Covern, Beschreibungen und Trailer.
+- **Suche:** über Sender, Filme und Serien, Eingabe per Fernbedienung oder vom Handy.
+- **Timeshift und Aufnahme:** Pause als Aufnahme in einen Zwischenspeicher, Aufnahme per Taste, zeitgesteuerte Aufnahmen.
+- **Line eingeben:** direkt auf dem Receiver (verschlüsselt gespeichert) oder per Pairing-Code aus dem Smartys-Panel.
 
 ## Installation
 
-1. Aktuelle `.ipk` von [player.smartys.tech](https://player.smartys.tech) herunterladen
-2. Auf dem Receiver installieren (USB / `/tmp` + `opkg install`)
-3. Plugin öffnen → **Pairing** → Code vom [Panel](https://panel.smartys.tech) eingeben
+1. Installationsdatei `enigma2-plugin-extensions-smartysiptv_<Version>_all.ipk` von <https://player.smartys.tech> laden.
+2. Auf den Receiver nach `/tmp` kopieren und `opkg install /tmp/<Datei>` ausführen.
+3. Enigma2 neu starten.
+4. Im Menü „Smartys IPTV“ öffnen und die Line eingeben.
 
-## Hinweis
+Voraussetzungen: Enigma2 mit Python 3 (getestet mit openATV 7.6 und 8.1) sowie `ffmpeg`. `python3-cryptography` wird beim Installieren mitgeladen. Optional: `exteplayer3` und `serviceapp`, wenn die Wiedergabe über den externen Player laufen soll.
 
-Das Plugin enthält **keine Zugangsdaten**. Die Provider-Credentials werden zur
-Laufzeit per Pairing vom Panel geladen und lokal auf dem Gerät gespeichert.
+## Hinweise
+
+- Das Plugin enthält keine Zugangsdaten. Eine auf dem Receiver eingegebene Line wird AES-256-verschlüsselt in `/etc/enigma2/smartysiptv.json` abgelegt und nicht an einen Server übertragen. Ein Pairing-Code holt die Line aus dem Smartys-Panel.
+- Verbindungen bestehen zu: der angegebenen Line, `panel.smartys.tech` (Programmdaten, optional Pairing), `epg.vuplus-community.net` (freies Programm) und YouTube (Trailer).
+- Die Eingabe vom Handy läuft über einen kleinen Server im Heimnetz, nur solange das Eingabefenster offen ist. Seine Adresse steht im QR-Code auf dem Fernseher und trägt ein Zugangswort, ohne das er nicht antwortet.
+- Anbieter mit einem eigenen (selbstsignierten) Zertifikat: in den Einstellungen „Zertifikatsprüfung bei HTTPS-Lines“ ausschalten.
+- Fehler und Abläufe des Players werden unter `/home/root/logs/smarty_debug.log` festgehalten, ohne Zugangsdaten.
+
+## Entwicklung
+
+Quellcode: <https://github.com/smartonaut/smartys-iptv-enigma2>. Vor dem Veröffentlichen läuft der Code durch die Prüfungen, die auch die openATV-Plugin-Repos verwenden:
+
+| Prüfung | Werkzeug | Einstellungen |
+|---|---|---|
+| Format, undefinierte Namen, unbenutzte Importe | Ruff | `pyproject.toml` |
+| Hinweise zum Aufbau | Pylint | `.pylintrc` |
+
+Beide laufen bei jedem Übertragen in das Repository automatisch (`.github/workflows`).
 
 ## Lizenz
 
-MIT — siehe [LICENSE](LICENSE).
+MIT — siehe [LICENSE](LICENSE). Der QR-Code-Generator `plugin/qrgen.py` stammt von Project Nayuki (MIT-Lizenz).

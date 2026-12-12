@@ -15,12 +15,25 @@ import urllib.parse
 import urllib.request
 import ssl
 
-# Ignoriere selbst-signierte/abgelaufene Zertifikate — IPTV-Panels nutzen
-# häufig eigene Zertifikate. (Wie die Desktop-Version, die auch über
-# HttpsURLConnection mit Standard-Zertifikatsvalidierung läuft.)
-_SSL_CTX = ssl.create_default_context()
-_SSL_CTX.check_hostname = False
-_SSL_CTX.verify_mode = ssl.CERT_NONE
+# Zertifikatspruefung fuer Anfragen an die Line: Standard ist AN, damit
+# Benutzername und Passwort nicht an jeden im Netz ausgehaendigt werden.
+# Manche Panels arbeiten mit einem selbstsignierten oder abgelaufenen
+# Zertifikat; fuer sie laesst sich die Pruefung in den Einstellungen
+# abschalten (Schluessel "tls_verify").
+_SSL_PRUEFEND = ssl.create_default_context()
+_SSL_OFFEN = ssl.create_default_context()
+_SSL_OFFEN.check_hostname = False
+_SSL_OFFEN.verify_mode = ssl.CERT_NONE
+
+
+def ssl_context():
+    """TLS-Kontext nach der Einstellung des Nutzers (tls_verify)."""
+    try:
+        from .config import Config
+        pruefen = bool(Config().load().get("tls_verify", True))
+    except Exception:
+        pruefen = True
+    return _SSL_PRUEFEND if pruefen else _SSL_OFFEN
 
 # Für das eigene Panel (panel.smartys.tech) Zertifikatsvalidierung aktiv lassen —
 # dort laufen die Pairing-Credentials, und das Panel hat ein gültiges
@@ -76,7 +89,7 @@ class Credentials(object):
             req = urllib.request.Request(
                 url, headers={"User-Agent": USER_AGENT, "Range": "bytes=0-0"})
             with urllib.request.urlopen(
-                    req, timeout=10, context=_SSL_CTX) as r:
+                    req, timeout=10, context=ssl_context()) as r:
                 final = r.geturl()
                 if final and final != url:
                     return final
@@ -111,7 +124,7 @@ class XtreamApi(object):
         url = "%s/player_api.php?%s" % (self.creds.url, urllib.parse.urlencode(p))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=15, context=_SSL_CTX) as r:
+            with urllib.request.urlopen(req, timeout=15, context=ssl_context()) as r:
                 data = json.loads(r.read().decode("utf-8"))
                 # 0.5.18: Reseller-Backends liefern bei Gate/Fehlversuch
                 # {"error": ..., "status": false} mit HTTP 200 — ohne diesen
@@ -127,7 +140,12 @@ class XtreamApi(object):
         except urllib.error.HTTPError as e:
             raise ApiError(
                 "Line-Zugang abgelehnt (HTTP %s) — wahrscheinlicher Provider-Block" % e.code)
-        except urllib.error.URLError:
+        except urllib.error.URLError as e:
+            if isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+                raise ApiError(
+                    "Das Zertifikat der Line wird nicht anerkannt. Hat dein "
+                    "Anbieter kein gueltiges Zertifikat, laesst sich die "
+                    "Pruefung in den Einstellungen ausschalten.")
             raise ApiError("Line nicht erreichbar — prüfe Internet oder Server")
         except Exception as e:
             raise ApiError(str(e))

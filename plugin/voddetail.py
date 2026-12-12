@@ -113,6 +113,8 @@ class VodDetailScreen(Screen):
         )
         Screen.__init__(self, session)
         self.session = session
+        # Trailer-Umfrage anhalten, sobald der Bildschirm geschlossen wird.
+        self.onClose.append(self._trailer_stopp)
 
         self["header"] = Label(_(name))
         self["subtitle"] = Label(_(""))
@@ -207,6 +209,13 @@ class VodDetailScreen(Screen):
         vlc_player.open_player(self.session, url, name=self.name,
                                servicetype=vlc_player.SERVICE_EXTPLAYER3)
 
+    def _trailer_stopp(self):
+        """Haelt die Umfrage nach dem Trailer an (beim Verlassen)."""
+        try:
+            self._trailer_timer.stop()
+        except Exception:
+            pass
+
     def trailer(self):
         if not self._trailer:
             self.session.open(
@@ -214,6 +223,7 @@ class VodDetailScreen(Screen):
                 MessageBox.TYPE_INFO, timeout=4)
             return
         self["status"].setText(_("Lade Trailer …"))
+        self._trailer_stopp()  # eine fruehere Umfrage darf nicht weiterlaufen
         self._trailer_result = {}
 
         # Download im Hintergrund-Thread — sonst friert der Mainloop bis zu

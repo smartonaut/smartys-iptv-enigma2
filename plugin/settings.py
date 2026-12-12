@@ -18,6 +18,7 @@ OPTIONS = [
     ("confirm_switch", "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"),
     ("preview", "Vorschau (PIP) in der Senderliste"),
     ("show_in_main_menu", "Im Hauptmenü anzeigen (wie XStreamity)"),
+    ("tls_verify", "Zertifikatsprüfung bei HTTPS-Lines"),
 ]
 
 # Sortiermodi — muessen zu channellist.LiveListScreen.SORT_MODES passen.
@@ -40,6 +41,9 @@ class SettingsScreen(Screen):
         Screen.__init__(self, session)
         self.session = session
         self.cfg = Config().load()
+        # Die Abfrage der externen Adresse laeuft ueber einen Timer; er
+        # muss mit dem Bildschirm enden.
+        self.onClose.append(self._timer_stopp)
 
         self["header"] = Label(_("Einstellungen"))
         self["subtitle"] = Label(_("Optionen"))
@@ -235,8 +239,17 @@ class SettingsScreen(Screen):
     def _wan_ip_load(self):
         self._wan_cached = self._wan_ip()
 
+    def _timer_stopp(self):
+        try:
+            self._e_timer.stop()
+        except Exception:
+            pass
+
     def _wan_ip_poll(self):
-        if self._wan_cached:
+        self._wan_versuche = getattr(self, "_wan_versuche", 0) + 1
+        if self._wan_cached or self._wan_versuche >= 15:
+            # Ergebnis da (oder nach 15 s aufgegeben): Timer anhalten, sonst
+            # baut er die Liste jede Sekunde neu.
             try:
                 self._e_timer.stop()
             except Exception:

@@ -100,6 +100,8 @@ class SeriesDetailScreen(Screen):
         )
         Screen.__init__(self, session)
         self.session = session
+        # Trailer-Umfrage anhalten, sobald der Bildschirm geschlossen wird.
+        self.onClose.append(self._trailer_stopp)
 
         self["header"] = Label(_(self.name))
         self["subtitle"] = Label(_(""))
@@ -162,6 +164,13 @@ class SeriesDetailScreen(Screen):
         self.session.open(EpisodeListScreen, self.api, self.series_id,
                           self.name)
 
+    def _trailer_stopp(self):
+        """Haelt die Umfrage nach dem Trailer an (beim Verlassen)."""
+        try:
+            self._trailer_timer.stop()
+        except Exception:
+            pass
+
     def trailer(self):
         from Screens.MessageBox import MessageBox
         from . import player as vlc_player
@@ -172,6 +181,7 @@ class SeriesDetailScreen(Screen):
                 MessageBox.TYPE_INFO, timeout=4)
             return
         self["status"].setText(_("Lade Trailer …"))
+        self._trailer_stopp()  # eine fruehere Umfrage darf nicht weiterlaufen
         self._trailer_result = {}
 
         # Download im Hintergrund-Thread — sonst friert der Mainloop ein.

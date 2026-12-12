@@ -4,13 +4,8 @@
 import base64
 import re
 
-# Fuehrende Nummerierung in Sendernamen: "1. ", "01 - ", "1) ", "1: ".
-# Nicht "RTL2" oder "3sat" — dort steht die Ziffer mitten im Namen.
-_LEADING_NUM = re.compile(r"^\s*\d{1,3}\s*[\.\)\-:]?\s+")
-
 from Screens.MessageBox import MessageBox
 from Components.Label import Label
-from Components.MenuList import MenuList
 from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
@@ -19,6 +14,10 @@ from .screens_base import BaseListScreen
 from . import player as vlc_player
 from . import recorder
 from . import picon
+
+# Fuehrende Nummerierung in Sendernamen: "1. ", "01 - ", "1) ", "1: ".
+# Nicht "RTL2" oder "3sat" — dort steht die Ziffer mitten im Namen.
+_LEADING_NUM = re.compile(r"^\s*\d{1,3}\s*[\.\)\-\:]?\s+")
 
 
 def _b64(s):
@@ -177,7 +176,9 @@ class LiveListScreen(BaseListScreen):
         self["status"].setText(status)
 
     def _on_close(self):
-        for t in (self._preview_timer, self._epg_timer, self._picon_timer):
+        self._closed = True
+        for t in (self._preview_timer, self._epg_timer, self._picon_timer,
+                  getattr(self, "_open_timer", None)):
             try:
                 t.stop()
             except Exception:
@@ -199,13 +200,8 @@ class LiveListScreen(BaseListScreen):
         try:
             streams = self.api.live_streams(self.category_id)
         except Exception as e:
-            try:
-                import traceback, time as _t
-                with open("/home/root/logs/smarty_debug.log", "a") as _f:
-                    _f.write("[%s] channellist._fetch %s\n" % (_t.strftime("%Y-%m-%d %H:%M:%S"), str(e)))
-                    traceback.print_exc(file=_f)
-            except Exception:
-                pass
+            from . import diag
+            diag.log("channellist._fetch: %s" % e)
             err = str(e)
         if err is None and isinstance(streams, list) and streams:
             self.api.list_cache_put("live_streams", streams, self.category_id)
@@ -412,52 +408,67 @@ class LiveListScreen(BaseListScreen):
         # über einem anderen Sender landen.
         self._epg_token = getattr(self, "_epg_token", 0) + 1
         token = self._epg_token
+        self._epg_sid = stream_id
+        self._epg_antworten = {}
 
         def _fetch():
             try:
                 data = self.api.short_epg(stream_id, limit=2)
             except Exception:
                 data = None
-            self._epg_result = (token, stream_id, data)
+            self._epg_antworten[token] = data
 
         import threading
         threading.Thread(target=_fetch, daemon=True).start()
+        self._epg_poll_start()
 
-        # eTimer pollt das Ergebnis und aktualisiert das Label im Mainloop.
-        def _poll():
-            result = getattr(self, "_epg_result", None)
-            if result is None:
-                try:
-                    self._epg_poll_timer.start(200, True)
-                except Exception:
-                    pass
-                return
-            self._epg_result = None
-            tok, sid, data = result
-            cur = self._current_stream()
-            if tok != getattr(self, "_epg_token", 0) or \
-                    (cur and cur.get("stream_id") != sid):
-                return  # veraltet — Sender hat gewechselt
-            listings = (data or {}).get("epg_listings", []) or []
-            if not listings:
-                # 0.5.33: Fallback auf das Backup-EPG (Panel-XML über den
-                # eigenen Server) — genau dafür ist es da, wenn der
-                # Line-Server kein short_epg liefert (gemessen: 0 listings).
-                self._epg_backup_show()
-                return
-            now = listings[0]
-            txt = "Jetzt: %s  (%s–%s)" % (
-                _b64(now.get("title", "")),
-                _fmt_time(now.get("start", "")),
-                _fmt_time(now.get("end", "")),
+    def _epg_poll_start(self):
+        """Laesst den Umfrage-Timer laufen (er wird einmalig angelegt)."""
+        self._epg_poll_ticks = 0
+        try:
+            if getattr(self, "_epg_poll_timer", None) is None:
+                self._epg_poll_timer = eTimer()
+                self._epg_poll_timer.callback.append(self._epg_poll)
+            self._epg_poll_timer.start(200, True)
+        except Exception:
+            pass
+
+    def _epg_poll(self):
+        """Im Mainloop: Antwort des EPG-Threads in die Zeile setzen."""
+        if getattr(self, "_closed", False):
+            return
+        antworten = getattr(self, "_epg_antworten", None) or {}
+        token = getattr(self, "_epg_token", 0)
+        if token not in antworten:
+            # Antwort noch unterwegs: weitersehen, hoechstens 15 s.
+            self._epg_poll_ticks += 1
+            if self._epg_poll_ticks < 75:
+                self._epg_poll_start()
+            return
+        data = antworten.pop(token)
+        cur = self._current_stream()
+        if not cur or cur.get("stream_id") != getattr(self, "_epg_sid", None):
+            return  # veraltet — Sender hat gewechselt
+        listings = (data or {}).get("epg_listings", []) or []
+        if not listings:
+            # 0.5.33: Fallback auf das Backup-EPG (Panel-XML über den
+            # eigenen Server) — genau dafür ist es da, wenn der
+            # Line-Server kein short_epg liefert (gemessen: 0 listings).
+            self._epg_backup_show()
+            return
+        now = listings[0]
+        txt = _("Jetzt: %s  (%s–%s)") % (
+            _b64(now.get("title", "")),
+            _fmt_time(now.get("start", "")),
+            _fmt_time(now.get("end", "")),
+        )
+        if len(listings) > 1:
+            nxt = listings[1]
+            txt += _("    ·    Danach: %s  (%s)") % (
+                _b64(nxt.get("title", "")),
+                _fmt_time(nxt.get("start", "")),
             )
-            if len(listings) > 1:
-                nxt = listings[1]
-                txt += "    ·    Danach: %s  (%s)" % (
-                    _b64(nxt.get("title", "")),
-                    _fmt_time(nxt.get("start", "")),
-                )
-            self["epg"].setText(txt)
+        self["epg"].setText(txt)
 
     def _epg_backup_show(self):
         """0.5.33: Jetzt/Danach aus dem Backup-EPG (epgbackup) anzeigen.
@@ -496,24 +507,17 @@ class LiveListScreen(BaseListScreen):
             return
         s, e, titel = current[0]
         naechste = [p for p in prog if p[0] > jetzt][:1]
-        txt = "Jetzt: %s  (%s–%s)  [Backup]" % (
+        txt = _("Jetzt: %s  (%s–%s)  [Backup]") % (
             titel,
             _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(s))),
             _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(e))),
         )
         if naechste:
-            txt += "    ·    Danach: %s  (%s)" % (
+            txt += _("    ·    Danach: %s  (%s)") % (
                 naechste[0][2],
                 _fmt_time(_time.strftime("%H:%M:%S", _time.localtime(naechste[0][0]))),
             )
         self["epg"].setText(txt)
-
-        self._epg_poll_timer = eTimer()
-        try:
-            self._epg_poll_timer.callback.append(_poll)
-        except Exception:
-            self._epg_poll_timer.timeout.connect(_poll)
-        self._epg_poll_timer.start(200, True)
 
     def on_red(self):
         """ROT = Aufnahme starten/stoppen für den markierten Sender."""

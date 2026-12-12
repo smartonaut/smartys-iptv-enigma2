@@ -389,13 +389,8 @@ class CategoryListScreen(Screen):
         try:
             cats = getattr(self.api, self.category_action)()
         except Exception as e:
-            try:
-                import traceback, time as _t
-                with open("/home/root/logs/smarty_debug.log", "a") as _f:
-                    _f.write("[%s] categories._load %s\n" % (_t.strftime("%Y-%m-%d %H:%M:%S"), str(e)))
-                    traceback.print_exc(file=_f)
-            except Exception:
-                pass
+            from . import diag
+            diag.log("categories._load: %s" % e)
             err = str(e)
         if err is None and isinstance(cats, list) and cats:
             self.api.list_cache_put(self.category_action, cats)
@@ -404,7 +399,7 @@ class CategoryListScreen(Screen):
             if isinstance(cats, list) and cats:
                 self["status"].setText(
                     _("Backend blockt — Liste aus lokalem Speicher (%s)")
-                    % self.api._list_cache_all().get(self.creds.user, {}).get(
+                    % self.api._list_cache_all().get(self.api.creds.user, {}).get(
                         "saved_at", "?"))
             else:
                 self["list"].setList([(

@@ -3,18 +3,27 @@
 
 Wenn ein Eingabe-Screen offen ist, läuft hier ein winziger HTTP-Server
 (nur Python-Stdlib) auf Port 8080. Der Nutzer öffnet im Handy-Browser
-(gleiches WLAN) http://<Box-IP>:8080, tippt dort Text (Passwort, Suchbegriff
-…) und die Box verarbeitet ihn sofort. Kein Fernbedienungs-Gefummel mehr.
+(gleiches WLAN) die Adresse aus dem QR-Code auf dem Fernseher, tippt dort
+Text (Passwort, Suchbegriff …) und die Box verarbeitet ihn sofort. Kein
+Fernbedienungs-Gefummel mehr.
 
-Sicherheit: Der Server existiert NUR solange der aufrufende Screen offen ist
-und wird beim Schließen sofort beendet. Übertragung im LAN (HTTP, kurzlebig).
+Sicherheit: Der Server existiert NUR solange der aufrufende Screen offen
+ist und wird beim Schließen sofort beendet. Die Adresse trägt ein
+Zugangswort, das bei jedem Start neu gewürfelt und nur auf dem Fernseher
+angezeigt wird — ohne dieses Wort antwortet der Server nicht. Die Eingabe
+ist auf wenige Kilobyte begrenzt, Verbindungen ohne Daten werden
+geschlossen.
 """
 
+import secrets
 import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 PORT = 8080
+
+# Hoechstlaenge der Eingabe in Bytes — die Formulare brauchen wenige hundert.
+MAX_BODY = 8192
 
 _PAGE = """<!DOCTYPE html>
 <html><head><meta charset="utf-8">
@@ -45,8 +54,9 @@ button { width: 100%; padding: 12px; font-size: 16px; background: #ffc94d;
   __STATUS__
 </div></body></html>"""
 
-# Standard-Werte (Passwort-Eingabe); werden pro start() überschrieben.
-_params = {
+# Standardwerte (Passwort-Eingabe); jeder start()-Aufruf setzt sie neu und
+# ueberschreibt nur, was der aufrufende Screen tatsaechlich angibt.
+_STANDARD = {
     "title": "Smartys IPTV",
     "hint": "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren.",
     "field_type": "password",
@@ -54,6 +64,7 @@ _params = {
     "button": "Entsperren",
     "form": "",
 }
+_params = dict(_STANDARD)
 
 # Felder fuer Mehrfach-Eingabe: [(name, label, typ, placeholder), ...]
 # Ist fields gesetzt, liefert der Callback ein dict statt eines str.
@@ -62,6 +73,8 @@ _fields = None
 _server = None
 _thread = None
 _callback = None
+# Zugangswort der laufenden Sitzung (leer, solange kein Server laeuft).
+_token = ""
 
 
 def _form_html():
@@ -82,6 +95,8 @@ def _form_html():
 
 
 class _Handler(BaseHTTPRequestHandler):
+    timeout = 10  # eine Verbindung, von der nichts kommt, nicht ewig halten
+
     def _page(self, status):
         html = _PAGE
         werte = dict(_params)
@@ -90,11 +105,46 @@ class _Handler(BaseHTTPRequestHandler):
             html = html.replace("__%s__" % key.upper(), val)
         return html.replace("__STATUS__", status)
 
+    def _kurz(self, code, text):
+        """Antwort ohne Seite (unberechtigte oder uebergrosse Anfrage)."""
+        daten = text.encode("utf-8")
+        self.close_connection = True
+        self.send_response(code)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(daten)))
+        self.end_headers()
+        try:
+            self.wfile.write(daten)
+        except Exception:
+            pass
+
+    def _berechtigt(self):
+        """True, wenn die Anfrage das Zugangswort dieser Sitzung traegt."""
+        if not _token:
+            return False
+        pfad = urllib.parse.urlparse(self.path).path.strip("/")
+        try:
+            return secrets.compare_digest(pfad, _token)
+        except TypeError:
+            return False  # Pfad mit Zeichen ausserhalb des Zugangsworts
+
     def do_GET(self):
+        if not self._berechtigt():
+            self._kurz(404, "Nicht gefunden")
+            return
         self._respond(self._page(""))
 
     def do_POST(self):
-        length = int(self.headers.get("Content-Length", "0"))
+        if not self._berechtigt():
+            self._kurz(404, "Nicht gefunden")
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            length = -1
+        if length < 0 or length > MAX_BODY:
+            self._kurz(413, "Eingabe zu lang")
+            return
         body = self.rfile.read(length).decode("utf-8", "replace")
         params = urllib.parse.parse_qs(body)
         ok = False
@@ -118,6 +168,7 @@ class _Handler(BaseHTTPRequestHandler):
         data = html.encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -132,11 +183,17 @@ def start(callback, title=None, hint=None, field_type=None,
 
     fields: optionale Liste [(name, label, typ, placeholder), ...] fuer ein
     Formular mit mehreren Feldern. Der Callback bekommt dann ein dict
-    {name: wert} statt eines einzelnen Strings.
+    {name: wert} statt eines einzelnen Strings. Die gueltige Adresse steht
+    danach in urls() (sie traegt das Zugangswort dieser Sitzung).
     """
-    global _server, _thread, _callback, _fields
+    global _server, _thread, _callback, _fields, _token
     stop()
+    # Zugangswort je Sitzung neu wuerfeln: es steht nur in der Adresse auf
+    # dem Fernseher (QR-Code), nirgends sonst.
+    _token = secrets.token_hex(6).upper()
     _fields = list(fields) if fields else None
+    _params.clear()
+    _params.update(_STANDARD)
     if title is not None:
         _params["title"] = title
     if hint is not None:
@@ -155,9 +212,10 @@ def start(callback, title=None, hint=None, field_type=None,
 
 
 def stop():
-    global _server, _thread, _callback, _fields
+    global _server, _thread, _callback, _fields, _token
     _callback = None
     _fields = None
+    _token = ""
     if _server is not None:
         try:
             _server.shutdown()
@@ -229,7 +287,9 @@ def accessible_ips():
 
 
 def urls(port=None):
-    """Fertige Handy-URLs inkl. Port, LAN zuerst."""
+    """Fertige Handy-Adressen inkl. Port und Zugangswort, LAN zuerst."""
     if port is None:
         port = PORT
-    return [(label, "http://%s:%d" % (ip, port)) for label, ip in accessible_ips()]
+    pfad = "/" + _token if _token else ""
+    return [(label, "http://%s:%d%s" % (ip, port, pfad))
+            for label, ip in accessible_ips()]

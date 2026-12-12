@@ -13,6 +13,7 @@ from Components.Label import Label
 from Components.MenuList import MenuList
 from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
+from enigma import eTimer
 
 from . import theme
 from . import picon
@@ -100,6 +101,16 @@ class VodListScreen(Screen):
             },
         )
         self["list"].onSelectionChanged.append(self._on_selection_changed)
+        # Das Cover kommt aus dem Lader-Thread (picon); ein kurzer Timer
+        # zeigt es, sobald es abgelegt ist (bis zu 10 s nachsehen).
+        self._cover_key = None
+        self._cover_ticks = 0
+        self._cover_timer = eTimer()
+        try:
+            self._cover_timer.callback.append(self._cover_zeigen)
+        except Exception:
+            self._cover_timer.timeout.connect(self._cover_zeigen)
+        self.onClose.append(self._cover_stopp)
         self.onLayoutFinish.append(self._load)
 
     def _build_api(self):
@@ -131,7 +142,7 @@ class VodListScreen(Screen):
         self._on_selection_changed()
 
     def _on_selection_changed(self):
-        """Lädt das Poster des markierten Films."""
+        """Fordert das Poster des markierten Films an (ohne zu blockieren)."""
         sel = self["list"].getCurrent()
         if not sel or not sel[1]:
             self["poster"].hide()
@@ -141,18 +152,46 @@ class VodListScreen(Screen):
         if not cover:
             self["poster"].hide()
             return
+        key = "vod_%s" % item.get("stream_id")
+        path = picon.logo_path(key)
+        if os.path.exists(path):
+            self._cover_setzen(path)
+            return
+        # Noch nicht im Cache: im Hintergrund laden lassen und spaeter
+        # anzeigen. Der Download lief bisher direkt hier und hielt dabei
+        # die Bedienung an.
+        self["poster"].hide()
+        picon.request(cover, key, size=(theme.scale(200), theme.scale_y(300)))
+        self._cover_key = key
+        self._cover_ticks = 0
+        self._cover_timer.start(400, True)
+
+    def _cover_zeigen(self):
+        """Zeigt das Cover, sobald der Lader-Thread es abgelegt hat."""
+        key = self._cover_key
+        if not key:
+            return
+        path = picon.logo_path(key)
+        if os.path.exists(path):
+            self._cover_key = None
+            self._cover_setzen(path)
+        elif self._cover_ticks < 25:  # bis zu 10 s warten
+            self._cover_ticks += 1
+            self._cover_timer.start(400, True)
+
+    def _cover_setzen(self, path):
         try:
-            path = picon._download(cover, "vod_%s" % item.get("stream_id"),
-                                   size=(theme.scale(200), theme.scale_y(300)))
-            if path and os.path.exists(path):
-                pix = LoadPixmap(path)
-                if pix is not None:
-                    self["poster"].instance.setPixmap(pix)
-                    self["poster"].show()
-                    return
+            pix = LoadPixmap(path)
+            if pix is not None:
+                self["poster"].instance.setPixmap(pix)
+                self["poster"].show()
+                return
         except Exception:
             pass
         self["poster"].hide()
+
+    def _cover_stopp(self):
+        self._cover_timer.stop()
 
     def on_select(self):
         sel = self["list"].getCurrent()

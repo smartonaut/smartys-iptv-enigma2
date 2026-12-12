@@ -12,7 +12,6 @@ from Screens.Screen import Screen
 from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
-from enigma import eTimer
 
 from . import theme
 from . import recorder

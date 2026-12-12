@@ -7,16 +7,13 @@ deshalb werden JPEGs per ffmpeg nach PNG konvertiert.
 """
 
 import os
-import ssl
 import subprocess
 import threading
 import urllib.request
 
-CACHE_DIR = "/tmp/smartys_picons"
+from .api import ssl_context
 
-_SSL_CTX = ssl.create_default_context()
-_SSL_CTX.check_hostname = False
-_SSL_CTX.verify_mode = ssl.CERT_NONE
+CACHE_DIR = "/tmp/smartys_picons"
 
 USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
               "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -25,6 +22,8 @@ USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
 _queue = []
 _lock = threading.Lock()
 _worker = None
+# Weckt den Lader-Thread, sobald ein Bild angefragt ist.
+_wakeup = threading.Event()
 # URLs, deren Download einmal fehlgeschlagen ist — nicht bei jedem
 # Selection-Change erneut (8s Timeout) versuchen.
 _failed = set()
@@ -90,7 +89,7 @@ def _download(icon_url, stream_id, size=None):
         pass
     try:
         req = urllib.request.Request(icon_url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=8, context=_SSL_CTX) as r:
+        with urllib.request.urlopen(req, timeout=8, context=ssl_context()) as r:
             data = r.read()
         if not data:
             return None
@@ -114,17 +113,17 @@ def _download(icon_url, stream_id, size=None):
 def _worker_loop():
     while True:
         with _lock:
-            if not _queue:
-                item = None
-            else:
-                item = _queue.pop(0)
+            item = _queue.pop(0) if _queue else None
         if item is None:
-            import time
-            time.sleep(0.2)
+            # Schlafen, bis ein Bild angefragt ist (hoechstens eine halbe
+            # Sekunde), statt staendig nachzusehen.
+            _wakeup.wait(0.5)
+            _wakeup.clear()
             continue
-        icon_url, stream_id = item
+        icon_url, stream_id = item[0], item[1]
+        size = item[2] if len(item) > 2 else None
         try:
-            _download(icon_url, stream_id)
+            _download(icon_url, stream_id, size)
         except Exception:
             pass
 
@@ -147,16 +146,22 @@ def clear_cache():
         pass
 
 
-def request(icon_url, stream_id):
-    """Fordert das Laden eines Logos an (asynchron, nicht blockierend)."""
+def request(icon_url, stream_id, size=None):
+    """Fordert das Laden eines Bildes an (asynchron, nicht blockierend).
+
+    size: optionale Zielgroesse (Breite, Hoehe) fuer Covers, die per
+    ffmpeg skaliert werden.
+    """
     global _worker
     if not icon_url or not stream_id or has_logo(stream_id):
         return
     with _lock:
         # Keine Duplikate in die Queue legen (sonst lädt der Worker dieselbe
         # fehlgeschlagene URL bei jedem Selection-Change erneut und immer wieder).
-        if (icon_url, stream_id) not in _queue:
-            _queue.append((icon_url, stream_id))
+        if not any(item[0] == icon_url and item[1] == stream_id
+                   for item in _queue):
+            _queue.append((icon_url, stream_id, size))
+    _wakeup.set()
     if _worker is None:
         _worker = threading.Thread(target=_worker_loop, daemon=True)
         _worker.start()

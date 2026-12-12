@@ -9,6 +9,7 @@ Backup-Kette im Player:
 Download + Parse laufen im Hintergrund-Thread, der Index wird als JSON
 gecacht (TTL 24h). lookup() liefert (now_event, next_event) oder None.
 """
+import datetime
 import json
 import lzma
 import os
@@ -68,8 +69,8 @@ def setze_laender(laender):
     bekannt sind. Ein leerer Treffer laesst die Einstellung unveraendert —
     sonst wuerde ein einzelner fehlgeschlagener Abruf das EPG abschalten.
     """
-    laender = [str(l).upper() for l in (laender or []) if l]
-    laender = [l for l in laender if l in EPG_SOURCES]
+    laender = [str(land).upper() for land in (laender or []) if land]
+    laender = [land for land in laender if land in EPG_SOURCES]
     if laender:
         _LAENDER["aktiv"] = tuple(sorted(set(laender)))
 
@@ -133,8 +134,10 @@ def normalize(name):
 def _parse_ts(text):
     """'20261011051500 +0200' -> epoch-Sekunden."""
     try:
-        t = time.strptime(text, "%Y%m%d%H%M%S %z")
-        return int(time.mktime(t)) - time.timezone
+        # Die angegebene Zeitzone (+0100) mitrechnen: mktime() wuerde sie
+        # verwerfen und die Zeit als Ortszeit der Box lesen (eine Stunde daneben).
+        return int(datetime.datetime.strptime(
+            text, "%Y%m%d%H%M%S %z").timestamp())
     except Exception:
         return None
 
@@ -383,7 +386,6 @@ def enigma_epg(channel_name, ab_ts=None, stunden=24):
     """
     try:
         from enigma import eEPGCache, eServiceReference
-        from ServiceReference import ServiceReference as SR
     except Exception:
         return []
 

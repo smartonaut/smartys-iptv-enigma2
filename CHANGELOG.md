@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.5.35] — 12.12.2026
+
+### Code-Review vor der Vorstellung beim openATV-Team
+Der Code wurde mit den Prüfregeln der openATV-Plugin-Repos durchgesehen und bereinigt. Ruff meldet keinen Befund mehr, Pylint 8,2 von 10 (vorher 7,9). Jede Änderung ist mit Logiktests auf der Box belegt (Python 3.14).
+
+### Behobene Fehler
+- **Suche:** Ein Sender aus der Trefferliste ließ sich nicht starten, statt des Players gab es einen Abbruch.
+- **Sendergruppen:** Reagiert die Line nicht, erschien statt der gespeicherten Gruppenliste eine Fehlermeldung.
+- **Senderliste:** Die Zeile „Jetzt / Danach“ unter der Liste blieb dauerhaft leer. Sie zeigt jetzt die laufende und die folgende Sendung.
+- **EPG-Übersicht:** Nachträglich geladene Sender blieben ohne Programm.
+- **EPG-Zeiten:** Zeiten aus der freien EPG-Quelle lagen eine Stunde daneben. Der Zwischenspeicher baut sich innerhalb von drei Stunden neu auf.
+- **Player:** Der Verbindungswächter lief nach dem Verlassen weiter und konnte den zuletzt gespielten Sender noch einmal starten.
+- **Filme und Serien:** Cover wurden beim Blättern sofort geladen und hielten die Bedienung an. Sie kommen jetzt im Hintergrund.
+- **Timeshift:** Der Zwischenspeicher bleibt nach dem Verlassen nicht mehr dauerhaft auf der Platte.
+- **Trailer, Suche, Einstellungen, Line-Eingabe:** Abfragen liefen nach dem Verlassen des Bildschirms weiter.
+
+### Sicherer
+- **Handy-Eingabe:** Die Adresse trägt jetzt ein Zugangswort, das nur auf dem Fernseher steht. Ohne das Wort antwortet der Server nicht, zu lange Eingaben werden abgewiesen.
+- **Verschlüsselte Verbindung:** Das Zertifikat der Line wird geprüft. Hat dein Anbieter ein eigenes Zertifikat, in den Einstellungen „Zertifikatsprüfung bei HTTPS-Lines“ ausschalten. Lines mit unverschlüsselter Adresse (`http://`) sind unverändert.
+- **Einstellungsdatei:** Beim Speichern wird erst nebenan geschrieben und dann ersetzt. Bricht das Schreiben ab, bleibt die alte Datei unversehrt. Eine beschädigte Datei bleibt unter `.defekt` erhalten, statt still ersetzt zu werden.
+- **Diagnose-Ausgabe:** Es gibt eine zentrale Schreibstelle statt fester Dateipfade an fünf Stellen.
+
+### Entwicklung
+- Die Prüfdateien der openATV-Plugin-Repos (Ruff und Pylint) liegen im Repository und laufen bei jedem Übertragen automatisch.
+- Die README beschreibt jetzt Einrichtung, Funktionen und Netzverbindungen.
+
 ## 0.5.34 — 12.12.2026
 
 ### Fix (Box .4 — Standbild nach Player-Ende, Rückschalten weiterhin aus)

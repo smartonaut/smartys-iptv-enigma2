@@ -9,10 +9,7 @@ Gleiche Such-Semantik wie die Desktop-Version: case-insensitive Substring
 auf dem Namen, reines lokales Filtern, Treffer-Kappe.
 """
 
-import os
 import threading
-import urllib.parse
-import urllib.request
 
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
@@ -344,7 +341,7 @@ class SearchScreen(Screen):
         payload = sel[1] if isinstance(sel[1], (tuple, list)) and sel[1] else None
         kind, item = payload if payload else (None, None)
         if kind == "live":
-            from . import vlc_player
+            from . import player as vlc_player
             url = self.api.creds.stream_url(item.get("stream_id"), "ts")
             vlc_player.open_player(self.session, url,
                                    name=item.get("name", ""),
@@ -390,4 +387,5 @@ class SearchScreen(Screen):
                     pass
 
     def _web_close(self):
+        self._web_timer.stop()
         unlock_web.stop()

@@ -12,8 +12,6 @@ Beide nutzen Enigma2-ConfigListScreen (ConfigPassword-Felder), damit die
 Passwörter beim Tippen verdeckt bleiben und nirgends im Klartext liegen,
 außer im flüchtigen ConfigText-Objekt.
 """
-import urllib.parse
-import urllib.request
 
 from Screens.Screen import Screen
 from Components.ActionMap import ActionMap
@@ -265,6 +263,7 @@ class UnlockScreen(ConfigListScreen, Screen):
             self.unlock_now()   # Handy-Weg entsperrt direkt
 
     def _web_close(self):
+        self._web_timer.stop()
         unlock_web.stop()
 
 
@@ -413,6 +412,7 @@ class LineEntryScreen(ConfigListScreen, Screen):
                     pass
 
     def _web_close(self):
+        self._web_timer.stop()
         unlock_web.stop()
 
     def save_line(self):

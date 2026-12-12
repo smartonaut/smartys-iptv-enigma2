@@ -36,9 +36,15 @@ def main(*args, **kwargs):
         pkg = __name__.rsplit(".", 1)[0]
     except Exception:
         pkg = ""
+    # Module mit Prozess-Zustand (Aufnahme-Planer, EPG- und Logo-Lader,
+    # Handy-Server) bleiben geladen: Wuerden sie mit dem Cache verworfen,
+    # entstuende beim naechsten Oeffnen eine zweite Instanz neben der alten
+    # (zweiter Planer, zweiter Lader-Thread).
+    behalten = ("recorder", "epgbackup", "epgexport", "picon", "unlock_web")
     if pkg:
         for modname in list(sys.modules.keys()):
-            if modname == pkg or modname.startswith(pkg + "."):
+            if (modname == pkg or modname.startswith(pkg + ".")) \
+                    and modname.rsplit(".", 1)[-1] not in behalten:
                 del sys.modules[modname]
     from . import mainmenu
     # 0.5.34: Den vorherigen TV-Sender so FRUEH wie möglich merken — VOR

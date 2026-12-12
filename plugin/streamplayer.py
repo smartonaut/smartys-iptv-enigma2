@@ -155,9 +155,9 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         self["progress"] = ProgressBar()
         self["logo"] = Pixmap()
         self["infobar_bg"] = Label()
-        self["help"] = Label(
+        self["help"] = Label(_(
             "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    "
-            "EXIT = Zurück")
+            "EXIT = Zurück"))
 
         self["actions"] = ActionMap(
             ["OkCancelActions", "DirectionActions", "ColorActions",
@@ -197,12 +197,17 @@ class StreamPlayerScreen(InfoBarBase, Screen):
     def _on_close_flags(self):
         self._closed = True
         try:
-            if self._end_timer is not None:
-                self._end_timer.stop()
+            # Verbindungswaechter anhalten, sonst greift er nach dem
+            # Verlassen des Bildschirms noch in die Wiedergabe ein.
+            for t in (getattr(self, "_wd_timer", None), self._end_timer):
+                if t is not None:
+                    t.stop()
         except Exception:
             pass
 
     def play_stream(self, watchdog=True):
+        if getattr(self, "_closed", False):
+            return  # der Player wurde bereits verlassen
         try:
             ref = eServiceReference(int(self.servicetype), 0, self.streamurl)
             ref.setName(self.streamurl)
@@ -275,6 +280,10 @@ class StreamPlayerScreen(InfoBarBase, Screen):
 
     def _watchdog_tick(self):
         try:
+            if self._closed:
+                # Der Player wurde verlassen: nicht mehr eingreifen.
+                self._wd_timer.stop()
+                return
             if self._wd_tries >= 3:
                 self._wd_timer.stop()
                 return
@@ -312,8 +321,6 @@ class StreamPlayerScreen(InfoBarBase, Screen):
 
         Backup-Kette: Provider short_epg -> freies EPG (Rytec).
         """
-        print("[SmartysIPTV] _load_epg api=%s stream_id=%s" % (
-            self.api is not None, self.stream_id))
         self._backup_tried = False
         if not self.api or not self.stream_id:
             return
@@ -324,9 +331,9 @@ class StreamPlayerScreen(InfoBarBase, Screen):
                 self._epg_now = listings[0]
             if len(listings) > 1:
                 self._epg_next = listings[1]
-            print("[SmartysIPTV] EPG listings=%d" % len(listings))
         except Exception as e:
-            print("[SmartysIPTV] EPG-Fehler: %r" % e)
+            from . import diag
+            diag.log("streamplayer._load_epg: %r" % e)
             self._epg_now = None
             self._epg_next = None
         if self._epg_now is None:
@@ -687,24 +694,35 @@ class StreamPlayerScreen(InfoBarBase, Screen):
               "Wirklich umschalten?"),
             MessageBox.TYPE_YESNO)
 
+    def _timeshift_loeschen(self):
+        """Entfernt den Timeshift-Puffer dieses Player-Besuchs.
+
+        Der Puffer ist eine Zwischenablage zum Verschieben innerhalb der
+        Sendung. Nach dem Verlassen des Players wird er nicht mehr
+        gebraucht und blieb bisher dauerhaft auf der Platte stehen.
+        """
+        path = self._timeshift_path
+        self._timeshift_path = None
+        if not path or not os.path.exists(path):
+            return
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
     def quit(self):
-        # 0.5.33: Diagnose — EXIT im Video-Player? Wird mit in den
-        # Debug-Log geschrieben, um den Exit-Pfad des Nutzers zu sehen.
-        try:
-            import time as _t
-            with open("/home/root/logs/smarty_debug.log", "a") as _f:
-                _f.write("[%s] streamplayer: quit() — EXIT im Video-Player\n"
-                         % _t.strftime("%Y-%m-%d %H:%M:%S"))
-        except Exception:
-            pass
-        try:
-            self._progress_timer.stop()
-            self._hide_timer.stop()
-            if self._ts_end_timer is not None:
-                self._ts_end_timer.stop()
-        except Exception:
-            pass
-        # Laufende Timeshift-Aufnahme beenden (Buffer bleibt erhalten).
+        from . import diag
+        diag.log("streamplayer: quit() — EXIT im Video-Player")
+        # Alle Timer anhalten, darunter der Verbindungswaechter: sonst
+        # startet er nach dem Verlassen den letzten Sender noch einmal.
+        for t in (self._progress_timer, self._hide_timer, self._end_timer,
+                  self._ts_end_timer, getattr(self, "_wd_timer", None)):
+            try:
+                if t is not None:
+                    t.stop()
+            except Exception:
+                pass
+        # Laufende Timeshift-Aufnahme beenden.
         if self._timeshift_proc is not None:
             try:
                 self._timeshift_proc.terminate()
@@ -720,4 +738,5 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             self.session.nav.stopService()
         except Exception:
             pass
+        self._timeshift_loeschen()
         self.close()

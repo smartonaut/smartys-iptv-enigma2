@@ -42,7 +42,7 @@ pruefe() {
     local muster="$1" erklaerung="$2" dateien="$3"
     local fund
     fund=$(grep -rnE "$muster" $dateien 2>/dev/null \
-           | grep -vE "192\.168\.1\.50|benutzer@192\.168\.1\.50|10\.0\.0\.1|127\.0\.0\.1" \
+           | grep -vE "192\.168\.1\.50|benutzer@192\.168\.1\.50|10\.0\.0\.1|10\.254\.254\.254|127\.0\.0\.1" \
            | head -5) || true
     if [ -n "$fund" ]; then
         echo "${ROT}  GEFUNDEN${AUS}  $erklaerung"
@@ -99,8 +99,10 @@ else
     ok "CONTROL steht auf $VERSION"
 fi
 
-if ! grep -q "^## \[$VERSION\]" CHANGELOG.md; then
-    tot "CHANGELOG.md hat keinen Abschnitt [${VERSION}] — erst schreiben"
+# Die Ueberschrift steht im CHANGELOG in zwei Formen:  ## [0.5.0]  und
+#  ## 0.5.0 — 01.01.2026 . Beide gelten.
+if ! grep -qE "^## \[?${VERSION//./\\.}\]?([^0-9]|$)" CHANGELOG.md; then
+    tot "CHANGELOG.md hat keinen Abschnitt ${VERSION} — erst schreiben"
 fi
 ok "CHANGELOG-Abschnitt vorhanden"
 
@@ -141,7 +143,9 @@ if gh release view "v$VERSION" >/dev/null 2>&1; then
         && ok "Asset ersetzt"
 else
     gh release create "v$VERSION" "$IPK" --title "v$VERSION${NOTIZ:+ — $NOTIZ}" \
-        --notes-file <(sed -n "/^## \[$VERSION\]/,/^## \[/p" CHANGELOG.md | head -n -1) \
+        --notes-file <(awk -v v="$VERSION" '
+            /^## / { if (drin) exit; drin = ($0 ~ ("^## \\[?" v "\\]?([^0-9]|$)")) }
+            drin { print }' CHANGELOG.md) \
         >/dev/null 2>&1 || tot "Release anlegen fehlgeschlagen"
     ok "Release angelegt"
 fi

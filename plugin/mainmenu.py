@@ -25,12 +25,8 @@ def _debug(msg):
     Dient der Diagnose der Kanal-Rückkehr beim Player-Ende — der
     Enigma2-Stdout wird sonst nirgends geloggt.
     """
-    try:
-        import time as _t
-        with open("/home/root/logs/smarty_debug.log", "a") as _f:
-            _f.write("[%s] %s\n" % (_t.strftime("%Y-%m-%d %H:%M:%S"), msg))
-    except Exception:
-        pass
+    from . import diag
+    diag.log(msg)
 
 
 def _ref_is_leer(ref):

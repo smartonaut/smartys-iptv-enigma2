@@ -308,7 +308,7 @@ class EpgOverviewScreen(Screen):
             if not start or not ende:
                 continue
             zeilen.append({
-                "sender": name,
+                "sender": sender.get("name", "?"),
                 "stream_id": sid,
                 "titel": _b64(ep.get("title", "")),
                 "start": start,

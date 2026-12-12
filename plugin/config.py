@@ -18,6 +18,7 @@ VERSCHLÜSSELTE SPEICHERUNG (Sicherheits-Passwort-Feature):
 """
 import os
 import json
+import copy
 import secrets
 import hashlib
 
@@ -37,6 +38,9 @@ DEFAULTS = {
     # genau einer Line (providers[0]); bei mehreren Lines koennen sich die
     # IDs ueberschneiden.
     "favorites": [],
+    # Zertifikatspruefung bei HTTPS-Lines; ausschalten, wenn der Anbieter
+    # ein selbstsigniertes oder abgelaufenes Zertifikat verwendet.
+    "tls_verify": True,
 }
 
 _PW_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789"
@@ -214,14 +218,23 @@ class Config(object):
 
     # ---- Laden/Speichern ----
     def load(self):
+        self._data = {}
         try:
             with open(CONFIG_FILE, "r") as f:
-                self._data = json.load(f)
-        except (IOError, ValueError):
-            self._data = {}
+                daten = json.load(f)
+        except ValueError:
+            # Die Datei ist beschaedigt (z. B. ein unterbrochenes Schreiben).
+            # Sie bleibt unter eigenem Namen erhalten, statt beim naechsten
+            # Speichern still ueberschrieben zu werden.
+            self._kaputte_datei_weglegen()
+            daten = None
+        except IOError:
+            daten = None  # es gibt noch keine Datei
+        if isinstance(daten, dict):
+            self._data = daten
         # Fehlende Optionen mit Standardwerten auffüllen.
         for k, v in DEFAULTS.items():
-            self._data.setdefault(k, v)
+            self._data.setdefault(k, copy.deepcopy(v))
         # Identität früh sichern: so entsteht der Spiegel schon beim ersten
         # Config-Load (irgendein Screen), nicht erst wenn der Pairing-Screen
         # geöffnet wird. Überlebt der Spiegel einen Reflash, ist die ID auch
@@ -234,13 +247,27 @@ class Config(object):
                 pass
         return self
 
+    def _kaputte_datei_weglegen(self):
+        try:
+            os.replace(CONFIG_FILE, CONFIG_FILE + ".defekt")
+            print("[SmartysIPTV] Die Einstellungsdatei war beschaedigt und "
+                  "liegt jetzt unter %s.defekt" % CONFIG_FILE)
+        except OSError:
+            pass
+
     def save(self):
         try:
             if not os.path.isdir(CONFIG_DIR):
                 os.makedirs(CONFIG_DIR)
-            with open(CONFIG_FILE, "w") as f:
+            # Erst nebenan schreiben, dann umbenennen: Bleibt das Schreiben
+            # mitten drin stecken, bleibt die alte Datei unversehrt.
+            tmp = CONFIG_FILE + ".tmp"
+            with open(tmp, "w") as f:
                 json.dump(self._data, f, indent=2)
-        except IOError as exc:
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, CONFIG_FILE)
+        except (IOError, OSError) as exc:
             # Read-only rootfs etc. — nicht fatal, aber mindestens loggen,
             # damit Pairing-/Settings-Probleme nicht still verschluckt werden.
             try:
