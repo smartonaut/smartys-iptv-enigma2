@@ -12,6 +12,7 @@ from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
 
+from . import _
 from .config import Config
 from .api import (pair_with_panel, providers_to_credentials, ApiError,
                   delete_player_remote)

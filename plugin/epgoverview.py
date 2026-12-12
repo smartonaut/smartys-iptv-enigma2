@@ -21,6 +21,7 @@ from Components.Label import Label
 from Components.MenuList import MenuList
 from enigma import eTimer
 
+from . import _
 from . import theme
 from . import recorder
 
@@ -53,12 +54,12 @@ class EpgOverviewScreen(Screen):
     MAX_SENDER = 40
 
     tasten = [
-        (theme.TASTE_OK, "OK", "Timer setzen"),
-        (theme.TASTE_GRUEN, "GRÜN", "Tag vor"),
-        (theme.TASTE_GELB, "GELB", "Tag zurück"),
-        (theme.TASTE_BLAU, "BLAU", "Wiederholen"),
-        (theme.TASTE_ROT, "ROT", "Neu laden"),
-        (None, "EXIT", "Zurück"),
+        (theme.TASTE_OK, "OK", _("Timer setzen")),
+        (theme.TASTE_GRUEN, "GRÜN", _("Tag vor")),
+        (theme.TASTE_GELB, "GELB", _("Tag zurück")),
+        (theme.TASTE_BLAU, "BLAU", _("Wiederholen")),
+        (theme.TASTE_ROT, "ROT", _("Neu laden")),
+        (None, "EXIT", _("Zurück")),
     ]
 
     def __init__(self, session, api, cfg, category_id=None):
@@ -161,9 +162,9 @@ class EpgOverviewScreen(Screen):
 
     def _datum_text(self):
         if self._tag == 0:
-            return "Heute"
+            return _("Heute")
         if self._tag == 1:
-            return "Morgen"
+            return _("Morgen")
         ab, _bis = self._fenster()
         return time.strftime("%A, %d.%m.", time.localtime(ab))
 

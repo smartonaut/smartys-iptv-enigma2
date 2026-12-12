@@ -19,6 +19,7 @@ import secrets
 import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from . import _
 
 PORT = 8080
 
@@ -58,10 +59,10 @@ button { width: 100%; padding: 12px; font-size: 16px; background: #ffc94d;
 # ueberschreibt nur, was der aufrufende Screen tatsaechlich angibt.
 _STANDARD = {
     "title": "Smartys IPTV",
-    "hint": "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren.",
+    "hint": _("Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."),
     "field_type": "password",
-    "placeholder": "Passwort",
-    "button": "Entsperren",
+    "placeholder": _("Passwort"),
+    "button": _("Entsperren"),
     "form": "",
 }
 _params = dict(_STANDARD)
@@ -130,20 +131,20 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if not self._berechtigt():
-            self._kurz(404, "Nicht gefunden")
+            self._kurz(404, _("Nicht gefunden"))
             return
         self._respond(self._page(""))
 
     def do_POST(self):
         if not self._berechtigt():
-            self._kurz(404, "Nicht gefunden")
+            self._kurz(404, _("Nicht gefunden"))
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             length = -1
         if length < 0 or length > MAX_BODY:
-            self._kurz(413, "Eingabe zu lang")
+            self._kurz(413, _("Eingabe zu lang"))
             return
         body = self.rfile.read(length).decode("utf-8", "replace")
         params = urllib.parse.parse_qs(body)

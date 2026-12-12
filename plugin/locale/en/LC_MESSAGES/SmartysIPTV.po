@@ -1,0 +1,757 @@
+# Smartys IPTV (Enigma2)
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartysIPTV\n"
+"PO-Revision-Date: 2026-12-12 15:00+0100\n"
+"Last-Translator: Smartys\n"
+"Language-Team: Smartys\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Smartys IPTV\n"
+
+msgid "\n\nWiederholt sich jede Woche am %s um %s."
+msgstr "\n\nRepeats every week on %s at %s."
+
+msgid "    ·    Danach: %s  (%s)"
+msgstr "    ·    Next: %s  (%s)"
+
+msgid "   (%.1f GB frei)"
+msgstr "   (%.1f GB free)"
+
+msgid "  (%.1f GB frei)"
+msgstr "  (%.1f GB free)"
+
+msgid "  ↻ täglich"
+msgstr "  ↻ daily"
+
+msgid "  ↻ wöchentlich"
+msgstr "  ↻ weekly"
+
+msgid "%d Episoden"
+msgstr "%d episodes"
+
+msgid "%d Filme"
+msgstr "%d movies"
+
+msgid "%d Gruppen ausgeblendet — GELB holt einzelne zurück"
+msgstr "%d groups hidden — YELLOW restores single ones"
+
+msgid "%d Gruppen wieder eingeblendet"
+msgstr "%d groups shown again"
+
+msgid "%d Kategorien"
+msgstr "%d categories"
+
+msgid "%d Kategorien · %d ausgeblendet (GELB ein/aus)"
+msgstr "%d categories · %d hidden (YELLOW on/off)"
+
+msgid "%d Sender"
+msgstr "%d channels"
+
+msgid "%d Sender aus dem Cache"
+msgstr "%d channels from cache"
+
+msgid "%d Sender aus dem Cache, lade %d nach …"
+msgstr "%d channels from cache, loading %d more …"
+
+msgid "%d Sender · %d Filme · %d Serien — GRÜN für Eingabe, Handy: %s"
+msgstr "%d channels · %d movies · %d series — GREEN to type, phone: %s"
+
+msgid "%d Sender — ohne Line testen"
+msgstr "%d channels — try without a line"
+
+msgid "%d Sendungen"
+msgstr "%d programmes"
+
+msgid "%d Sendungen · lade %d/%d Sender …"
+msgstr "%d programmes · loading %d/%d channels …"
+
+msgid "%d Serien"
+msgstr "%d series"
+
+msgid "%d Treffer für „%s“"
+msgstr "%d results for “%s”"
+
+msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
+msgstr "%d scheduled recording(s) — OK to cancel"
+
+msgid "%s ist jetzt Favorit"
+msgstr "%s is now a favourite"
+
+msgid "%s ist kein Favorit mehr"
+msgstr "%s is no longer a favourite"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%s · %d Sendungen — GRÜN/GELB blättert Tage"
+msgstr "%s · %d programmes — GREEN/YELLOW turns pages"
+
+msgid ".. (übergeordnet)"
+msgstr ".. (parent)"
+
+msgid "Abbrechen"
+msgstr "Cancel"
+
+msgid "Abspielen"
+msgstr "Play"
+
+msgid "Alle"
+msgstr "All"
+
+msgid "Alle Gruppen wieder sichtbar"
+msgstr "All groups visible again"
+
+msgid "Alle aus/an"
+msgstr "All off/on"
+
+msgid "Alphabetisch A-Z"
+msgstr "Alphabetical A-Z"
+
+msgid "Alphabetisch Z-A"
+msgstr "Alphabetical Z-A"
+
+msgid "Am Handy öffnen: %s"
+msgstr "Open on your phone: %s"
+
+msgid "Anbieter"
+msgstr "Provider"
+
+msgid "Aufnahme"
+msgstr "Recording"
+
+msgid "Aufnahme '%s' wirklich abbrechen?"
+msgstr "Really cancel recording '%s'?"
+
+msgid "Aufnahme beendet:\n%s"
+msgstr "Recording finished:\n%s"
+
+msgid "Aufnahme fehlgeschlagen: %s"
+msgstr "Recording failed: %s"
+
+msgid "Aufnahme gestartet:\n%s"
+msgstr "Recording started:\n%s"
+
+msgid "Aufnahme läuft!\nBeim Umschalten wird sie beendet.\nWirklich umschalten?"
+msgstr "A recording is running!\nSwitching will stop it.\nReally switch?"
+
+msgid "Aufnahme programmieren:\n%s\n%s–%s\n\n%s\n\nFortfahren?"
+msgstr "Schedule recording:\n%s\n%s–%s\n\n%s\n\nContinue?"
+
+msgid "Aufnahme starten: %s\n\n%s\n\nFortfahren?"
+msgstr "Start recording: %s\n\n%s\n\nContinue?"
+
+msgid "Aufnahme vormerken:\n\n%s\n%s–%s%s\n\n%s\n\nFortfahren?"
+msgstr "Set a recording reminder:\n\n%s\n%s–%s%s\n\n%s\n\nContinue?"
+
+msgid "Aufnahme-Verzeichnis:  %s%s"
+msgstr "Recording folder:  %s%s"
+
+msgid "Aufnahmen jetzt nach: %s"
+msgstr "Recordings now go to: %s"
+
+msgid "Aufnahmeverzeichnis"
+msgstr "Recording folder"
+
+msgid "Ausblenden"
+msgstr "Hide"
+
+msgid "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)"
+msgstr "Hidden groups:  %d  (OK = show all again)"
+
+msgid "Ausgeblendete Gruppen:  keine"
+msgstr "Hidden groups:  none"
+
+msgid "Auswahl"
+msgstr "Select"
+
+msgid "Backend blockt — Filme aus lokalem Speicher"
+msgstr "Server blocking — movies from local storage"
+
+msgid "Backend blockt — Liste aus lokalem Speicher (%s)"
+msgstr "Server blocking — list from local storage (%s)"
+
+msgid "Backend blockt — Senderliste aus lokalem Speicher (%s)"
+msgstr "Server blocking — channel list from local storage (%s)"
+
+msgid "Backend blockt — Serien aus lokalem Speicher"
+msgstr "Server blocking — series from local storage"
+
+msgid "Beenden"
+msgstr "Quit"
+
+msgid "Benutzername"
+msgstr "Username"
+
+msgid "Benutzername fehlt"
+msgstr "Username missing"
+
+msgid "Bis Ende der Sendung (%s)"
+msgstr "Until end of programme (%s)"
+
+msgid "Bitte Passwort eingeben"
+msgstr "Please enter the password"
+
+msgid "Cache & Logos leeren  (EPG/Daten neu laden)"
+msgstr "Clear cache & logos  (reload EPG/data)"
+
+msgid "Danach:  %s"
+msgstr "Next:  %s"
+
+msgid "Danach:  %s  %s"
+msgstr "Next:  %s  %s"
+
+msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
+msgstr "Your line allows %d connections. While recording, %d remain for watching — so you can keep switching."
+
+msgid "Deine Line erlaubt EINE Verbindung. Während der Aufnahme läuft belegt sie diese — du kannst in dieser Zeit keinen anderen Sender schauen."
+msgstr "Your line allows ONE connection. While a recording runs it uses that connection — you cannot watch another channel during that time."
+
+msgid "Deine Line ist AES-256-verschlüsselt gespeichert.\nGib dein Sicherheits-Passwort ein, um sie zu entsperren.\nOhne dieses Passwort ist deine Line nicht wiederherstellbar.\n\n"
+msgstr "Your line is stored AES-256 encrypted.\nEnter your security password to unlock it.\nWithout this password your line cannot be restored.\n\n"
+
+msgid "Deine Line wird AES-256-verschlüsselt auf dieser Box gespeichert.\nSie wird NIE an einen Server übertragen — auch nicht an uns.\nOhne dein Sicherheits-Passwort ist sie nicht entschlüsselbar."
+msgstr "Your line is stored AES-256 encrypted on this box.\nIt is NEVER sent to a server — not even to us.\nWithout your security password it cannot be decrypted."
+
+msgid "Demo-Modus"
+msgstr "Demo mode"
+
+msgid "Demo-Modus — öffentliche Sender (ohne Line)"
+msgstr "Demo mode — public channels (no line)"
+
+msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
+msgstr "The entry will appear under: %s.\n\nThis takes effect after the interface is reloaded. Reload now?"
+
+msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
+msgstr "These groups are hidden:\n\n%s\n\nShow all again?"
+
+msgid "Diese Sendung ist bereits vorbei."
+msgstr "This programme has already ended."
+
+msgid "Diese Zeile lässt sich nicht ausblenden"
+msgstr "This row cannot be hidden"
+
+msgid "Diese Zeile lässt sich nicht verschieben"
+msgstr "This row cannot be moved"
+
+msgid "Diesen Ordner verwenden"
+msgstr "Use this folder"
+
+msgid "EPG- und Logo-Cache gelöscht. EPG wird neu geladen."
+msgstr "EPG and logo cache deleted. EPG will be reloaded."
+
+msgid "EPG-Übersicht"
+msgstr "EPG overview"
+
+msgid "Einblenden"
+msgstr "Show"
+
+msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
+msgstr "A recording uses one connection of your line. If the line allows only one, no other channel can be watched while recording."
+
+msgid "Eingabe"
+msgstr "Input"
+
+msgid "Eingabe zu lang"
+msgstr "Input too long"
+
+msgid "Einstellungen"
+msgstr "Settings"
+
+msgid "Endlos (bis manuell gestoppt)"
+msgstr "Open-ended (until stopped manually)"
+
+msgid "Entsperren"
+msgstr "Unlock"
+
+msgid "Entsperrt ✓"
+msgstr "Unlocked ✓"
+
+msgid "Erweiterungen (Plugins)"
+msgstr "Extensions (Plugins)"
+
+msgid "Favorit"
+msgstr "Favourite"
+
+msgid "Favoriten"
+msgstr "Favourites"
+
+msgid "Favoriten (%d)"
+msgstr "Favourites (%d)"
+
+msgid "Favoriten zuerst"
+msgstr "Favourites first"
+
+msgid "Fehler beim Laden"
+msgstr "Error while loading"
+
+msgid "Fehler: %s"
+msgstr "Error: %s"
+
+msgid "Filme"
+msgstr "Movies"
+
+msgid "Filme (VOD)"
+msgstr "Movies (VOD)"
+
+msgid "Filme + Serien durchsuchen"
+msgstr "Search movies + series"
+
+msgid "Filme + Serien durchsuchen — „%s“"
+msgstr "Search movies + series — “%s”"
+
+msgid "Filme und Serien werden noch geladen — gleich nochmal"
+msgstr "Movies and series are still loading — try again shortly"
+
+msgid "GELB = Trailer ansehen"
+msgstr "YELLOW = watch trailer"
+
+msgid "GRÜN = Entsperren   ·   EXIT = Zurück"
+msgstr "GREEN = Unlock   ·   EXIT = Back"
+
+msgid "GRÜN = Speichern   ·   EXIT = Zurück"
+msgstr "GREEN = Save   ·   EXIT = Back"
+
+msgid "Geplante Aufnahmen"
+msgstr "Scheduled recordings"
+
+msgid "Gesperrt — Sicherheits-Passwort eingeben"
+msgstr "Locked — enter security password"
+
+msgid "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."
+msgstr "Enter your security password to unlock the line."
+
+msgid "Gib einen Suchbegriff ein (Film oder Serie)."
+msgstr "Enter a search term (movie or series)."
+
+msgid "Handy"
+msgstr "Phone"
+
+msgid "Handy-Eingabe nicht verfügbar"
+msgstr "Phone input not available"
+
+msgid "Handy-Eingabe nicht verfügbar — nutze GRÜN"
+msgstr "Phone input not available — use GREEN instead"
+
+msgid "Handy: links LAN (%s) · rechts VPN (%s)"
+msgstr "Phone: left LAN (%s) · right VPN (%s)"
+
+msgid "Hauptmenü"
+msgstr "Main menu"
+
+msgid "Heute"
+msgstr "Today"
+
+msgid "Heutige Sendungen"
+msgstr "Today's programmes"
+
+msgid "IMDb %s"
+msgstr "IMDb %s"
+
+msgid "IPTV-Player für Smartys (Live-TV, Filme, Serien)"
+msgstr "IPTV player for Smartys (live TV, movies, series)"
+
+msgid "Im Hauptmenü anzeigen (wie XStreamity)"
+msgstr "Show in main menu (like XStreamity)"
+
+msgid "In diesen Ordner kann nicht geschrieben werden:\n%s\n\nBitte einen anderen wählen."
+msgstr "This folder is not writable:\n%s\n\nPlease choose another one."
+
+msgid "Jahr %s"
+msgstr "Year %s"
+
+msgid "Jetzt aufnehmen: %s\n\n%s\n\nFortfahren?"
+msgstr "Record now: %s\n\n%s\n\nContinue?"
+
+msgid "Jetzt: %s  (%s–%s)"
+msgstr "Now: %s  (%s–%s)"
+
+msgid "Jetzt: %s  (%s–%s)  [Backup]"
+msgstr "Now: %s  (%s–%s)  [Backup]"
+
+msgid "Kategorien"
+msgstr "Categories"
+
+msgid "Kein Trailer verfügbar."
+msgstr "No trailer available."
+
+msgid "Keine Beschreibung"
+msgstr "No description"
+
+msgid "Keine EPG-Daten"
+msgstr "No EPG data"
+
+msgid "Keine Gruppen ausgeblendet (in der Kategorienliste mit GELB)"
+msgstr "No groups hidden (YELLOW in the category list)"
+
+msgid "Keine Line eingerichtet."
+msgstr "No line set up."
+
+msgid "Keine Line gespeichert."
+msgstr "No line saved."
+
+msgid "Keine Playlist zugewiesen"
+msgstr "No playlist assigned"
+
+msgid "Keine Sender gefunden"
+msgstr "No channels found"
+
+msgid "Keine geplanten Aufnahmen."
+msgstr "No scheduled recordings."
+
+msgid "Keine gültige Zeitangabe."
+msgstr "Invalid time."
+
+msgid "Lade Filme und Serien …"
+msgstr "Loading movies and series …"
+
+msgid "Lade Sender …"
+msgstr "Loading channels …"
+
+msgid "Lade Trailer …"
+msgstr "Loading trailer …"
+
+msgid "Lade …"
+msgstr "Loading …"
+
+msgid "Line aktualisieren  (Verbindung testen)"
+msgstr "Refresh line  (test connection)"
+
+msgid "Line eingeben"
+msgstr "Enter line"
+
+msgid "Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."
+msgstr "Line reachable — the channel list reloads on next opening."
+
+msgid "Line lokal eingeben"
+msgstr "Enter line locally"
+
+msgid "Line nicht erreichbar — prüfe Internet oder Server"
+msgstr "Line not reachable — check internet or server"
+
+msgid "Line verschlüsselt empfangen — Sicherheits-Passwort eingeben"
+msgstr "Line received encrypted — enter security password"
+
+msgid "Line wird geprüft …"
+msgstr "Checking line …"
+
+msgid "Line-Passwort"
+msgstr "Line password"
+
+msgid "Line-Passwort fehlt"
+msgstr "Line password missing"
+
+msgid "Line: %s"
+msgstr "Line: %s"
+
+msgid "Live-TV"
+msgstr "Live TV"
+
+msgid "Live-TV · Filme · Serien"
+msgstr "Live TV · Movies · Series"
+
+msgid "Lokale Line"
+msgstr "Local line"
+
+msgid "Lösche Pairing…"
+msgstr "Deleting pairing…"
+
+msgid "Löschen"
+msgstr "Delete"
+
+msgid "Menü"
+msgstr "Menu"
+
+msgid "Mit dem Panel verbinden"
+msgstr "Connect to panel"
+
+msgid "Morgen"
+msgstr "Tomorrow"
+
+msgid "Nach oben"
+msgstr "Up"
+
+msgid "Nach unten"
+msgstr "Down"
+
+msgid "Name des neuen Ordners"
+msgstr "Name of the new folder"
+
+msgid "Neu laden"
+msgstr "Reload"
+
+msgid "Neuer Ordner"
+msgstr "New folder"
+
+msgid "Nicht beschreibbar — bitte einen anderen Ordner wählen"
+msgstr "Not writable — please choose another folder"
+
+msgid "Nicht gefunden"
+msgstr "Not found"
+
+msgid "Nicht verbunden"
+msgstr "Not connected"
+
+msgid "Nichts ausgeblendet"
+msgstr "Nothing hidden"
+
+msgid "OK = Abspielen   ·   EXIT = Zurück"
+msgstr "OK = Play   ·   EXIT = Back"
+
+msgid "OK = Episoden"
+msgstr "OK = Episodes"
+
+msgid "OK = Episoden   ·   GELB = Trailer"
+msgstr "OK = Episodes   ·   YELLOW = Trailer"
+
+msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
+msgstr "OK = Info    RED = Record    PAUSE = Timeshift    EXIT = Back"
+
+msgid "OK — %d Provider geladen"
+msgstr "OK — %d providers loaded"
+
+msgid "Optionen"
+msgstr "Options"
+
+msgid "Ordner konnte nicht angelegt werden:\n%s"
+msgstr "Folder could not be created:\n%s"
+
+msgid "Pairing"
+msgstr "Pairing"
+
+msgid "Pairing gelöscht.\n\nLine + Pairing sind entfernt.\nEnigma2 wird jetzt neu gestartet."
+msgstr "Pairing deleted.\n\nLine and pairing have been removed.\nEnigma2 will now be restarted."
+
+msgid "Pairing wirklich löschen?\n\nDas löscht deine Line und das Pairing mit dem Webpanel.\nDu musst dich danach neu registrieren."
+msgstr "Really delete pairing?\n\nThis deletes your line and the pairing with the web panel.\nYou will have to register again afterwards."
+
+msgid "Passwort"
+msgstr "Password"
+
+msgid "Passwort falsch — Line bleibt verschlüsselt"
+msgstr "Wrong password — line stays encrypted"
+
+msgid "Passwort übers Handy eingeben:"
+msgstr "Enter the password on your phone:"
+
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
+msgstr "Player ID:  %s\nPassword:   %s\n\n1. Scan the QR code with your phone\n   (or open panel.smartys.tech in a browser)\n2. Assign a playlist\n3. Press RED here (Connect)\n\nYELLOW = Delete pairing    GREEN = Close"
+
+msgid "Prüfe Passwort…"
+msgstr "Checking password…"
+
+msgid "Reihenfolge des Anbieters"
+msgstr "Provider order"
+
+msgid "Schreibbar"
+msgstr "Writable"
+
+msgid "Sender konnten nicht geladen werden: %s"
+msgstr "Channels could not be loaded: %s"
+
+msgid "Sender wählen"
+msgstr "Choose channel"
+
+msgid "Sendung wählen und mit OK vormerken"
+msgstr "Select a programme and press OK to set a reminder"
+
+msgid "Serien"
+msgstr "Series"
+
+msgid "Server, Benutzer und Line-Passwort aus deinem Panel-Auszug eintragen."
+msgstr "Enter server, user and line password from your panel extract."
+
+msgid "Server-URL"
+msgstr "Server URL"
+
+msgid "Server-URL (z.B. http://host:port)"
+msgstr "Server URL (e.g. http://host:port)"
+
+msgid "Server-URL muss mit http:// oder https:// beginnen"
+msgstr "Server URL must start with http:// or https://"
+
+msgid "Sicherheits-Passwort"
+msgstr "Security password"
+
+msgid "Sicherheits-Passwort (mind. 8 Zeichen)"
+msgstr "Security password (at least 8 characters)"
+
+msgid "Sicherheits-Passwort wiederholen"
+msgstr "Repeat security password"
+
+msgid "Sicherheits-Passwort: mindestens 8 Zeichen"
+msgstr "Security password: at least 8 characters"
+
+msgid "Sicherheits-Passwörter stimmen nicht überein"
+msgstr "Security passwords do not match"
+
+msgid "Smartys IPTV (Autostart)"
+msgstr "Smartys IPTV (Autostart)"
+
+msgid "Smartys Suche"
+msgstr "Smartys search"
+
+msgid "Sortierung"
+msgstr "Sort"
+
+msgid "Sortierung Senderliste:  %s"
+msgstr "Channel list sort order:  %s"
+
+msgid "Sortierung: %s"
+msgstr "Sort: %s"
+
+msgid "Speichern fehlgeschlagen: %s"
+msgstr "Saving failed: %s"
+
+msgid "Suchbegriff"
+msgstr "Search term"
+
+msgid "Suche"
+msgstr "Search"
+
+msgid "Suchen"
+msgstr "Search"
+
+msgid "Tag vor"
+msgstr "Next day"
+
+msgid "Tag zurück"
+msgstr "Previous day"
+
+msgid "Timer setzen"
+msgstr "Set timer"
+
+msgid "Timer-Aufnahme"
+msgstr "Timer recording"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s"
+msgstr "Recording scheduled:\n%s\n%s"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s–%s%s"
+msgstr "Recording scheduled:\n%s\n%s–%s%s"
+
+msgid "Timer-Aufnahmen"
+msgstr "Scheduled recordings"
+
+msgid "Timeshift (Pause = automatische Aufnahme)"
+msgstr "Timeshift (pause = automatic recording)"
+
+msgid "Timeshift fehlgeschlagen: %s"
+msgstr "Timeshift failed: %s"
+
+msgid "Timeshift-Wiedergabe (Aufnahme läuft bis Sendungsende)"
+msgstr "Timeshift playback (recording runs until end of programme)"
+
+msgid "Timeshift: Aufnahme läuft bis Sendungsende"
+msgstr "Timeshift: recording runs until end of programme"
+
+msgid "Trailer konnte nicht geladen werden."
+msgstr "Trailer could not be loaded."
+
+msgid "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"
+msgstr "Switch protection (ask while recording)"
+
+msgid "Verbinde mit panel.smartys.tech…"
+msgstr "Connecting to panel.smartys.tech…"
+
+msgid "Verbunden"
+msgstr "Connected"
+
+msgid "Verbunden · Line verschlüsselt gespeichert"
+msgstr "Connected · Line stored encrypted"
+
+msgid "Verschieben nicht möglich"
+msgstr "Moving not possible"
+
+msgid "Verschlüssele & speichere…"
+msgstr "Encrypting & saving…"
+
+msgid "Verschlüsselt auf dieser Box"
+msgstr "Encrypted on this box"
+
+msgid "Video-on-Demand"
+msgstr "Video on demand"
+
+msgid "Vorschau (PIP) in der Senderliste"
+msgstr "Preview (PiP) in the channel list"
+
+msgid "Weiter reicht das EPG nicht (%s)"
+msgstr "The EPG does not go further (%s)"
+
+msgid "Wiedergabe fehlgeschlagen: %s"
+msgstr "Playback failed: %s"
+
+msgid "Wiederholen"
+msgstr "Repeat"
+
+msgid "Willst du den Player wirklich beenden?"
+msgstr "Really quit the player?"
+
+msgid "Zertifikatsprüfung bei HTTPS-Lines"
+msgstr "Certificate check for HTTPS lines"
+
+msgid "Zurück"
+msgstr "Back"
+
+msgid "gemerkte Sender"
+msgstr "saved channels"
+
+msgid "lädt …"
+msgstr "loading …"
+
+msgid "nach oben"
+msgstr "up"
+
+msgid "nach unten"
+msgstr "down"
+
+msgid "python3-cryptography fehlt — bitte per opkg installieren"
+msgstr "python3-cryptography missing — please install with opkg"
+
+msgid "sofort aufnehmen"
+msgstr "Record now"
+
+msgid "unerwartete Daten der Line"
+msgstr "unexpected data from the line"
+
+msgid "Ändern"
+msgstr "Change"
+
+msgid "Öffentlich-rechtliche Sender (legal)"
+msgstr "Public broadcasters (legal)"
+
+msgid "Öffnen"
+msgstr "Open"
+
+msgid "Öffnen / Wählen"
+msgstr "Open / Select"
+
+msgid "Übernahme fehlgeschlagen: %s"
+msgstr "Transfer failed: %s"
+
+msgid "Übernehmen"
+msgstr "Apply"
+
+msgid "„%s“ %s verschoben"
+msgstr "“%s” moved %s"
+
+msgid "„%s“ ausgeblendet"
+msgstr "“%s” hidden"
+
+msgid "„%s“ ist schon am Rand"
+msgstr "“%s” is already at the edge"
+
+msgid "„%s“ wieder eingeblendet"
+msgstr "“%s” shown again"
+
+msgid "▶ Im Demo-Modus starten"
+msgstr "▶ Start in demo mode"
+
+msgid "✓ Verschlüsselt gespeichert — kein Server-Kontakt"
+msgstr "✓ Stored encrypted — no server contact"
+
+msgid "✓ Vom Handy übernommen — Sicherheits-Passwort noch eintippen"
+msgstr "✓ Taken over from phone — security password still to be entered"

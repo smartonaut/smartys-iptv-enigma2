@@ -20,6 +20,7 @@ from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
 
+from . import _
 from . import theme
 from . import unlock_web
 from .serieslist import _build_api
@@ -110,11 +111,11 @@ class SearchScreen(Screen):
                 theme.scale(48), theme.scale_y(620), theme.scale(1184),
                 theme.scale_y(30), theme.font(16), theme.MUTED,
                 theme.tastenleiste([
-                    (theme.TASTE_GRUEN, "GRÜN", "Eingabe"),
-                    (theme.TASTE_GELB, "GELB", "Löschen"),
-                    (theme.TASTE_BLAU, "BLAU", "Handy"),
-                    (None, "OK", "Öffnen"),
-                    (None, "EXIT", "Zurück"),
+                    (theme.TASTE_GRUEN, "GRÜN", _("Eingabe")),
+                    (theme.TASTE_GELB, "GELB", _("Löschen")),
+                    (theme.TASTE_BLAU, "BLAU", _("Handy")),
+                    (None, "OK", _("Öffnen")),
+                    (None, "EXIT", _("Zurück")),
                 ]),
             ))
 
@@ -153,11 +154,11 @@ class SearchScreen(Screen):
         try:
             port = unlock_web.start(
                 self._web_receive,
-                title="Smartys Suche",
-                hint="Gib einen Suchbegriff ein (Film oder Serie).",
+                title=_("Smartys Suche"),
+                hint=_("Gib einen Suchbegriff ein (Film oder Serie)."),
                 field_type="text",
-                placeholder="Suchbegriff",
-                button="Suchen")
+                placeholder=_("Suchbegriff"),
+                button=_("Suchen"))
             self._web_urls = unlock_web.urls(port)
             self._web_url = self._web_urls[0][1] if self._web_urls else None
             self.onLayoutFinish.append(self._load_qr)

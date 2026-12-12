@@ -1,0 +1,757 @@
+# Smartys IPTV (Enigma2)
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartysIPTV\n"
+"PO-Revision-Date: 2026-12-12 15:00+0100\n"
+"Last-Translator: Smartys\n"
+"Language-Team: Smartys\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Smartys IPTV\n"
+
+msgid "\n\nWiederholt sich jede Woche am %s um %s."
+msgstr "\n\nHerhaalt elke week op %s om %s."
+
+msgid "    ·    Danach: %s  (%s)"
+msgstr "    ·    Daarna: %s  (%s)"
+
+msgid "   (%.1f GB frei)"
+msgstr "   (%.1f GB vrij)"
+
+msgid "  (%.1f GB frei)"
+msgstr "  (%.1f GB vrij)"
+
+msgid "  ↻ täglich"
+msgstr "  ↻ dagelijks"
+
+msgid "  ↻ wöchentlich"
+msgstr "  ↻ wekelijks"
+
+msgid "%d Episoden"
+msgstr "%d afleveringen"
+
+msgid "%d Filme"
+msgstr "%d films"
+
+msgid "%d Gruppen ausgeblendet — GELB holt einzelne zurück"
+msgstr "%d groepen verborgen — GEEL haalt enkele terug"
+
+msgid "%d Gruppen wieder eingeblendet"
+msgstr "%d groepen weer zichtbaar"
+
+msgid "%d Kategorien"
+msgstr "%d categorieën"
+
+msgid "%d Kategorien · %d ausgeblendet (GELB ein/aus)"
+msgstr "%d categorieën · %d verborgen (GEEL aan/uit)"
+
+msgid "%d Sender"
+msgstr "%d zenders"
+
+msgid "%d Sender aus dem Cache"
+msgstr "%d zenders uit cache"
+
+msgid "%d Sender aus dem Cache, lade %d nach …"
+msgstr "%d zenders uit cache, laad %d bij …"
+
+msgid "%d Sender · %d Filme · %d Serien — GRÜN für Eingabe, Handy: %s"
+msgstr "%d zenders · %d films · %d series — GROEN voor invoer, telefoon: %s"
+
+msgid "%d Sender — ohne Line testen"
+msgstr "%d zenders — testen zonder Line"
+
+msgid "%d Sendungen"
+msgstr "%d programma's"
+
+msgid "%d Sendungen · lade %d/%d Sender …"
+msgstr "%d programma's · %d/%d zenders laden …"
+
+msgid "%d Serien"
+msgstr "%d series"
+
+msgid "%d Treffer für „%s“"
+msgstr "%d treffers voor “%s”"
+
+msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
+msgstr "%d geplande opname(s) — OK om te annuleren"
+
+msgid "%s ist jetzt Favorit"
+msgstr "%s is nu favoriet"
+
+msgid "%s ist kein Favorit mehr"
+msgstr "%s is geen favoriet meer"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%s · %d Sendungen — GRÜN/GELB blättert Tage"
+msgstr "%s · %d programma's — GROEN/GEEL bladert dagen"
+
+msgid ".. (übergeordnet)"
+msgstr ".. (bovenliggend)"
+
+msgid "Abbrechen"
+msgstr "Annuleren"
+
+msgid "Abspielen"
+msgstr "Afspelen"
+
+msgid "Alle"
+msgstr "Alle"
+
+msgid "Alle Gruppen wieder sichtbar"
+msgstr "Alle groepen weer zichtbaar"
+
+msgid "Alle aus/an"
+msgstr "Alles uit/aan"
+
+msgid "Alphabetisch A-Z"
+msgstr "Alfabetisch A-Z"
+
+msgid "Alphabetisch Z-A"
+msgstr "Alfabetisch Z-A"
+
+msgid "Am Handy öffnen: %s"
+msgstr "Openen op telefoon: %s"
+
+msgid "Anbieter"
+msgstr "Aanbieder"
+
+msgid "Aufnahme"
+msgstr "Opname"
+
+msgid "Aufnahme '%s' wirklich abbrechen?"
+msgstr "Opname '%s' echt afbreken?"
+
+msgid "Aufnahme beendet:\n%s"
+msgstr "Opname gestopt:\n%s"
+
+msgid "Aufnahme fehlgeschlagen: %s"
+msgstr "Opname mislukt: %s"
+
+msgid "Aufnahme gestartet:\n%s"
+msgstr "Opname gestart:\n%s"
+
+msgid "Aufnahme läuft!\nBeim Umschalten wird sie beendet.\nWirklich umschalten?"
+msgstr "Opname loopt!\nBij zappen stopt die.\nToch zappen?"
+
+msgid "Aufnahme programmieren:\n%s\n%s–%s\n\n%s\n\nFortfahren?"
+msgstr "Opname plannen:\n%s\n%s–%s\n\n%s\n\nDoorgaan?"
+
+msgid "Aufnahme starten: %s\n\n%s\n\nFortfahren?"
+msgstr "Opname starten: %s\n\n%s\n\nDoorgaan?"
+
+msgid "Aufnahme vormerken:\n\n%s\n%s–%s%s\n\n%s\n\nFortfahren?"
+msgstr "Opname vooraf instellen:\n\n%s\n%s–%s%s\n\n%s\n\nDoorgaan?"
+
+msgid "Aufnahme-Verzeichnis:  %s%s"
+msgstr "Opnamemap:  %s%s"
+
+msgid "Aufnahmen jetzt nach: %s"
+msgstr "Opnames gaan nu naar: %s"
+
+msgid "Aufnahmeverzeichnis"
+msgstr "Opnamemap"
+
+msgid "Ausblenden"
+msgstr "Verbergen"
+
+msgid "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)"
+msgstr "Verborgen groepen:  %d  (OK = alles tonen)"
+
+msgid "Ausgeblendete Gruppen:  keine"
+msgstr "Verborgen groepen:  geen"
+
+msgid "Auswahl"
+msgstr "Selecteren"
+
+msgid "Backend blockt — Filme aus lokalem Speicher"
+msgstr "Server blokkeert — films uit lokale opslag"
+
+msgid "Backend blockt — Liste aus lokalem Speicher (%s)"
+msgstr "Server blokkeert — lijst uit lokale opslag (%s)"
+
+msgid "Backend blockt — Senderliste aus lokalem Speicher (%s)"
+msgstr "Server blokkeert — zenderlijst uit lokale opslag (%s)"
+
+msgid "Backend blockt — Serien aus lokalem Speicher"
+msgstr "Server blokkeert — series uit lokale opslag"
+
+msgid "Beenden"
+msgstr "Afsluiten"
+
+msgid "Benutzername"
+msgstr "Gebruikersnaam"
+
+msgid "Benutzername fehlt"
+msgstr "Gebruikersnaam ontbreekt"
+
+msgid "Bis Ende der Sendung (%s)"
+msgstr "Tot einde programma (%s)"
+
+msgid "Bitte Passwort eingeben"
+msgstr "Voer wachtwoord in"
+
+msgid "Cache & Logos leeren  (EPG/Daten neu laden)"
+msgstr "Cache & logo's wissen  (EPG/data herladen)"
+
+msgid "Danach:  %s"
+msgstr "Daarna:  %s"
+
+msgid "Danach:  %s  %s"
+msgstr "Daarna:  %s  %s"
+
+msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
+msgstr "Je Line staat %d verbindingen toe. Tijdens een opname blijven er %d over om te kijken — je kunt dus blijven zappen."
+
+msgid "Deine Line erlaubt EINE Verbindung. Während der Aufnahme läuft belegt sie diese — du kannst in dieser Zeit keinen anderen Sender schauen."
+msgstr "Je Line staat ÉÉN verbinding toe. Tijdens een opname gebruikt die deze — je kunt dan geen andere zender kijken."
+
+msgid "Deine Line ist AES-256-verschlüsselt gespeichert.\nGib dein Sicherheits-Passwort ein, um sie zu entsperren.\nOhne dieses Passwort ist deine Line nicht wiederherstellbar.\n\n"
+msgstr "Je Line is AES-256-versleuteld opgeslagen.\nVoer je beveiligingswachtwoord in om hem te ontgrendelen.\nZonder dit wachtwoord is je Line niet te herstellen.\n\n"
+
+msgid "Deine Line wird AES-256-verschlüsselt auf dieser Box gespeichert.\nSie wird NIE an einen Server übertragen — auch nicht an uns.\nOhne dein Sicherheits-Passwort ist sie nicht entschlüsselbar."
+msgstr "Je Line wordt AES-256-versleuteld op deze box opgeslagen.\nHij wordt NOOIT naar een server gestuurd — ook niet naar ons.\nZonder je beveiligingswachtwoord is hij niet te ontsleutelen."
+
+msgid "Demo-Modus"
+msgstr "Demomodus"
+
+msgid "Demo-Modus — öffentliche Sender (ohne Line)"
+msgstr "Demomodus — publieke zenders (zonder Line)"
+
+msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
+msgstr "De ingang verschijnt voortaan onder: %s.\n\nDit werkt pas na het herladen van de interface. Nu herladen?"
+
+msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
+msgstr "Deze groepen zijn verborgen:\n\n%s\n\nAlles weer tonen?"
+
+msgid "Diese Sendung ist bereits vorbei."
+msgstr "Dit programma is al afgelopen."
+
+msgid "Diese Zeile lässt sich nicht ausblenden"
+msgstr "Deze regel kan niet verborgen worden"
+
+msgid "Diese Zeile lässt sich nicht verschieben"
+msgstr "Deze regel kan niet verplaatst worden"
+
+msgid "Diesen Ordner verwenden"
+msgstr "Deze map gebruiken"
+
+msgid "EPG- und Logo-Cache gelöscht. EPG wird neu geladen."
+msgstr "EPG- en logocache gewist. EPG wordt herladen."
+
+msgid "EPG-Übersicht"
+msgstr "EPG-overzicht"
+
+msgid "Einblenden"
+msgstr "Tonen"
+
+msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
+msgstr "Een opname gebruikt één verbinding van je Line. Staat de Line er maar één toe, dan kan er tijdens de opname geen andere zender gekeken worden."
+
+msgid "Eingabe"
+msgstr "Invoer"
+
+msgid "Eingabe zu lang"
+msgstr "Invoer te lang"
+
+msgid "Einstellungen"
+msgstr "Instellingen"
+
+msgid "Endlos (bis manuell gestoppt)"
+msgstr "Eindeloos (tot handmatig stoppen)"
+
+msgid "Entsperren"
+msgstr "Ontgrendelen"
+
+msgid "Entsperrt ✓"
+msgstr "Ontgrendeld ✓"
+
+msgid "Erweiterungen (Plugins)"
+msgstr "Uitbreidingen (plugins)"
+
+msgid "Favorit"
+msgstr "Favoriet"
+
+msgid "Favoriten"
+msgstr "Favorieten"
+
+msgid "Favoriten (%d)"
+msgstr "Favorieten (%d)"
+
+msgid "Favoriten zuerst"
+msgstr "Favorieten eerst"
+
+msgid "Fehler beim Laden"
+msgstr "Fout bij laden"
+
+msgid "Fehler: %s"
+msgstr "Fout: %s"
+
+msgid "Filme"
+msgstr "Films"
+
+msgid "Filme (VOD)"
+msgstr "Films (VOD)"
+
+msgid "Filme + Serien durchsuchen"
+msgstr "Films + series doorzoeken"
+
+msgid "Filme + Serien durchsuchen — „%s“"
+msgstr "Films + series doorzoeken — “%s”"
+
+msgid "Filme und Serien werden noch geladen — gleich nochmal"
+msgstr "Films en series laden nog — probeer zo opnieuw"
+
+msgid "GELB = Trailer ansehen"
+msgstr "GEEL = trailer bekijken"
+
+msgid "GRÜN = Entsperren   ·   EXIT = Zurück"
+msgstr "GROEN = Ontgrendelen   ·   EXIT = Terug"
+
+msgid "GRÜN = Speichern   ·   EXIT = Zurück"
+msgstr "GROEN = Opslaan   ·   EXIT = Terug"
+
+msgid "Geplante Aufnahmen"
+msgstr "Geplande opnames"
+
+msgid "Gesperrt — Sicherheits-Passwort eingeben"
+msgstr "Vergrendeld — beveiligingswachtwoord invoeren"
+
+msgid "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."
+msgstr "Voer je beveiligingswachtwoord in om de Line te ontgrendelen."
+
+msgid "Gib einen Suchbegriff ein (Film oder Serie)."
+msgstr "Voer een zoekterm in (film of serie)."
+
+msgid "Handy"
+msgstr "Telefoon"
+
+msgid "Handy-Eingabe nicht verfügbar"
+msgstr "Invoer via telefoon niet beschikbaar"
+
+msgid "Handy-Eingabe nicht verfügbar — nutze GRÜN"
+msgstr "Telefooninvoer niet beschikbaar — gebruik GROEN"
+
+msgid "Handy: links LAN (%s) · rechts VPN (%s)"
+msgstr "Telefoon: links LAN (%s) · rechts VPN (%s)"
+
+msgid "Hauptmenü"
+msgstr "Hoofdmenu"
+
+msgid "Heute"
+msgstr "Vandaag"
+
+msgid "Heutige Sendungen"
+msgstr "Programma's van vandaag"
+
+msgid "IMDb %s"
+msgstr "IMDb %s"
+
+msgid "IPTV-Player für Smartys (Live-TV, Filme, Serien)"
+msgstr "IPTV-speler voor Smartys (live-tv, films, series)"
+
+msgid "Im Hauptmenü anzeigen (wie XStreamity)"
+msgstr "In hoofdmenu tonen (zoals XStreamity)"
+
+msgid "In diesen Ordner kann nicht geschrieben werden:\n%s\n\nBitte einen anderen wählen."
+msgstr "Naar deze map kan niet geschreven worden:\n%s\n\nKies een andere map."
+
+msgid "Jahr %s"
+msgstr "Jaar %s"
+
+msgid "Jetzt aufnehmen: %s\n\n%s\n\nFortfahren?"
+msgstr "Nu opnemen: %s\n\n%s\n\nDoorgaan?"
+
+msgid "Jetzt: %s  (%s–%s)"
+msgstr "Nu: %s  (%s–%s)"
+
+msgid "Jetzt: %s  (%s–%s)  [Backup]"
+msgstr "Nu: %s  (%s–%s)  [Backup]"
+
+msgid "Kategorien"
+msgstr "Categorieën"
+
+msgid "Kein Trailer verfügbar."
+msgstr "Geen trailer beschikbaar."
+
+msgid "Keine Beschreibung"
+msgstr "Geen beschrijving"
+
+msgid "Keine EPG-Daten"
+msgstr "Geen EPG-gegevens"
+
+msgid "Keine Gruppen ausgeblendet (in der Kategorienliste mit GELB)"
+msgstr "Geen groepen verborgen (in de categorielijst met GEEL)"
+
+msgid "Keine Line eingerichtet."
+msgstr "Geen Line ingesteld."
+
+msgid "Keine Line gespeichert."
+msgstr "Geen Line opgeslagen."
+
+msgid "Keine Playlist zugewiesen"
+msgstr "Geen playlist toegewezen"
+
+msgid "Keine Sender gefunden"
+msgstr "Geen zenders gevonden"
+
+msgid "Keine geplanten Aufnahmen."
+msgstr "Geen geplande opnames."
+
+msgid "Keine gültige Zeitangabe."
+msgstr "Geen geldige tijd opgegeven."
+
+msgid "Lade Filme und Serien …"
+msgstr "Films en series laden …"
+
+msgid "Lade Sender …"
+msgstr "Zenders laden …"
+
+msgid "Lade Trailer …"
+msgstr "Trailer laden …"
+
+msgid "Lade …"
+msgstr "Laden …"
+
+msgid "Line aktualisieren  (Verbindung testen)"
+msgstr "Line vernieuwen  (verbinding testen)"
+
+msgid "Line eingeben"
+msgstr "Line invoeren"
+
+msgid "Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."
+msgstr "Line bereikbaar — zenderlijst herlaadt bij volgende opening."
+
+msgid "Line lokal eingeben"
+msgstr "Line lokaal invoeren"
+
+msgid "Line nicht erreichbar — prüfe Internet oder Server"
+msgstr "Line niet bereikbaar — check internet of server"
+
+msgid "Line verschlüsselt empfangen — Sicherheits-Passwort eingeben"
+msgstr "Line versleuteld ontvangen — beveiligingswachtwoord invoeren"
+
+msgid "Line wird geprüft …"
+msgstr "Line wordt gecontroleerd …"
+
+msgid "Line-Passwort"
+msgstr "Line-wachtwoord"
+
+msgid "Line-Passwort fehlt"
+msgstr "Line-wachtwoord ontbreekt"
+
+msgid "Line: %s"
+msgstr "Line: %s"
+
+msgid "Live-TV"
+msgstr "Live-tv"
+
+msgid "Live-TV · Filme · Serien"
+msgstr "Live-tv · Films · Series"
+
+msgid "Lokale Line"
+msgstr "Lokale Line"
+
+msgid "Lösche Pairing…"
+msgstr "Pairing verwijderen…"
+
+msgid "Löschen"
+msgstr "Verwijderen"
+
+msgid "Menü"
+msgstr "Menu"
+
+msgid "Mit dem Panel verbinden"
+msgstr "Verbinden met panel"
+
+msgid "Morgen"
+msgstr "Morgen"
+
+msgid "Nach oben"
+msgstr "Omhoog"
+
+msgid "Nach unten"
+msgstr "Omlaag"
+
+msgid "Name des neuen Ordners"
+msgstr "Naam van de nieuwe map"
+
+msgid "Neu laden"
+msgstr "Herladen"
+
+msgid "Neuer Ordner"
+msgstr "Nieuwe map"
+
+msgid "Nicht beschreibbar — bitte einen anderen Ordner wählen"
+msgstr "Niet beschrijfbaar — kies een andere map"
+
+msgid "Nicht gefunden"
+msgstr "Niet gevonden"
+
+msgid "Nicht verbunden"
+msgstr "Niet verbonden"
+
+msgid "Nichts ausgeblendet"
+msgstr "Niets verborgen"
+
+msgid "OK = Abspielen   ·   EXIT = Zurück"
+msgstr "OK = Afspelen   ·   EXIT = Terug"
+
+msgid "OK = Episoden"
+msgstr "OK = Afleveringen"
+
+msgid "OK = Episoden   ·   GELB = Trailer"
+msgstr "OK = Afleveringen   ·   GEEL = Trailer"
+
+msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
+msgstr "OK = Info    ROOD = Opname    PAUSE = Timeshift    EXIT = Terug"
+
+msgid "OK — %d Provider geladen"
+msgstr "OK — %d aanbieders geladen"
+
+msgid "Optionen"
+msgstr "Opties"
+
+msgid "Ordner konnte nicht angelegt werden:\n%s"
+msgstr "Map kon niet worden aangemaakt:\n%s"
+
+msgid "Pairing"
+msgstr "Pairing"
+
+msgid "Pairing gelöscht.\n\nLine + Pairing sind entfernt.\nEnigma2 wird jetzt neu gestartet."
+msgstr "Pairing verwijderd.\n\nLine + pairing zijn weg.\nEnigma2 wordt nu herstart."
+
+msgid "Pairing wirklich löschen?\n\nDas löscht deine Line und das Pairing mit dem Webpanel.\nDu musst dich danach neu registrieren."
+msgstr "Pairing echt verwijderen?\n\nDit wist je Line en de pairing met het webpanel.\nDaarna moet je je opnieuw registreren."
+
+msgid "Passwort"
+msgstr "Wachtwoord"
+
+msgid "Passwort falsch — Line bleibt verschlüsselt"
+msgstr "Wachtwoord fout — Line blijft versleuteld"
+
+msgid "Passwort übers Handy eingeben:"
+msgstr "Wachtwoord via telefoon invoeren:"
+
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
+msgstr "Player-ID:  %s\nWachtwoord:   %s\n\n1. QR-code met de telefoon scannen\n   (of panel.smartys.tech in de browser openen)\n2. Playlist toewijzen\n3. Hier ROOD (Verbinden) indrukken\n\nGEEL = pairing wissen    GROEN = Sluiten"
+
+msgid "Prüfe Passwort…"
+msgstr "Wachtwoord controleren…"
+
+msgid "Reihenfolge des Anbieters"
+msgstr "Volgorde van aanbieder"
+
+msgid "Schreibbar"
+msgstr "Beschrijfbaar"
+
+msgid "Sender konnten nicht geladen werden: %s"
+msgstr "Zenders konden niet geladen worden: %s"
+
+msgid "Sender wählen"
+msgstr "Zender kiezen"
+
+msgid "Sendung wählen und mit OK vormerken"
+msgstr "Kies een programma en druk op OK om te plannen"
+
+msgid "Serien"
+msgstr "Series"
+
+msgid "Server, Benutzer und Line-Passwort aus deinem Panel-Auszug eintragen."
+msgstr "Vul server, gebruiker en Line-wachtwoord uit je panel-overzicht in."
+
+msgid "Server-URL"
+msgstr "Server-URL"
+
+msgid "Server-URL (z.B. http://host:port)"
+msgstr "Server-URL (bijv. http://host:port)"
+
+msgid "Server-URL muss mit http:// oder https:// beginnen"
+msgstr "Server-URL moet met http:// of https:// beginnen"
+
+msgid "Sicherheits-Passwort"
+msgstr "Beveiligingswachtwoord"
+
+msgid "Sicherheits-Passwort (mind. 8 Zeichen)"
+msgstr "Beveiligingswachtwoord (min. 8 tekens)"
+
+msgid "Sicherheits-Passwort wiederholen"
+msgstr "Beveiligingswachtwoord herhalen"
+
+msgid "Sicherheits-Passwort: mindestens 8 Zeichen"
+msgstr "Beveiligingswachtwoord: minstens 8 tekens"
+
+msgid "Sicherheits-Passwörter stimmen nicht überein"
+msgstr "Beveiligingswachtwoorden komen niet overeen"
+
+msgid "Smartys IPTV (Autostart)"
+msgstr "Smartys IPTV (autostart)"
+
+msgid "Smartys Suche"
+msgstr "Smartys zoeken"
+
+msgid "Sortierung"
+msgstr "Sortering"
+
+msgid "Sortierung Senderliste:  %s"
+msgstr "Sortering zenderlijst:  %s"
+
+msgid "Sortierung: %s"
+msgstr "Sortering: %s"
+
+msgid "Speichern fehlgeschlagen: %s"
+msgstr "Opslaan mislukt: %s"
+
+msgid "Suchbegriff"
+msgstr "Zoekterm"
+
+msgid "Suche"
+msgstr "Zoeken"
+
+msgid "Suchen"
+msgstr "Zoeken"
+
+msgid "Tag vor"
+msgstr "Dag vooruit"
+
+msgid "Tag zurück"
+msgstr "Dag terug"
+
+msgid "Timer setzen"
+msgstr "Timer instellen"
+
+msgid "Timer-Aufnahme"
+msgstr "Timer-opname"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s"
+msgstr "Timer-opname gepland:\n%s\n%s"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s–%s%s"
+msgstr "Timer-opname gepland:\n%s\n%s–%s%s"
+
+msgid "Timer-Aufnahmen"
+msgstr "Timer-opnames"
+
+msgid "Timeshift (Pause = automatische Aufnahme)"
+msgstr "Timeshift (pauze = automatische opname)"
+
+msgid "Timeshift fehlgeschlagen: %s"
+msgstr "Timeshift mislukt: %s"
+
+msgid "Timeshift-Wiedergabe (Aufnahme läuft bis Sendungsende)"
+msgstr "Timeshift-weergave (opname loopt tot einde programma)"
+
+msgid "Timeshift: Aufnahme läuft bis Sendungsende"
+msgstr "Timeshift: opname loopt tot einde programma"
+
+msgid "Trailer konnte nicht geladen werden."
+msgstr "Trailer kon niet geladen worden."
+
+msgid "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"
+msgstr "Zapbeveiliging (vraag bij lopende opname)"
+
+msgid "Verbinde mit panel.smartys.tech…"
+msgstr "Verbinden met panel.smartys.tech…"
+
+msgid "Verbunden"
+msgstr "Verbonden"
+
+msgid "Verbunden · Line verschlüsselt gespeichert"
+msgstr "Verbonden · Line versleuteld opgeslagen"
+
+msgid "Verschieben nicht möglich"
+msgstr "Verplaatsen niet mogelijk"
+
+msgid "Verschlüssele & speichere…"
+msgstr "Versleutelen & opslaan…"
+
+msgid "Verschlüsselt auf dieser Box"
+msgstr "Versleuteld op deze box"
+
+msgid "Video-on-Demand"
+msgstr "Video on demand"
+
+msgid "Vorschau (PIP) in der Senderliste"
+msgstr "Voorbeeld (PIP) in de zenderlijst"
+
+msgid "Weiter reicht das EPG nicht (%s)"
+msgstr "Verder reikt de EPG niet (%s)"
+
+msgid "Wiedergabe fehlgeschlagen: %s"
+msgstr "Weergave mislukt: %s"
+
+msgid "Wiederholen"
+msgstr "Herhalen"
+
+msgid "Willst du den Player wirklich beenden?"
+msgstr "Wil je de speler echt afsluiten?"
+
+msgid "Zertifikatsprüfung bei HTTPS-Lines"
+msgstr "Certificaatcontrole bij HTTPS-Lines"
+
+msgid "Zurück"
+msgstr "Terug"
+
+msgid "gemerkte Sender"
+msgstr "opgeslagen zenders"
+
+msgid "lädt …"
+msgstr "laadt …"
+
+msgid "nach oben"
+msgstr "omhoog"
+
+msgid "nach unten"
+msgstr "omlaag"
+
+msgid "python3-cryptography fehlt — bitte per opkg installieren"
+msgstr "python3-cryptography ontbreekt — installeer via opkg"
+
+msgid "sofort aufnehmen"
+msgstr "nu opnemen"
+
+msgid "unerwartete Daten der Line"
+msgstr "onverwachte gegevens van de Line"
+
+msgid "Ändern"
+msgstr "Wijzigen"
+
+msgid "Öffentlich-rechtliche Sender (legal)"
+msgstr "Publieke omroepen (legaal)"
+
+msgid "Öffnen"
+msgstr "Openen"
+
+msgid "Öffnen / Wählen"
+msgstr "Openen / Kiezen"
+
+msgid "Übernahme fehlgeschlagen: %s"
+msgstr "Overname mislukt: %s"
+
+msgid "Übernehmen"
+msgstr "Overnemen"
+
+msgid "„%s“ %s verschoben"
+msgstr "“%s” %s verplaatst"
+
+msgid "„%s“ ausgeblendet"
+msgstr "“%s” verborgen"
+
+msgid "„%s“ ist schon am Rand"
+msgstr "“%s” staat al aan de rand"
+
+msgid "„%s“ wieder eingeblendet"
+msgstr "“%s” weer zichtbaar"
+
+msgid "▶ Im Demo-Modus starten"
+msgstr "▶ Starten in demomodus"
+
+msgid "✓ Verschlüsselt gespeichert — kein Server-Kontakt"
+msgstr "✓ Versleuteld opgeslagen — geen servercontact"
+
+msgid "✓ Vom Handy übernommen — Sicherheits-Passwort noch eintippen"
+msgstr "✓ Van telefoon overgenomen — beveiligingswachtwoord nog invoeren"

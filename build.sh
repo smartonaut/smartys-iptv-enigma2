@@ -13,14 +13,19 @@ echo "== Baue $PKG =="
 
 # --- data.tar.gz: Plugin-Dateien -------------------------------------------
 mkdir -p "$PLUGIN_DIR"
+# Uebersetzungen: pruefen (jeder Text braucht eine englische Fassung) und
+# die lesbaren .po-Dateien in ladbare .mo-Dateien uebersetzen.
+python3 tools/i18n.py pruefen
+python3 tools/i18n.py bauen
 # version.py wird JEDEM Build automatisch generiert: Die UI liest die
 # Versions-Anzeige (Einstellungen-Footer) aus dieser Datei — so stimmt die
 # angezeigte Version IMMER mit der installierten Packet-Version ueberein
 # (bug: settings.py hatte APP_VERSION = "0.5.22" hart einkodiert).
 printf '# Automatisch von build.sh generiert — NICHT manuell editieren.\nAPP_VERSION = "%s"\n' "$VERSION" > "$PLUGIN_DIR/version.py"
 cp -r plugin/. "$PLUGIN_DIR/"
-# Root-Cause-Artefakte ausschließen (funktionierender Box-Zustand)
-rm -f "$PLUGIN_DIR/__init__.py"
+# __init__.py gehoert mit ins Paket: dort steht die Uebersetzung der
+# Bildschirmtexte (kein Einstiegspunkt, der bleibt in plugin.py).
+# Die Uebersetzungen liegen in locale/ (lesbar als .po, geladen als .mo).
 find "$PLUGIN_DIR" -name '*.pyc' -delete
 find "$PLUGIN_DIR" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
 

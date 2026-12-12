@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.36] — 12.12.2026
+
+### Sprachen
+- **Die Texte folgen der Sprache des Receivers.** Kein Bildschirmtext steht mehr fest im Code; alle laufen über eine Übersetzungsstelle des Plugins. Deutsch bleibt die Grundfassung. Mitgeliefert werden außerdem Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Portugiesisch, Türkisch, Ukrainisch und Arabisch. Fehlt ein Text in der eingestellten Sprache, erscheint die englische Fassung.
+- **Gruppenliste:** Beim Verschieben von Gruppen wird die Kopfzeile der Favoriten jetzt unabhängig von der Sprache erkannt.
+
+### Entwicklung
+- Bei jedem Bauen und jedem Übertragen in das Repository wird geprüft, ob jeder Text eine englische Fassung hat (`tools/i18n.py`). Eine neue Sprache ist eine Textdatei unter `plugin/locale/<Sprache>/`.
+
 ## [0.5.35] — 12.12.2026
 
 ### Code-Review vor der Vorstellung beim openATV-Team

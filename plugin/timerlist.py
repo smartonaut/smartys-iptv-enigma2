@@ -9,6 +9,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 
+from . import _
 from . import theme
 from . import recorder
 
@@ -19,9 +20,9 @@ class TimerListScreen(Screen):
     def __init__(self, session):
         self.skin = theme.build_skin(
             "SmartysTimers",
-            tasten=[(theme.TASTE_OK, "OK", "Abbrechen"),
-                    (theme.TASTE_GELB, "GELB", "EPG-Übersicht"),
-                    (None, "EXIT", "Zurück")])
+            tasten=[(theme.TASTE_OK, "OK", _("Abbrechen")),
+                    (theme.TASTE_GELB, "GELB", _("EPG-Übersicht")),
+                    (None, "EXIT", _("Zurück"))])
         Screen.__init__(self, session)
         self.session = session
 
@@ -76,9 +77,9 @@ class TimerListScreen(Screen):
             art = t.get("wieder")
             marker = ""
             if art == "woechentlich":
-                marker = "  \u21bb w\u00f6chentlich"
+                marker = _("  \u21bb w\u00f6chentlich")
             elif art == "taeglich":
-                marker = "  \u21bb t\u00e4glich"
+                marker = _("  \u21bb t\u00e4glich")
             elif art == "werktags":
                 marker = "  \u21bb werktags"
             entries.append(("%s   (%s – %s)%s" % (name, start, end, marker), t))

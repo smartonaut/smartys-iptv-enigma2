@@ -11,6 +11,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 
+from . import _
 from .api import Credentials, XtreamApi
 from . import theme
 
@@ -23,17 +24,19 @@ class CategoryListScreen(Screen):
     """
 
     screen_name = "SmartysCategories"
+    # Kopfzeile der Favoriten, wie sie gerade angezeigt wird (unabhaengig von der Sprache)
+    _fav_kopf = None
 
     # ROT/GRUEN verschieben die markierte Gruppe, GELB blendet aus,
     # BLAU holt alle zurueck. Ausgeblendete Gruppen landen als Liste von
     # Namen in der Config, nicht als IDs: manche Panels vergeben die IDs
     # bei jedem Abruf neu.
     tasten = [
-        (theme.TASTE_OK, "OK", "Öffnen"),
-        (theme.TASTE_ROT, "ROT", "Nach oben"),
-        (theme.TASTE_GRUEN, "GRÜN", "Nach unten"),
-        (theme.TASTE_GELB, "GELB", "Ausblenden"),
-        (theme.TASTE_BLAU, "BLAU", "Alle aus/an"),
+        (theme.TASTE_OK, "OK", _("Öffnen")),
+        (theme.TASTE_ROT, "ROT", _("Nach oben")),
+        (theme.TASTE_GRUEN, "GRÜN", _("Nach unten")),
+        (theme.TASTE_GELB, "GELB", _("Ausblenden")),
+        (theme.TASTE_BLAU, "BLAU", _("Alle aus/an")),
     ]
 
     def __init__(self, session, cfg, category_action, list_screen,
@@ -166,7 +169,7 @@ class CategoryListScreen(Screen):
         j = pos + delta
         while 0 <= j < len(eintraege):
             kandidat = eintraege[j]
-            if kandidat in (_("Alle"),) or kandidat.startswith(_("Favoriten (")):
+            if kandidat in (_("Alle"),) or kandidat == self._fav_kopf:
                 j += delta
                 continue
             if kandidat.startswith("- ") == ist_versteckt:
@@ -414,7 +417,8 @@ class CategoryListScreen(Screen):
         except Exception:
             favs = []
         if favs and self.category_action == "live_categories":
-            entries.append((_("Favoriten (%d)") % len(favs), "__fav__"))
+            self._fav_kopf = _("Favoriten (%d)") % len(favs)
+            entries.append((self._fav_kopf, "__fav__"))
 
         sichtbar = 0
         for c in self._alle:

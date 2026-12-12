@@ -1,0 +1,757 @@
+# Smartys IPTV (Enigma2) - Portugiesisch
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartysIPTV\n"
+"PO-Revision-Date: 2026-12-12 15:00+0100\n"
+"Last-Translator: Smartys\n"
+"Language-Team: Smartys\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Smartys IPTV\n"
+
+msgid "\n\nWiederholt sich jede Woche am %s um %s."
+msgstr "\n\nRepete-se todas as semanas à %s às %s."
+
+msgid "    ·    Danach: %s  (%s)"
+msgstr "    ·    Seguinte: %s  (%s)"
+
+msgid "   (%.1f GB frei)"
+msgstr "   (%.1f GB livres)"
+
+msgid "  (%.1f GB frei)"
+msgstr "  (%.1f GB livres)"
+
+msgid "  ↻ täglich"
+msgstr "  ↻ diário"
+
+msgid "  ↻ wöchentlich"
+msgstr "  ↻ semanal"
+
+msgid "%d Episoden"
+msgstr "%d episódios"
+
+msgid "%d Filme"
+msgstr "%d filmes"
+
+msgid "%d Gruppen ausgeblendet — GELB holt einzelne zurück"
+msgstr "%d grupos ocultos — AMARELO recupera um a um"
+
+msgid "%d Gruppen wieder eingeblendet"
+msgstr "%d grupos novamente visíveis"
+
+msgid "%d Kategorien"
+msgstr "%d categorias"
+
+msgid "%d Kategorien · %d ausgeblendet (GELB ein/aus)"
+msgstr "%d categorias · %d ocultas (AMARELO liga/desliga)"
+
+msgid "%d Sender"
+msgstr "%d canais"
+
+msgid "%d Sender aus dem Cache"
+msgstr "%d canais da cache"
+
+msgid "%d Sender aus dem Cache, lade %d nach …"
+msgstr "%d canais da cache, a carregar mais %d …"
+
+msgid "%d Sender · %d Filme · %d Serien — GRÜN für Eingabe, Handy: %s"
+msgstr "%d canais · %d filmes · %d séries — VERDE para escrever, telemóvel: %s"
+
+msgid "%d Sender — ohne Line testen"
+msgstr "%d canais — testar sem Line"
+
+msgid "%d Sendungen"
+msgstr "%d programas"
+
+msgid "%d Sendungen · lade %d/%d Sender …"
+msgstr "%d programas · a carregar %d/%d canais …"
+
+msgid "%d Serien"
+msgstr "%d séries"
+
+msgid "%d Treffer für „%s“"
+msgstr "%d resultados para «%s»"
+
+msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
+msgstr "%d gravação(ões) agendada(s) — OK para cancelar"
+
+msgid "%s ist jetzt Favorit"
+msgstr "%s é agora favorito"
+
+msgid "%s ist kein Favorit mehr"
+msgstr "%s já não é favorito"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%s · %d Sendungen — GRÜN/GELB blättert Tage"
+msgstr "%s · %d programas — VERDE/AMARELO muda de dia"
+
+msgid ".. (übergeordnet)"
+msgstr ".. (superior)"
+
+msgid "Abbrechen"
+msgstr "Cancelar"
+
+msgid "Abspielen"
+msgstr "Reproduzir"
+
+msgid "Alle"
+msgstr "Todos"
+
+msgid "Alle Gruppen wieder sichtbar"
+msgstr "Todos os grupos visíveis"
+
+msgid "Alle aus/an"
+msgstr "Ocultar/mostrar todos"
+
+msgid "Alphabetisch A-Z"
+msgstr "Alfabético A-Z"
+
+msgid "Alphabetisch Z-A"
+msgstr "Alfabético Z-A"
+
+msgid "Am Handy öffnen: %s"
+msgstr "Abrir no telemóvel: %s"
+
+msgid "Anbieter"
+msgstr "Fornecedor"
+
+msgid "Aufnahme"
+msgstr "Gravação"
+
+msgid "Aufnahme '%s' wirklich abbrechen?"
+msgstr "Cancelar mesmo a gravação «%s»?"
+
+msgid "Aufnahme beendet:\n%s"
+msgstr "Gravação terminada:\n%s"
+
+msgid "Aufnahme fehlgeschlagen: %s"
+msgstr "Gravação falhou: %s"
+
+msgid "Aufnahme gestartet:\n%s"
+msgstr "Gravação iniciada:\n%s"
+
+msgid "Aufnahme läuft!\nBeim Umschalten wird sie beendet.\nWirklich umschalten?"
+msgstr "Gravação em curso!\nAo mudar de canal ela termina.\nMudar mesmo assim?"
+
+msgid "Aufnahme programmieren:\n%s\n%s–%s\n\n%s\n\nFortfahren?"
+msgstr "Programar gravação:\n%s\n%s–%s\n\n%s\n\nContinuar?"
+
+msgid "Aufnahme starten: %s\n\n%s\n\nFortfahren?"
+msgstr "Iniciar gravação: %s\n\n%s\n\nContinuar?"
+
+msgid "Aufnahme vormerken:\n\n%s\n%s–%s%s\n\n%s\n\nFortfahren?"
+msgstr "Agendar aviso de gravação:\n\n%s\n%s–%s%s\n\n%s\n\nContinuar?"
+
+msgid "Aufnahme-Verzeichnis:  %s%s"
+msgstr "Pasta de gravação:  %s%s"
+
+msgid "Aufnahmen jetzt nach: %s"
+msgstr "Gravações agora para: %s"
+
+msgid "Aufnahmeverzeichnis"
+msgstr "Pasta de gravação"
+
+msgid "Ausblenden"
+msgstr "Ocultar"
+
+msgid "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)"
+msgstr "Grupos ocultos:  %d  (OK = mostrar todos)"
+
+msgid "Ausgeblendete Gruppen:  keine"
+msgstr "Grupos ocultos:  nenhum"
+
+msgid "Auswahl"
+msgstr "Selecionar"
+
+msgid "Backend blockt — Filme aus lokalem Speicher"
+msgstr "Servidor bloqueia — filmes do armazenamento local"
+
+msgid "Backend blockt — Liste aus lokalem Speicher (%s)"
+msgstr "Servidor bloqueia — lista do armazenamento local (%s)"
+
+msgid "Backend blockt — Senderliste aus lokalem Speicher (%s)"
+msgstr "Servidor bloqueia — lista de canais do armazenamento local (%s)"
+
+msgid "Backend blockt — Serien aus lokalem Speicher"
+msgstr "Servidor bloqueia — séries do armazenamento local"
+
+msgid "Beenden"
+msgstr "Sair"
+
+msgid "Benutzername"
+msgstr "Nome de utilizador"
+
+msgid "Benutzername fehlt"
+msgstr "Falta o nome de utilizador"
+
+msgid "Bis Ende der Sendung (%s)"
+msgstr "Até ao fim do programa (%s)"
+
+msgid "Bitte Passwort eingeben"
+msgstr "Introduz a palavra-passe"
+
+msgid "Cache & Logos leeren  (EPG/Daten neu laden)"
+msgstr "Limpar cache e logótipos  (recarregar EPG/dados)"
+
+msgid "Danach:  %s"
+msgstr "Seguinte:  %s"
+
+msgid "Danach:  %s  %s"
+msgstr "Seguinte:  %s  %s"
+
+msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
+msgstr "A tua Line permite %d ligações. Durante a gravação ficam %d para ver — podes continuar a mudar de canal."
+
+msgid "Deine Line erlaubt EINE Verbindung. Während der Aufnahme läuft belegt sie diese — du kannst in dieser Zeit keinen anderen Sender schauen."
+msgstr "A tua Line permite UMA ligação. Enquanto gravas ela fica ocupada — nesse período não podes ver outro canal."
+
+msgid "Deine Line ist AES-256-verschlüsselt gespeichert.\nGib dein Sicherheits-Passwort ein, um sie zu entsperren.\nOhne dieses Passwort ist deine Line nicht wiederherstellbar.\n\n"
+msgstr "A tua Line está guardada cifrada com AES-256.\nIntroduz a tua palavra-passe de segurança para a desbloquear.\nSem esta palavra-passe a tua Line não pode ser recuperada.\n\n"
+
+msgid "Deine Line wird AES-256-verschlüsselt auf dieser Box gespeichert.\nSie wird NIE an einen Server übertragen — auch nicht an uns.\nOhne dein Sicherheits-Passwort ist sie nicht entschlüsselbar."
+msgstr "A tua Line é guardada cifrada com AES-256 nesta box.\nNUNCA é enviada para um servidor — nem para nós.\nSem a tua palavra-passe de segurança não pode ser decifrada."
+
+msgid "Demo-Modus"
+msgstr "Modo demo"
+
+msgid "Demo-Modus — öffentliche Sender (ohne Line)"
+msgstr "Modo demo — canais públicos (sem Line)"
+
+msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
+msgstr "A entrada vai aparecer em: %s.\n\nSó tem efeito depois de recarregar a interface. Recarregar agora?"
+
+msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
+msgstr "Estes grupos estão ocultos:\n\n%s\n\nMostrar todos novamente?"
+
+msgid "Diese Sendung ist bereits vorbei."
+msgstr "Este programa já terminou."
+
+msgid "Diese Zeile lässt sich nicht ausblenden"
+msgstr "Esta linha não pode ser ocultada"
+
+msgid "Diese Zeile lässt sich nicht verschieben"
+msgstr "Esta linha não pode ser movida"
+
+msgid "Diesen Ordner verwenden"
+msgstr "Usar esta pasta"
+
+msgid "EPG- und Logo-Cache gelöscht. EPG wird neu geladen."
+msgstr "Cache de EPG e logótipos apagada. O EPG vai ser recarregado."
+
+msgid "EPG-Übersicht"
+msgstr "Vista geral do EPG"
+
+msgid "Einblenden"
+msgstr "Mostrar"
+
+msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
+msgstr "Uma gravação ocupa uma ligação da tua Line. Se a Line só permite uma, não podes ver outro canal durante a gravação."
+
+msgid "Eingabe"
+msgstr "Entrada"
+
+msgid "Eingabe zu lang"
+msgstr "Entrada demasiado longa"
+
+msgid "Einstellungen"
+msgstr "Definições"
+
+msgid "Endlos (bis manuell gestoppt)"
+msgstr "Sem fim (até parar manualmente)"
+
+msgid "Entsperren"
+msgstr "Desbloquear"
+
+msgid "Entsperrt ✓"
+msgstr "Desbloqueado ✓"
+
+msgid "Erweiterungen (Plugins)"
+msgstr "Extensões (plugins)"
+
+msgid "Favorit"
+msgstr "Favorito"
+
+msgid "Favoriten"
+msgstr "Favoritos"
+
+msgid "Favoriten (%d)"
+msgstr "Favoritos (%d)"
+
+msgid "Favoriten zuerst"
+msgstr "Favoritos primeiro"
+
+msgid "Fehler beim Laden"
+msgstr "Erro ao carregar"
+
+msgid "Fehler: %s"
+msgstr "Erro: %s"
+
+msgid "Filme"
+msgstr "Filmes"
+
+msgid "Filme (VOD)"
+msgstr "Filmes (VOD)"
+
+msgid "Filme + Serien durchsuchen"
+msgstr "Pesquisar filmes e séries"
+
+msgid "Filme + Serien durchsuchen — „%s“"
+msgstr "Pesquisar filmes e séries — «%s»"
+
+msgid "Filme und Serien werden noch geladen — gleich nochmal"
+msgstr "Filmes e séries ainda a carregar — tenta outra vez já"
+
+msgid "GELB = Trailer ansehen"
+msgstr "AMARELO = ver trailer"
+
+msgid "GRÜN = Entsperren   ·   EXIT = Zurück"
+msgstr "VERDE = Desbloquear   ·   EXIT = Voltar"
+
+msgid "GRÜN = Speichern   ·   EXIT = Zurück"
+msgstr "VERDE = Guardar   ·   EXIT = Voltar"
+
+msgid "Geplante Aufnahmen"
+msgstr "Gravações agendadas"
+
+msgid "Gesperrt — Sicherheits-Passwort eingeben"
+msgstr "Bloqueado — introduz a palavra-passe de segurança"
+
+msgid "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."
+msgstr "Introduz a tua palavra-passe de segurança para desbloquear a Line."
+
+msgid "Gib einen Suchbegriff ein (Film oder Serie)."
+msgstr "Introduz um termo de pesquisa (filme ou série)."
+
+msgid "Handy"
+msgstr "Telemóvel"
+
+msgid "Handy-Eingabe nicht verfügbar"
+msgstr "Entrada pelo telemóvel indisponível"
+
+msgid "Handy-Eingabe nicht verfügbar — nutze GRÜN"
+msgstr "Entrada pelo telemóvel indisponível — usa VERDE"
+
+msgid "Handy: links LAN (%s) · rechts VPN (%s)"
+msgstr "Telemóvel: esq. LAN (%s) · dir. VPN (%s)"
+
+msgid "Hauptmenü"
+msgstr "Menu principal"
+
+msgid "Heute"
+msgstr "Hoje"
+
+msgid "Heutige Sendungen"
+msgstr "Programas de hoje"
+
+msgid "IMDb %s"
+msgstr "IMDb %s"
+
+msgid "IPTV-Player für Smartys (Live-TV, Filme, Serien)"
+msgstr "Leitor IPTV para Smartys (TV em direto, filmes, séries)"
+
+msgid "Im Hauptmenü anzeigen (wie XStreamity)"
+msgstr "Mostrar no menu principal (como XStreamity)"
+
+msgid "In diesen Ordner kann nicht geschrieben werden:\n%s\n\nBitte einen anderen wählen."
+msgstr "Não é possível escrever nesta pasta:\n%s\n\nEscolhe outra."
+
+msgid "Jahr %s"
+msgstr "Ano %s"
+
+msgid "Jetzt aufnehmen: %s\n\n%s\n\nFortfahren?"
+msgstr "Gravar agora: %s\n\n%s\n\nContinuar?"
+
+msgid "Jetzt: %s  (%s–%s)"
+msgstr "Agora: %s  (%s–%s)"
+
+msgid "Jetzt: %s  (%s–%s)  [Backup]"
+msgstr "Agora: %s  (%s–%s)  [Backup]"
+
+msgid "Kategorien"
+msgstr "Categorias"
+
+msgid "Kein Trailer verfügbar."
+msgstr "Nenhum trailer disponível."
+
+msgid "Keine Beschreibung"
+msgstr "Sem descrição"
+
+msgid "Keine EPG-Daten"
+msgstr "Sem dados de EPG"
+
+msgid "Keine Gruppen ausgeblendet (in der Kategorienliste mit GELB)"
+msgstr "Nenhum grupo oculto (AMARELO na lista de categorias)"
+
+msgid "Keine Line eingerichtet."
+msgstr "Nenhuma Line configurada."
+
+msgid "Keine Line gespeichert."
+msgstr "Nenhuma Line guardada."
+
+msgid "Keine Playlist zugewiesen"
+msgstr "Nenhuma lista atribuída"
+
+msgid "Keine Sender gefunden"
+msgstr "Nenhum canal encontrado"
+
+msgid "Keine geplanten Aufnahmen."
+msgstr "Nenhuma gravação agendada."
+
+msgid "Keine gültige Zeitangabe."
+msgstr "Hora inválida."
+
+msgid "Lade Filme und Serien …"
+msgstr "A carregar filmes e séries …"
+
+msgid "Lade Sender …"
+msgstr "A carregar canais …"
+
+msgid "Lade Trailer …"
+msgstr "A carregar trailer …"
+
+msgid "Lade …"
+msgstr "A carregar …"
+
+msgid "Line aktualisieren  (Verbindung testen)"
+msgstr "Atualizar Line  (testar ligação)"
+
+msgid "Line eingeben"
+msgstr "Introduzir Line"
+
+msgid "Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."
+msgstr "Line acessível — a lista recarrega na próxima abertura."
+
+msgid "Line lokal eingeben"
+msgstr "Introduzir Line localmente"
+
+msgid "Line nicht erreichbar — prüfe Internet oder Server"
+msgstr "Line inacessível — verifica a internet ou o servidor"
+
+msgid "Line verschlüsselt empfangen — Sicherheits-Passwort eingeben"
+msgstr "Line recebida cifrada — introduz a palavra-passe de segurança"
+
+msgid "Line wird geprüft …"
+msgstr "A verificar a Line …"
+
+msgid "Line-Passwort"
+msgstr "Palavra-passe da Line"
+
+msgid "Line-Passwort fehlt"
+msgstr "Falta a palavra-passe da Line"
+
+msgid "Line: %s"
+msgstr "Line: %s"
+
+msgid "Live-TV"
+msgstr "TV em direto"
+
+msgid "Live-TV · Filme · Serien"
+msgstr "TV em direto · Filmes · Séries"
+
+msgid "Lokale Line"
+msgstr "Line local"
+
+msgid "Lösche Pairing…"
+msgstr "A apagar emparelhamento…"
+
+msgid "Löschen"
+msgstr "Apagar"
+
+msgid "Menü"
+msgstr "Menu"
+
+msgid "Mit dem Panel verbinden"
+msgstr "Ligar ao painel"
+
+msgid "Morgen"
+msgstr "Amanhã"
+
+msgid "Nach oben"
+msgstr "Para cima"
+
+msgid "Nach unten"
+msgstr "Para baixo"
+
+msgid "Name des neuen Ordners"
+msgstr "Nome da nova pasta"
+
+msgid "Neu laden"
+msgstr "Recarregar"
+
+msgid "Neuer Ordner"
+msgstr "Nova pasta"
+
+msgid "Nicht beschreibbar — bitte einen anderen Ordner wählen"
+msgstr "Não escrevível — escolhe outra pasta"
+
+msgid "Nicht gefunden"
+msgstr "Não encontrado"
+
+msgid "Nicht verbunden"
+msgstr "Não ligado"
+
+msgid "Nichts ausgeblendet"
+msgstr "Nada oculto"
+
+msgid "OK = Abspielen   ·   EXIT = Zurück"
+msgstr "OK = Reproduzir   ·   EXIT = Voltar"
+
+msgid "OK = Episoden"
+msgstr "OK = Episódios"
+
+msgid "OK = Episoden   ·   GELB = Trailer"
+msgstr "OK = Episódios   ·   AMARELO = Trailer"
+
+msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
+msgstr "OK = Info    VERMELHO = Gravar    PAUSE = Timeshift    EXIT = Voltar"
+
+msgid "OK — %d Provider geladen"
+msgstr "OK — %d fornecedores carregados"
+
+msgid "Optionen"
+msgstr "Opções"
+
+msgid "Ordner konnte nicht angelegt werden:\n%s"
+msgstr "Não foi possível criar a pasta:\n%s"
+
+msgid "Pairing"
+msgstr "Emparelhamento"
+
+msgid "Pairing gelöscht.\n\nLine + Pairing sind entfernt.\nEnigma2 wird jetzt neu gestartet."
+msgstr "Emparelhamento apagado.\n\nLine e emparelhamento removidos.\nO Enigma2 vai reiniciar agora."
+
+msgid "Pairing wirklich löschen?\n\nDas löscht deine Line und das Pairing mit dem Webpanel.\nDu musst dich danach neu registrieren."
+msgstr "Apagar mesmo o emparelhamento?\n\nIsto apaga a tua Line e o emparelhamento com o painel web.\nDepois tens de te registar de novo."
+
+msgid "Passwort"
+msgstr "Palavra-passe"
+
+msgid "Passwort falsch — Line bleibt verschlüsselt"
+msgstr "Palavra-passe errada — a Line continua cifrada"
+
+msgid "Passwort übers Handy eingeben:"
+msgstr "Introduz a palavra-passe no telemóvel:"
+
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
+msgstr "ID do leitor:  %s\nPalavra-passe:   %s\n\n1. Lê o código QR com o telemóvel\n   (ou abre panel.smartys.tech no navegador)\n2. Atribui uma lista\n3. Prime aqui VERMELHO (Ligar)\n\nAMARELO = apagar emparelhamento    VERDE = Fechar"
+
+msgid "Prüfe Passwort…"
+msgstr "A verificar palavra-passe…"
+
+msgid "Reihenfolge des Anbieters"
+msgstr "Ordem do fornecedor"
+
+msgid "Schreibbar"
+msgstr "Escrevível"
+
+msgid "Sender konnten nicht geladen werden: %s"
+msgstr "Não foi possível carregar os canais: %s"
+
+msgid "Sender wählen"
+msgstr "Escolher canal"
+
+msgid "Sendung wählen und mit OK vormerken"
+msgstr "Escolhe um programa e prime OK para agendar"
+
+msgid "Serien"
+msgstr "Séries"
+
+msgid "Server, Benutzer und Line-Passwort aus deinem Panel-Auszug eintragen."
+msgstr "Introduz servidor, utilizador e palavra-passe da Line do teu extrato do painel."
+
+msgid "Server-URL"
+msgstr "URL do servidor"
+
+msgid "Server-URL (z.B. http://host:port)"
+msgstr "URL do servidor (ex. http://host:port)"
+
+msgid "Server-URL muss mit http:// oder https:// beginnen"
+msgstr "O URL do servidor tem de começar por http:// ou https://"
+
+msgid "Sicherheits-Passwort"
+msgstr "Palavra-passe de segurança"
+
+msgid "Sicherheits-Passwort (mind. 8 Zeichen)"
+msgstr "Palavra-passe de segurança (mín. 8 caracteres)"
+
+msgid "Sicherheits-Passwort wiederholen"
+msgstr "Repetir palavra-passe de segurança"
+
+msgid "Sicherheits-Passwort: mindestens 8 Zeichen"
+msgstr "Palavra-passe de segurança: mínimo 8 caracteres"
+
+msgid "Sicherheits-Passwörter stimmen nicht überein"
+msgstr "As palavras-passe de segurança não coincidem"
+
+msgid "Smartys IPTV (Autostart)"
+msgstr "Smartys IPTV (arranque automático)"
+
+msgid "Smartys Suche"
+msgstr "Pesquisa Smartys"
+
+msgid "Sortierung"
+msgstr "Ordenação"
+
+msgid "Sortierung Senderliste:  %s"
+msgstr "Ordenação da lista de canais:  %s"
+
+msgid "Sortierung: %s"
+msgstr "Ordenação: %s"
+
+msgid "Speichern fehlgeschlagen: %s"
+msgstr "Falha ao guardar: %s"
+
+msgid "Suchbegriff"
+msgstr "Termo de pesquisa"
+
+msgid "Suche"
+msgstr "Pesquisa"
+
+msgid "Suchen"
+msgstr "Pesquisar"
+
+msgid "Tag vor"
+msgstr "Dia seguinte"
+
+msgid "Tag zurück"
+msgstr "Dia anterior"
+
+msgid "Timer setzen"
+msgstr "Definir temporizador"
+
+msgid "Timer-Aufnahme"
+msgstr "Gravação por temporizador"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s"
+msgstr "Gravação agendada:\n%s\n%s"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s–%s%s"
+msgstr "Gravação agendada:\n%s\n%s–%s%s"
+
+msgid "Timer-Aufnahmen"
+msgstr "Gravações agendadas"
+
+msgid "Timeshift (Pause = automatische Aufnahme)"
+msgstr "Timeshift (pausa = gravação automática)"
+
+msgid "Timeshift fehlgeschlagen: %s"
+msgstr "Timeshift falhou: %s"
+
+msgid "Timeshift-Wiedergabe (Aufnahme läuft bis Sendungsende)"
+msgstr "Reprodução Timeshift (gravação até ao fim do programa)"
+
+msgid "Timeshift: Aufnahme läuft bis Sendungsende"
+msgstr "Timeshift: gravação até ao fim do programa"
+
+msgid "Trailer konnte nicht geladen werden."
+msgstr "Não foi possível carregar o trailer."
+
+msgid "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"
+msgstr "Proteção ao mudar de canal (pergunta se grava)"
+
+msgid "Verbinde mit panel.smartys.tech…"
+msgstr "A ligar a panel.smartys.tech…"
+
+msgid "Verbunden"
+msgstr "Ligado"
+
+msgid "Verbunden · Line verschlüsselt gespeichert"
+msgstr "Ligado · Line guardada cifrada"
+
+msgid "Verschieben nicht möglich"
+msgstr "Não é possível mover"
+
+msgid "Verschlüssele & speichere…"
+msgstr "A cifrar e a guardar…"
+
+msgid "Verschlüsselt auf dieser Box"
+msgstr "Cifrada nesta box"
+
+msgid "Video-on-Demand"
+msgstr "Vídeo a pedido"
+
+msgid "Vorschau (PIP) in der Senderliste"
+msgstr "Pré-visualização (PIP) na lista de canais"
+
+msgid "Weiter reicht das EPG nicht (%s)"
+msgstr "O EPG não vai mais longe (%s)"
+
+msgid "Wiedergabe fehlgeschlagen: %s"
+msgstr "Falha na reprodução: %s"
+
+msgid "Wiederholen"
+msgstr "Repetir"
+
+msgid "Willst du den Player wirklich beenden?"
+msgstr "Queres mesmo sair do leitor?"
+
+msgid "Zertifikatsprüfung bei HTTPS-Lines"
+msgstr "Verificação de certificado em Lines HTTPS"
+
+msgid "Zurück"
+msgstr "Voltar"
+
+msgid "gemerkte Sender"
+msgstr "canais guardados"
+
+msgid "lädt …"
+msgstr "a carregar …"
+
+msgid "nach oben"
+msgstr "para cima"
+
+msgid "nach unten"
+msgstr "para baixo"
+
+msgid "python3-cryptography fehlt — bitte per opkg installieren"
+msgstr "falta python3-cryptography — instalar com opkg"
+
+msgid "sofort aufnehmen"
+msgstr "gravar agora"
+
+msgid "unerwartete Daten der Line"
+msgstr "dados inesperados da Line"
+
+msgid "Ändern"
+msgstr "Alterar"
+
+msgid "Öffentlich-rechtliche Sender (legal)"
+msgstr "Canais públicos (legal)"
+
+msgid "Öffnen"
+msgstr "Abrir"
+
+msgid "Öffnen / Wählen"
+msgstr "Abrir / Selecionar"
+
+msgid "Übernahme fehlgeschlagen: %s"
+msgstr "Falha ao importar: %s"
+
+msgid "Übernehmen"
+msgstr "Aplicar"
+
+msgid "„%s“ %s verschoben"
+msgstr "«%s» movido %s"
+
+msgid "„%s“ ausgeblendet"
+msgstr "«%s» ocultado"
+
+msgid "„%s“ ist schon am Rand"
+msgstr "«%s» já está no limite"
+
+msgid "„%s“ wieder eingeblendet"
+msgstr "«%s» novamente visível"
+
+msgid "▶ Im Demo-Modus starten"
+msgstr "▶ Iniciar em modo demo"
+
+msgid "✓ Verschlüsselt gespeichert — kein Server-Kontakt"
+msgstr "✓ Guardada cifrada — sem contacto com servidor"
+
+msgid "✓ Vom Handy übernommen — Sicherheits-Passwort noch eintippen"
+msgstr "✓ Recebido do telemóvel — falta introduzir a palavra-passe de segurança"

@@ -10,6 +10,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 
+from . import _
 from .api import Credentials, XtreamApi
 from . import theme
 

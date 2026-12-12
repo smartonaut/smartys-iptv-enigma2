@@ -1,0 +1,757 @@
+# Smartys IPTV (Enigma2) - Arabisch
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartysIPTV\n"
+"PO-Revision-Date: 2026-12-12 15:00+0100\n"
+"Last-Translator: Smartys\n"
+"Language-Team: Smartys\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Smartys IPTV\n"
+
+msgid "\n\nWiederholt sich jede Woche am %s um %s."
+msgstr "\n\nيتكرر كل أسبوع يوم %s في %s."
+
+msgid "    ·    Danach: %s  (%s)"
+msgstr "    ·    التالي: %s  (%s)"
+
+msgid "   (%.1f GB frei)"
+msgstr "   (%.1f GB متاحة)"
+
+msgid "  (%.1f GB frei)"
+msgstr "  (%.1f GB متاحة)"
+
+msgid "  ↻ täglich"
+msgstr "  ↻ يوميًا"
+
+msgid "  ↻ wöchentlich"
+msgstr "  ↻ أسبوعيًا"
+
+msgid "%d Episoden"
+msgstr "%d حلقة"
+
+msgid "%d Filme"
+msgstr "%d فيلم"
+
+msgid "%d Gruppen ausgeblendet — GELB holt einzelne zurück"
+msgstr "%d مجموعة مخفية — الأصفر يعيد الفردية"
+
+msgid "%d Gruppen wieder eingeblendet"
+msgstr "%d مجموعة أُظهرت مجددًا"
+
+msgid "%d Kategorien"
+msgstr "%d فئة"
+
+msgid "%d Kategorien · %d ausgeblendet (GELB ein/aus)"
+msgstr "%d فئة · %d مخفية (الأصفر تشغيل/إيقاف)"
+
+msgid "%d Sender"
+msgstr "%d قناة"
+
+msgid "%d Sender aus dem Cache"
+msgstr "%d قناة من الذاكرة المؤقتة"
+
+msgid "%d Sender aus dem Cache, lade %d nach …"
+msgstr "%d قناة من الذاكرة المؤقتة، تحميل %d أخرى …"
+
+msgid "%d Sender · %d Filme · %d Serien — GRÜN für Eingabe, Handy: %s"
+msgstr "%d قناة · %d فيلم · %d مسلسل — الأخضر للإدخال، الهاتف: %s"
+
+msgid "%d Sender — ohne Line testen"
+msgstr "%d قناة — جرّب بدون Line"
+
+msgid "%d Sendungen"
+msgstr "%d برنامج"
+
+msgid "%d Sendungen · lade %d/%d Sender …"
+msgstr "%d برنامج · تحميل %d/%d قناة …"
+
+msgid "%d Serien"
+msgstr "%d مسلسل"
+
+msgid "%d Treffer für „%s“"
+msgstr "%d نتيجة لـ «%s»"
+
+msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
+msgstr "%d تسجيل مجدول — OK للإلغاء"
+
+msgid "%s ist jetzt Favorit"
+msgstr "%s أصبح في المفضلة"
+
+msgid "%s ist kein Favorit mehr"
+msgstr "%s لم يعد في المفضلة"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%s · %d Sendungen — GRÜN/GELB blättert Tage"
+msgstr "%s · %d برنامج — الأخضر/الأصفر يتنقل بين الأيام"
+
+msgid ".. (übergeordnet)"
+msgstr ".. (المجلد الأعلى)"
+
+msgid "Abbrechen"
+msgstr "إلغاء"
+
+msgid "Abspielen"
+msgstr "تشغيل"
+
+msgid "Alle"
+msgstr "الكل"
+
+msgid "Alle Gruppen wieder sichtbar"
+msgstr "كل المجموعات ظاهرة مجددًا"
+
+msgid "Alle aus/an"
+msgstr "الكل إيقاف/تشغيل"
+
+msgid "Alphabetisch A-Z"
+msgstr "أبجديًا A-Z"
+
+msgid "Alphabetisch Z-A"
+msgstr "أبجديًا Z-A"
+
+msgid "Am Handy öffnen: %s"
+msgstr "افتح على الهاتف: %s"
+
+msgid "Anbieter"
+msgstr "المزوّد"
+
+msgid "Aufnahme"
+msgstr "تسجيل"
+
+msgid "Aufnahme '%s' wirklich abbrechen?"
+msgstr "إلغاء التسجيل «%s» فعلًا؟"
+
+msgid "Aufnahme beendet:\n%s"
+msgstr "انتهى التسجيل:\n%s"
+
+msgid "Aufnahme fehlgeschlagen: %s"
+msgstr "فشل التسجيل: %s"
+
+msgid "Aufnahme gestartet:\n%s"
+msgstr "بدأ التسجيل:\n%s"
+
+msgid "Aufnahme läuft!\nBeim Umschalten wird sie beendet.\nWirklich umschalten?"
+msgstr "التسجيل جارٍ!\nسيُنهى عند تغيير القناة.\nتغيير القناة فعلًا؟"
+
+msgid "Aufnahme programmieren:\n%s\n%s–%s\n\n%s\n\nFortfahren?"
+msgstr "جدولة تسجيل:\n%s\n%s–%s\n\n%s\n\nمتابعة؟"
+
+msgid "Aufnahme starten: %s\n\n%s\n\nFortfahren?"
+msgstr "بدء التسجيل: %s\n\n%s\n\nمتابعة؟"
+
+msgid "Aufnahme vormerken:\n\n%s\n%s–%s%s\n\n%s\n\nFortfahren?"
+msgstr "تذكير بتسجيل:\n\n%s\n%s–%s%s\n\n%s\n\nمتابعة؟"
+
+msgid "Aufnahme-Verzeichnis:  %s%s"
+msgstr "مجلد التسجيل:  %s%s"
+
+msgid "Aufnahmen jetzt nach: %s"
+msgstr "التسجيلات الآن إلى: %s"
+
+msgid "Aufnahmeverzeichnis"
+msgstr "مجلد التسجيلات"
+
+msgid "Ausblenden"
+msgstr "إخفاء"
+
+msgid "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)"
+msgstr "مجموعات مخفية:  %d  (OK = إظهار الكل)"
+
+msgid "Ausgeblendete Gruppen:  keine"
+msgstr "مجموعات مخفية:  لا شيء"
+
+msgid "Auswahl"
+msgstr "اختيار"
+
+msgid "Backend blockt — Filme aus lokalem Speicher"
+msgstr "الخادم يحجب — الأفلام من التخزين المحلي"
+
+msgid "Backend blockt — Liste aus lokalem Speicher (%s)"
+msgstr "الخادم يحجب — القائمة من التخزين المحلي (%s)"
+
+msgid "Backend blockt — Senderliste aus lokalem Speicher (%s)"
+msgstr "الخادم يحجب — قائمة القنوات من التخزين المحلي (%s)"
+
+msgid "Backend blockt — Serien aus lokalem Speicher"
+msgstr "الخادم يحجب — المسلسلات من التخزين المحلي"
+
+msgid "Beenden"
+msgstr "خروج"
+
+msgid "Benutzername"
+msgstr "اسم المستخدم"
+
+msgid "Benutzername fehlt"
+msgstr "اسم المستخدم ناقص"
+
+msgid "Bis Ende der Sendung (%s)"
+msgstr "حتى نهاية البرنامج (%s)"
+
+msgid "Bitte Passwort eingeben"
+msgstr "أدخل كلمة المرور"
+
+msgid "Cache & Logos leeren  (EPG/Daten neu laden)"
+msgstr "مسح الذاكرة والشعارات  (إعادة تحميل EPG/البيانات)"
+
+msgid "Danach:  %s"
+msgstr "التالي:  %s"
+
+msgid "Danach:  %s  %s"
+msgstr "التالي:  %s  %s"
+
+msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
+msgstr "Line لديك تسمح بـ%d اتصال. أثناء التسجيل يتبقى %d للمشاهدة — لذا يمكنك متابعة تغيير القنوات."
+
+msgid "Deine Line erlaubt EINE Verbindung. Während der Aufnahme läuft belegt sie diese — du kannst in dieser Zeit keinen anderen Sender schauen."
+msgstr "Line لديك تسمح باتصال واحد فقط. أثناء التسجيل يشغل هذا الاتصال — لا يمكنك مشاهدة قناة أخرى في هذه الأثناء."
+
+msgid "Deine Line ist AES-256-verschlüsselt gespeichert.\nGib dein Sicherheits-Passwort ein, um sie zu entsperren.\nOhne dieses Passwort ist deine Line nicht wiederherstellbar.\n\n"
+msgstr "Line لديك مخزّنة مشفّرة بـAES-256.\nأدخل كلمة مرور الأمان لفتحها.\nبدون كلمة المرور هذه لا يمكن استعادة Line لديك.\n\n"
+
+msgid "Deine Line wird AES-256-verschlüsselt auf dieser Box gespeichert.\nSie wird NIE an einen Server übertragen — auch nicht an uns.\nOhne dein Sicherheits-Passwort ist sie nicht entschlüsselbar."
+msgstr "Line لديك تُخزَّن مشفّرة بـAES-256 على هذا الجهاز.\nلا تُرسَل أبدًا إلى أي خادم — ولا إلينا.\nبدون كلمة مرور الأمان لا يمكن فك تشفيرها."
+
+msgid "Demo-Modus"
+msgstr "وضع العرض التجريبي"
+
+msgid "Demo-Modus — öffentliche Sender (ohne Line)"
+msgstr "وضع العرض — قنوات عامة (بدون Line)"
+
+msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
+msgstr "سيظهر المدخل مستقبلًا تحت: %s.\n\nيسري هذا بعد إعادة تحميل الواجهة. إعادة التحميل الآن؟"
+
+msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
+msgstr "هذه المجموعات مخفية:\n\n%s\n\nإظهار الكل مجددًا؟"
+
+msgid "Diese Sendung ist bereits vorbei."
+msgstr "هذا البرنامج انتهى بالفعل."
+
+msgid "Diese Zeile lässt sich nicht ausblenden"
+msgstr "لا يمكن إخفاء هذا السطر"
+
+msgid "Diese Zeile lässt sich nicht verschieben"
+msgstr "لا يمكن نقل هذا السطر"
+
+msgid "Diesen Ordner verwenden"
+msgstr "استخدام هذا المجلد"
+
+msgid "EPG- und Logo-Cache gelöscht. EPG wird neu geladen."
+msgstr "تم مسح ذاكرة EPG والشعارات. سيُعاد تحميل EPG."
+
+msgid "EPG-Übersicht"
+msgstr "نظرة عامة على EPG"
+
+msgid "Einblenden"
+msgstr "إظهار"
+
+msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
+msgstr "التسجيل يشغل اتصالًا من Line لديك. إذا كانت Line تسمح باتصال واحد فقط، لا يمكن مشاهدة قناة أخرى أثناء التسجيل."
+
+msgid "Eingabe"
+msgstr "إدخال"
+
+msgid "Eingabe zu lang"
+msgstr "الإدخال طويل جدًا"
+
+msgid "Einstellungen"
+msgstr "الإعدادات"
+
+msgid "Endlos (bis manuell gestoppt)"
+msgstr "بلا نهاية (حتى الإيقاف يدويًا)"
+
+msgid "Entsperren"
+msgstr "فتح"
+
+msgid "Entsperrt ✓"
+msgstr "مفتوح ✓"
+
+msgid "Erweiterungen (Plugins)"
+msgstr "الإضافات (Plugins)"
+
+msgid "Favorit"
+msgstr "مفضلة"
+
+msgid "Favoriten"
+msgstr "المفضلة"
+
+msgid "Favoriten (%d)"
+msgstr "المفضلة (%d)"
+
+msgid "Favoriten zuerst"
+msgstr "المفضلة أولًا"
+
+msgid "Fehler beim Laden"
+msgstr "خطأ في التحميل"
+
+msgid "Fehler: %s"
+msgstr "خطأ: %s"
+
+msgid "Filme"
+msgstr "الأفلام"
+
+msgid "Filme (VOD)"
+msgstr "الأفلام (VOD)"
+
+msgid "Filme + Serien durchsuchen"
+msgstr "بحث في الأفلام + المسلسلات"
+
+msgid "Filme + Serien durchsuchen — „%s“"
+msgstr "بحث في الأفلام + المسلسلات — «%s»"
+
+msgid "Filme und Serien werden noch geladen — gleich nochmal"
+msgstr "الأفلام والمسلسلات قيد التحميل — أعد المحاولة بعد قليل"
+
+msgid "GELB = Trailer ansehen"
+msgstr "الأصفر = مشاهدة التريلر"
+
+msgid "GRÜN = Entsperren   ·   EXIT = Zurück"
+msgstr "الأخضر = فتح   ·   EXIT = رجوع"
+
+msgid "GRÜN = Speichern   ·   EXIT = Zurück"
+msgstr "الأخضر = حفظ   ·   EXIT = رجوع"
+
+msgid "Geplante Aufnahmen"
+msgstr "التسجيلات المجدولة"
+
+msgid "Gesperrt — Sicherheits-Passwort eingeben"
+msgstr "مقفل — أدخل كلمة مرور الأمان"
+
+msgid "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."
+msgstr "أدخل كلمة مرور الأمان لفتح Line."
+
+msgid "Gib einen Suchbegriff ein (Film oder Serie)."
+msgstr "أدخل كلمة بحث (فيلم أو مسلسل)."
+
+msgid "Handy"
+msgstr "الهاتف"
+
+msgid "Handy-Eingabe nicht verfügbar"
+msgstr "الإدخال عبر الهاتف غير متاح"
+
+msgid "Handy-Eingabe nicht verfügbar — nutze GRÜN"
+msgstr "الإدخال عبر الهاتف غير متاح — استخدم الأخضر"
+
+msgid "Handy: links LAN (%s) · rechts VPN (%s)"
+msgstr "الهاتف: يسار LAN (%s) · يمين VPN (%s)"
+
+msgid "Hauptmenü"
+msgstr "القائمة الرئيسية"
+
+msgid "Heute"
+msgstr "اليوم"
+
+msgid "Heutige Sendungen"
+msgstr "برامج اليوم"
+
+msgid "IMDb %s"
+msgstr "IMDb %s"
+
+msgid "IPTV-Player für Smartys (Live-TV, Filme, Serien)"
+msgstr "مشغّل IPTV لـSmartys (بث مباشر، أفلام، مسلسلات)"
+
+msgid "Im Hauptmenü anzeigen (wie XStreamity)"
+msgstr "الإظهار في القائمة الرئيسية (مثل XStreamity)"
+
+msgid "In diesen Ordner kann nicht geschrieben werden:\n%s\n\nBitte einen anderen wählen."
+msgstr "لا يمكن الكتابة في هذا المجلد:\n%s\n\nاختر مجلدًا آخر."
+
+msgid "Jahr %s"
+msgstr "سنة %s"
+
+msgid "Jetzt aufnehmen: %s\n\n%s\n\nFortfahren?"
+msgstr "تسجيل الآن: %s\n\n%s\n\nمتابعة؟"
+
+msgid "Jetzt: %s  (%s–%s)"
+msgstr "الآن: %s  (%s–%s)"
+
+msgid "Jetzt: %s  (%s–%s)  [Backup]"
+msgstr "الآن: %s  (%s–%s)  [احتياطي]"
+
+msgid "Kategorien"
+msgstr "الفئات"
+
+msgid "Kein Trailer verfügbar."
+msgstr "لا يوجد تريلر متاح."
+
+msgid "Keine Beschreibung"
+msgstr "لا يوجد وصف"
+
+msgid "Keine EPG-Daten"
+msgstr "لا توجد بيانات EPG"
+
+msgid "Keine Gruppen ausgeblendet (in der Kategorienliste mit GELB)"
+msgstr "لا مجموعات مخفية (في قائمة الفئات بالأصفر)"
+
+msgid "Keine Line eingerichtet."
+msgstr "لم يتم إعداد Line."
+
+msgid "Keine Line gespeichert."
+msgstr "لا Line محفوظة."
+
+msgid "Keine Playlist zugewiesen"
+msgstr "لم تُسنَد قائمة تشغيل"
+
+msgid "Keine Sender gefunden"
+msgstr "لم يُعثر على قنوات"
+
+msgid "Keine geplanten Aufnahmen."
+msgstr "لا تسجيلات مجدولة."
+
+msgid "Keine gültige Zeitangabe."
+msgstr "وقت غير صالح."
+
+msgid "Lade Filme und Serien …"
+msgstr "جارٍ تحميل الأفلام والمسلسلات …"
+
+msgid "Lade Sender …"
+msgstr "جارٍ تحميل القنوات …"
+
+msgid "Lade Trailer …"
+msgstr "جارٍ تحميل التريلر …"
+
+msgid "Lade …"
+msgstr "جارٍ التحميل …"
+
+msgid "Line aktualisieren  (Verbindung testen)"
+msgstr "تحديث Line  (اختبار الاتصال)"
+
+msgid "Line eingeben"
+msgstr "إدخال Line"
+
+msgid "Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."
+msgstr "Line متاحة — ستُعاد قائمة القنوات عند الفتح التالي."
+
+msgid "Line lokal eingeben"
+msgstr "إدخال Line محليًا"
+
+msgid "Line nicht erreichbar — prüfe Internet oder Server"
+msgstr "Line غير متاحة — تحقق من الإنترنت أو الخادم"
+
+msgid "Line verschlüsselt empfangen — Sicherheits-Passwort eingeben"
+msgstr "وصلت Line مشفّرة — أدخل كلمة مرور الأمان"
+
+msgid "Line wird geprüft …"
+msgstr "جارٍ فحص Line …"
+
+msgid "Line-Passwort"
+msgstr "كلمة مرور Line"
+
+msgid "Line-Passwort fehlt"
+msgstr "كلمة مرور Line ناقصة"
+
+msgid "Line: %s"
+msgstr "Line: %s"
+
+msgid "Live-TV"
+msgstr "البث المباشر"
+
+msgid "Live-TV · Filme · Serien"
+msgstr "بث مباشر · أفلام · مسلسلات"
+
+msgid "Lokale Line"
+msgstr "Line محلية"
+
+msgid "Lösche Pairing…"
+msgstr "جارٍ حذف الاقتران…"
+
+msgid "Löschen"
+msgstr "حذف"
+
+msgid "Menü"
+msgstr "قائمة"
+
+msgid "Mit dem Panel verbinden"
+msgstr "الاتصال باللوحة"
+
+msgid "Morgen"
+msgstr "غدًا"
+
+msgid "Nach oben"
+msgstr "أعلى"
+
+msgid "Nach unten"
+msgstr "أسفل"
+
+msgid "Name des neuen Ordners"
+msgstr "اسم المجلد الجديد"
+
+msgid "Neu laden"
+msgstr "إعادة تحميل"
+
+msgid "Neuer Ordner"
+msgstr "مجلد جديد"
+
+msgid "Nicht beschreibbar — bitte einen anderen Ordner wählen"
+msgstr "غير قابل للكتابة — اختر مجلدًا آخر"
+
+msgid "Nicht gefunden"
+msgstr "غير موجود"
+
+msgid "Nicht verbunden"
+msgstr "غير متصل"
+
+msgid "Nichts ausgeblendet"
+msgstr "لا شيء مخفي"
+
+msgid "OK = Abspielen   ·   EXIT = Zurück"
+msgstr "OK = تشغيل   ·   EXIT = رجوع"
+
+msgid "OK = Episoden"
+msgstr "OK = الحلقات"
+
+msgid "OK = Episoden   ·   GELB = Trailer"
+msgstr "OK = الحلقات   ·   الأصفر = التريلر"
+
+msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
+msgstr "OK = معلومات    الأحمر = تسجيل    PAUSE = Timeshift    EXIT = رجوع"
+
+msgid "OK — %d Provider geladen"
+msgstr "OK — تم تحميل %d مزوّد"
+
+msgid "Optionen"
+msgstr "خيارات"
+
+msgid "Ordner konnte nicht angelegt werden:\n%s"
+msgstr "تعذّر إنشاء المجلد:\n%s"
+
+msgid "Pairing"
+msgstr "الاقتران"
+
+msgid "Pairing gelöscht.\n\nLine + Pairing sind entfernt.\nEnigma2 wird jetzt neu gestartet."
+msgstr "تم حذف الاقتران.\n\nأُزيل Line والاقتران.\nسيُعاد تشغيل Enigma2 الآن."
+
+msgid "Pairing wirklich löschen?\n\nDas löscht deine Line und das Pairing mit dem Webpanel.\nDu musst dich danach neu registrieren."
+msgstr "حذف الاقتران فعلًا؟\n\nسيؤدي هذا إلى حذف Line والاقتران بلوحة الويب.\nعليك التسجيل من جديد بعد ذلك."
+
+msgid "Passwort"
+msgstr "كلمة المرور"
+
+msgid "Passwort falsch — Line bleibt verschlüsselt"
+msgstr "كلمة المرور خاطئة — تبقى Line مشفّرة"
+
+msgid "Passwort übers Handy eingeben:"
+msgstr "أدخل كلمة المرور عبر الهاتف:"
+
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
+msgstr "معرّف المشغّل:  %s\nكلمة المرور:   %s\n\n1. امسح رمز QR بالهاتف\n   (أو افتح panel.smartys.tech في المتصفح)\n2. أسند قائمة تشغيل\n3. اضغط الأحمر هنا (اتصال)\n\nالأصفر = حذف الاقتران    الأخضر = إغلاق"
+
+msgid "Prüfe Passwort…"
+msgstr "جارٍ التحقق من كلمة المرور…"
+
+msgid "Reihenfolge des Anbieters"
+msgstr "ترتيب المزوّد"
+
+msgid "Schreibbar"
+msgstr "قابل للكتابة"
+
+msgid "Sender konnten nicht geladen werden: %s"
+msgstr "تعذّر تحميل القنوات: %s"
+
+msgid "Sender wählen"
+msgstr "اختر قناة"
+
+msgid "Sendung wählen und mit OK vormerken"
+msgstr "اختر برنامجًا واضغط OK للتذكير"
+
+msgid "Serien"
+msgstr "المسلسلات"
+
+msgid "Server, Benutzer und Line-Passwort aus deinem Panel-Auszug eintragen."
+msgstr "أدخل الخادم والمستخدم وكلمة مرور Line من بيانات لوحتك."
+
+msgid "Server-URL"
+msgstr "رابط الخادم"
+
+msgid "Server-URL (z.B. http://host:port)"
+msgstr "رابط الخادم (مثل http://host:port)"
+
+msgid "Server-URL muss mit http:// oder https:// beginnen"
+msgstr "يجب أن يبدأ رابط الخادم بـhttp:// أو https://"
+
+msgid "Sicherheits-Passwort"
+msgstr "كلمة مرور الأمان"
+
+msgid "Sicherheits-Passwort (mind. 8 Zeichen)"
+msgstr "كلمة مرور الأمان (8 أحرف على الأقل)"
+
+msgid "Sicherheits-Passwort wiederholen"
+msgstr "تكرار كلمة مرور الأمان"
+
+msgid "Sicherheits-Passwort: mindestens 8 Zeichen"
+msgstr "كلمة مرور الأمان: 8 أحرف على الأقل"
+
+msgid "Sicherheits-Passwörter stimmen nicht überein"
+msgstr "كلمتا مرور الأمان غير متطابقتين"
+
+msgid "Smartys IPTV (Autostart)"
+msgstr "Smartys IPTV (تشغيل تلقائي)"
+
+msgid "Smartys Suche"
+msgstr "بحث Smartys"
+
+msgid "Sortierung"
+msgstr "الترتيب"
+
+msgid "Sortierung Senderliste:  %s"
+msgstr "ترتيب قائمة القنوات:  %s"
+
+msgid "Sortierung: %s"
+msgstr "الترتيب: %s"
+
+msgid "Speichern fehlgeschlagen: %s"
+msgstr "فشل الحفظ: %s"
+
+msgid "Suchbegriff"
+msgstr "كلمة البحث"
+
+msgid "Suche"
+msgstr "بحث"
+
+msgid "Suchen"
+msgstr "بحث"
+
+msgid "Tag vor"
+msgstr "اليوم التالي"
+
+msgid "Tag zurück"
+msgstr "اليوم السابق"
+
+msgid "Timer setzen"
+msgstr "ضبط مؤقت"
+
+msgid "Timer-Aufnahme"
+msgstr "تسجيل بمؤقت"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s"
+msgstr "تسجيل مجدول:\n%s\n%s"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s–%s%s"
+msgstr "تسجيل مجدول:\n%s\n%s–%s%s"
+
+msgid "Timer-Aufnahmen"
+msgstr "تسجيلات المؤقت"
+
+msgid "Timeshift (Pause = automatische Aufnahme)"
+msgstr "Timeshift (الإيقاف = تسجيل تلقائي)"
+
+msgid "Timeshift fehlgeschlagen: %s"
+msgstr "فشل Timeshift: %s"
+
+msgid "Timeshift-Wiedergabe (Aufnahme läuft bis Sendungsende)"
+msgstr "تشغيل Timeshift (التسجيل حتى نهاية البرنامج)"
+
+msgid "Timeshift: Aufnahme läuft bis Sendungsende"
+msgstr "Timeshift: التسجيل حتى نهاية البرنامج"
+
+msgid "Trailer konnte nicht geladen werden."
+msgstr "تعذّر تحميل التريلر."
+
+msgid "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"
+msgstr "حماية تغيير القناة (سؤال أثناء التسجيل)"
+
+msgid "Verbinde mit panel.smartys.tech…"
+msgstr "جارٍ الاتصال بـpanel.smartys.tech…"
+
+msgid "Verbunden"
+msgstr "متصل"
+
+msgid "Verbunden · Line verschlüsselt gespeichert"
+msgstr "متصل · Line محفوظة مشفّرة"
+
+msgid "Verschieben nicht möglich"
+msgstr "لا يمكن النقل"
+
+msgid "Verschlüssele & speichere…"
+msgstr "جارٍ التشفير والحفظ…"
+
+msgid "Verschlüsselt auf dieser Box"
+msgstr "مشفّرة على هذا الجهاز"
+
+msgid "Video-on-Demand"
+msgstr "فيديو حسب الطلب"
+
+msgid "Vorschau (PIP) in der Senderliste"
+msgstr "معاينة (PIP) في قائمة القنوات"
+
+msgid "Weiter reicht das EPG nicht (%s)"
+msgstr "لا يمتد EPG أبعد من ذلك (%s)"
+
+msgid "Wiedergabe fehlgeschlagen: %s"
+msgstr "فشل التشغيل: %s"
+
+msgid "Wiederholen"
+msgstr "تكرار"
+
+msgid "Willst du den Player wirklich beenden?"
+msgstr "هل تريد إنهاء المشغّل فعلًا؟"
+
+msgid "Zertifikatsprüfung bei HTTPS-Lines"
+msgstr "فحص الشهادة لـLine عبر HTTPS"
+
+msgid "Zurück"
+msgstr "رجوع"
+
+msgid "gemerkte Sender"
+msgstr "القنوات المحفوظة"
+
+msgid "lädt …"
+msgstr "جارٍ التحميل …"
+
+msgid "nach oben"
+msgstr "أعلى"
+
+msgid "nach unten"
+msgstr "أسفل"
+
+msgid "python3-cryptography fehlt — bitte per opkg installieren"
+msgstr "python3-cryptography مفقود — يرجى التثبيت عبر opkg"
+
+msgid "sofort aufnehmen"
+msgstr "تسجيل فوري"
+
+msgid "unerwartete Daten der Line"
+msgstr "بيانات غير متوقعة من Line"
+
+msgid "Ändern"
+msgstr "تغيير"
+
+msgid "Öffentlich-rechtliche Sender (legal)"
+msgstr "قنوات عامة (قانونية)"
+
+msgid "Öffnen"
+msgstr "فتح"
+
+msgid "Öffnen / Wählen"
+msgstr "فتح / اختيار"
+
+msgid "Übernahme fehlgeschlagen: %s"
+msgstr "فشل النقل: %s"
+
+msgid "Übernehmen"
+msgstr "تطبيق"
+
+msgid "„%s“ %s verschoben"
+msgstr "«%s» نُقل %s"
+
+msgid "„%s“ ausgeblendet"
+msgstr "«%s» أُخفي"
+
+msgid "„%s“ ist schon am Rand"
+msgstr "«%s» في الحد بالفعل"
+
+msgid "„%s“ wieder eingeblendet"
+msgstr "«%s» أُظهر مجددًا"
+
+msgid "▶ Im Demo-Modus starten"
+msgstr "▶ البدء في وضع العرض"
+
+msgid "✓ Verschlüsselt gespeichert — kein Server-Kontakt"
+msgstr "✓ محفوظة مشفّرة — دون اتصال بالخادم"
+
+msgid "✓ Vom Handy übernommen — Sicherheits-Passwort noch eintippen"
+msgstr "✓ نُقلت من الهاتف — أدخل كلمة مرور الأمان بعد"

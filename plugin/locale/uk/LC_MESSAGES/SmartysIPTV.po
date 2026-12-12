@@ -1,0 +1,757 @@
+# Smartys IPTV (Enigma2) - Ukrainisch
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartysIPTV\n"
+"PO-Revision-Date: 2026-12-12 15:00+0100\n"
+"Last-Translator: Smartys\n"
+"Language-Team: Smartys\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Smartys IPTV\n"
+
+msgid "\n\nWiederholt sich jede Woche am %s um %s."
+msgstr "\n\nПовторюється щотижня у %s о %s."
+
+msgid "    ·    Danach: %s  (%s)"
+msgstr "    ·    Далі: %s  (%s)"
+
+msgid "   (%.1f GB frei)"
+msgstr "   (%.1f GB вільно)"
+
+msgid "  (%.1f GB frei)"
+msgstr "  (%.1f GB вільно)"
+
+msgid "  ↻ täglich"
+msgstr "  ↻ щодня"
+
+msgid "  ↻ wöchentlich"
+msgstr "  ↻ щотижня"
+
+msgid "%d Episoden"
+msgstr "%d епізодів"
+
+msgid "%d Filme"
+msgstr "%d фільмів"
+
+msgid "%d Gruppen ausgeblendet — GELB holt einzelne zurück"
+msgstr "%d груп приховано — ЖОВТА повертає окремі"
+
+msgid "%d Gruppen wieder eingeblendet"
+msgstr "%d груп знову показано"
+
+msgid "%d Kategorien"
+msgstr "%d категорій"
+
+msgid "%d Kategorien · %d ausgeblendet (GELB ein/aus)"
+msgstr "%d категорій · %d приховано (ЖОВТА вкл/викл)"
+
+msgid "%d Sender"
+msgstr "%d каналів"
+
+msgid "%d Sender aus dem Cache"
+msgstr "%d каналів із кешу"
+
+msgid "%d Sender aus dem Cache, lade %d nach …"
+msgstr "%d каналів із кешу, завантажую ще %d …"
+
+msgid "%d Sender · %d Filme · %d Serien — GRÜN für Eingabe, Handy: %s"
+msgstr "%d каналів · %d фільмів · %d серіалів — ЗЕЛЕНА для вводу, телефон: %s"
+
+msgid "%d Sender — ohne Line testen"
+msgstr "%d каналів — спробувати без Line"
+
+msgid "%d Sendungen"
+msgstr "%d програм"
+
+msgid "%d Sendungen · lade %d/%d Sender …"
+msgstr "%d програм · завантажую %d/%d каналів …"
+
+msgid "%d Serien"
+msgstr "%d серіалів"
+
+msgid "%d Treffer für „%s“"
+msgstr "%d результатів для «%s»"
+
+msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
+msgstr "%d запланованих записів — OK для скасування"
+
+msgid "%s ist jetzt Favorit"
+msgstr "%s тепер в обраному"
+
+msgid "%s ist kein Favorit mehr"
+msgstr "%s більше не в обраному"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%s · %d Sendungen — GRÜN/GELB blättert Tage"
+msgstr "%s · %d програм — ЗЕЛЕНА/ЖОВТА гортає дні"
+
+msgid ".. (übergeordnet)"
+msgstr ".. (вище)"
+
+msgid "Abbrechen"
+msgstr "Скасувати"
+
+msgid "Abspielen"
+msgstr "Відтворити"
+
+msgid "Alle"
+msgstr "Усі"
+
+msgid "Alle Gruppen wieder sichtbar"
+msgstr "Усі групи знову видно"
+
+msgid "Alle aus/an"
+msgstr "Усі вимк/увімк"
+
+msgid "Alphabetisch A-Z"
+msgstr "За алфавітом A-Z"
+
+msgid "Alphabetisch Z-A"
+msgstr "За алфавітом Z-A"
+
+msgid "Am Handy öffnen: %s"
+msgstr "Відкрити на телефоні: %s"
+
+msgid "Anbieter"
+msgstr "Провайдер"
+
+msgid "Aufnahme"
+msgstr "Запис"
+
+msgid "Aufnahme '%s' wirklich abbrechen?"
+msgstr "Справді скасувати запис '%s'?"
+
+msgid "Aufnahme beendet:\n%s"
+msgstr "Запис завершено:\n%s"
+
+msgid "Aufnahme fehlgeschlagen: %s"
+msgstr "Помилка запису: %s"
+
+msgid "Aufnahme gestartet:\n%s"
+msgstr "Запис розпочато:\n%s"
+
+msgid "Aufnahme läuft!\nBeim Umschalten wird sie beendet.\nWirklich umschalten?"
+msgstr "Запис триває!\nПеремикання його зупинить.\nСправді перемкнути?"
+
+msgid "Aufnahme programmieren:\n%s\n%s–%s\n\n%s\n\nFortfahren?"
+msgstr "Запланувати запис:\n%s\n%s–%s\n\n%s\n\nПродовжити?"
+
+msgid "Aufnahme starten: %s\n\n%s\n\nFortfahren?"
+msgstr "Почати запис: %s\n\n%s\n\nПродовжити?"
+
+msgid "Aufnahme vormerken:\n\n%s\n%s–%s%s\n\n%s\n\nFortfahren?"
+msgstr "Нагадати про запис:\n\n%s\n%s–%s%s\n\n%s\n\nПродовжити?"
+
+msgid "Aufnahme-Verzeichnis:  %s%s"
+msgstr "Тека записів:  %s%s"
+
+msgid "Aufnahmen jetzt nach: %s"
+msgstr "Записи тепер у: %s"
+
+msgid "Aufnahmeverzeichnis"
+msgstr "Тека записів"
+
+msgid "Ausblenden"
+msgstr "Приховати"
+
+msgid "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)"
+msgstr "Прихованих груп:  %d  (OK = показати всі)"
+
+msgid "Ausgeblendete Gruppen:  keine"
+msgstr "Прихованих груп:  немає"
+
+msgid "Auswahl"
+msgstr "Вибір"
+
+msgid "Backend blockt — Filme aus lokalem Speicher"
+msgstr "Сервер блокує — фільми з локальної пам'яті"
+
+msgid "Backend blockt — Liste aus lokalem Speicher (%s)"
+msgstr "Сервер блокує — список із локальної пам'яті (%s)"
+
+msgid "Backend blockt — Senderliste aus lokalem Speicher (%s)"
+msgstr "Сервер блокує — список каналів із локальної пам'яті (%s)"
+
+msgid "Backend blockt — Serien aus lokalem Speicher"
+msgstr "Сервер блокує — серіали з локальної пам'яті"
+
+msgid "Beenden"
+msgstr "Вихід"
+
+msgid "Benutzername"
+msgstr "Ім'я користувача"
+
+msgid "Benutzername fehlt"
+msgstr "Немає імені користувача"
+
+msgid "Bis Ende der Sendung (%s)"
+msgstr "До кінця програми (%s)"
+
+msgid "Bitte Passwort eingeben"
+msgstr "Введіть пароль"
+
+msgid "Cache & Logos leeren  (EPG/Daten neu laden)"
+msgstr "Скинути кеш і логотипи  (EPG/дані заново)"
+
+msgid "Danach:  %s"
+msgstr "Далі:  %s"
+
+msgid "Danach:  %s  %s"
+msgstr "Далі:  %s  %s"
+
+msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
+msgstr "Ваша Line дозволяє %d з'єднань. Під час запису залишиться %d для перегляду — тож ви можете далі перемикати."
+
+msgid "Deine Line erlaubt EINE Verbindung. Während der Aufnahme läuft belegt sie diese — du kannst in dieser Zeit keinen anderen Sender schauen."
+msgstr "Ваша Line дозволяє ОДНЕ з'єднання. Під час запису воно зайняте — у цей час ви не можете дивитися інший канал."
+
+msgid "Deine Line ist AES-256-verschlüsselt gespeichert.\nGib dein Sicherheits-Passwort ein, um sie zu entsperren.\nOhne dieses Passwort ist deine Line nicht wiederherstellbar.\n\n"
+msgstr "Ваша Line зберігається зашифрованою AES-256.\nВведіть свій пароль безпеки, щоб її розблокувати.\nБез цього пароля вашу Line не відновити.\n\n"
+
+msgid "Deine Line wird AES-256-verschlüsselt auf dieser Box gespeichert.\nSie wird NIE an einen Server übertragen — auch nicht an uns.\nOhne dein Sicherheits-Passwort ist sie nicht entschlüsselbar."
+msgstr "Ваша Line зберігається на цій приставці зашифрованою AES-256.\nВона НІКОЛИ не передається на сервер — навіть нам.\nБез вашого пароля безпеки її не розшифрувати."
+
+msgid "Demo-Modus"
+msgstr "Демо-режим"
+
+msgid "Demo-Modus — öffentliche Sender (ohne Line)"
+msgstr "Демо-режим — публічні канали (без Line)"
+
+msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
+msgstr "Пункт з'явиться в: %s.\n\nЦе почне діяти після перезавантаження інтерфейсу. Перезавантажити зараз?"
+
+msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
+msgstr "Ці групи приховані:\n\n%s\n\nПоказати всі знову?"
+
+msgid "Diese Sendung ist bereits vorbei."
+msgstr "Ця програма вже закінчилася."
+
+msgid "Diese Zeile lässt sich nicht ausblenden"
+msgstr "Цей рядок неможливо приховати"
+
+msgid "Diese Zeile lässt sich nicht verschieben"
+msgstr "Цей рядок неможливо перемістити"
+
+msgid "Diesen Ordner verwenden"
+msgstr "Використати цю теку"
+
+msgid "EPG- und Logo-Cache gelöscht. EPG wird neu geladen."
+msgstr "Кеш EPG і логотипів очищено. EPG завантажиться заново."
+
+msgid "EPG-Übersicht"
+msgstr "Огляд EPG"
+
+msgid "Einblenden"
+msgstr "Показати"
+
+msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
+msgstr "Запис займає одне з'єднання вашої Line. Якщо Line дозволяє лише одне, під час запису інший канал дивитися не можна."
+
+msgid "Eingabe"
+msgstr "Ввід"
+
+msgid "Eingabe zu lang"
+msgstr "Ввід задовгий"
+
+msgid "Einstellungen"
+msgstr "Налаштування"
+
+msgid "Endlos (bis manuell gestoppt)"
+msgstr "Без кінця (до ручної зупинки)"
+
+msgid "Entsperren"
+msgstr "Розблокувати"
+
+msgid "Entsperrt ✓"
+msgstr "Розблоковано ✓"
+
+msgid "Erweiterungen (Plugins)"
+msgstr "Розширення (плагіни)"
+
+msgid "Favorit"
+msgstr "Обране"
+
+msgid "Favoriten"
+msgstr "Обрані"
+
+msgid "Favoriten (%d)"
+msgstr "Обрані (%d)"
+
+msgid "Favoriten zuerst"
+msgstr "Спершу обрані"
+
+msgid "Fehler beim Laden"
+msgstr "Помилка завантаження"
+
+msgid "Fehler: %s"
+msgstr "Помилка: %s"
+
+msgid "Filme"
+msgstr "Фільми"
+
+msgid "Filme (VOD)"
+msgstr "Фільми (VOD)"
+
+msgid "Filme + Serien durchsuchen"
+msgstr "Пошук фільмів і серіалів"
+
+msgid "Filme + Serien durchsuchen — „%s“"
+msgstr "Пошук фільмів і серіалів — «%s»"
+
+msgid "Filme und Serien werden noch geladen — gleich nochmal"
+msgstr "Фільми й серіали ще завантажуються — спробуйте ще раз"
+
+msgid "GELB = Trailer ansehen"
+msgstr "ЖОВТА = дивитися трейлер"
+
+msgid "GRÜN = Entsperren   ·   EXIT = Zurück"
+msgstr "ЗЕЛЕНА = Розблокувати   ·   EXIT = Назад"
+
+msgid "GRÜN = Speichern   ·   EXIT = Zurück"
+msgstr "ЗЕЛЕНА = Зберегти   ·   EXIT = Назад"
+
+msgid "Geplante Aufnahmen"
+msgstr "Заплановані записи"
+
+msgid "Gesperrt — Sicherheits-Passwort eingeben"
+msgstr "Заблоковано — введіть пароль безпеки"
+
+msgid "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."
+msgstr "Введіть пароль безпеки, щоб розблокувати Line."
+
+msgid "Gib einen Suchbegriff ein (Film oder Serie)."
+msgstr "Введіть пошуковий запит (фільм або серіал)."
+
+msgid "Handy"
+msgstr "Телефон"
+
+msgid "Handy-Eingabe nicht verfügbar"
+msgstr "Ввід із телефону недоступний"
+
+msgid "Handy-Eingabe nicht verfügbar — nutze GRÜN"
+msgstr "Ввід із телефону недоступний — використайте ЗЕЛЕНУ"
+
+msgid "Handy: links LAN (%s) · rechts VPN (%s)"
+msgstr "Телефон: ліворуч LAN (%s) · праворуч VPN (%s)"
+
+msgid "Hauptmenü"
+msgstr "Головне меню"
+
+msgid "Heute"
+msgstr "Сьогодні"
+
+msgid "Heutige Sendungen"
+msgstr "Сьогоднішні програми"
+
+msgid "IMDb %s"
+msgstr "IMDb %s"
+
+msgid "IPTV-Player für Smartys (Live-TV, Filme, Serien)"
+msgstr "IPTV-плеєр для Smartys (живе ТБ, фільми, серіали)"
+
+msgid "Im Hauptmenü anzeigen (wie XStreamity)"
+msgstr "Показувати в головному меню (як XStreamity)"
+
+msgid "In diesen Ordner kann nicht geschrieben werden:\n%s\n\nBitte einen anderen wählen."
+msgstr "У цю теку не можна писати:\n%s\n\nОберіть іншу."
+
+msgid "Jahr %s"
+msgstr "Рік %s"
+
+msgid "Jetzt aufnehmen: %s\n\n%s\n\nFortfahren?"
+msgstr "Записати зараз: %s\n\n%s\n\nПродовжити?"
+
+msgid "Jetzt: %s  (%s–%s)"
+msgstr "Зараз: %s  (%s–%s)"
+
+msgid "Jetzt: %s  (%s–%s)  [Backup]"
+msgstr "Зараз: %s  (%s–%s)  [Backup]"
+
+msgid "Kategorien"
+msgstr "Категорії"
+
+msgid "Kein Trailer verfügbar."
+msgstr "Трейлер недоступний."
+
+msgid "Keine Beschreibung"
+msgstr "Без опису"
+
+msgid "Keine EPG-Daten"
+msgstr "Немає даних EPG"
+
+msgid "Keine Gruppen ausgeblendet (in der Kategorienliste mit GELB)"
+msgstr "Групи не приховані (у списку категорій — ЖОВТА)"
+
+msgid "Keine Line eingerichtet."
+msgstr "Line не налаштовано."
+
+msgid "Keine Line gespeichert."
+msgstr "Line не збережено."
+
+msgid "Keine Playlist zugewiesen"
+msgstr "Плейлист не призначено"
+
+msgid "Keine Sender gefunden"
+msgstr "Каналів не знайдено"
+
+msgid "Keine geplanten Aufnahmen."
+msgstr "Немає запланованих записів."
+
+msgid "Keine gültige Zeitangabe."
+msgstr "Некоректний час."
+
+msgid "Lade Filme und Serien …"
+msgstr "Завантажую фільми й серіали …"
+
+msgid "Lade Sender …"
+msgstr "Завантажую канали …"
+
+msgid "Lade Trailer …"
+msgstr "Завантажую трейлер …"
+
+msgid "Lade …"
+msgstr "Завантаження …"
+
+msgid "Line aktualisieren  (Verbindung testen)"
+msgstr "Оновити Line  (перевірити з'єднання)"
+
+msgid "Line eingeben"
+msgstr "Ввести Line"
+
+msgid "Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."
+msgstr "Line доступна — список каналів оновиться при наступному відкритті."
+
+msgid "Line lokal eingeben"
+msgstr "Ввести Line локально"
+
+msgid "Line nicht erreichbar — prüfe Internet oder Server"
+msgstr "Line недоступна — перевірте інтернет або сервер"
+
+msgid "Line verschlüsselt empfangen — Sicherheits-Passwort eingeben"
+msgstr "Line отримано зашифрованою — введіть пароль безпеки"
+
+msgid "Line wird geprüft …"
+msgstr "Перевіряю Line …"
+
+msgid "Line-Passwort"
+msgstr "Пароль Line"
+
+msgid "Line-Passwort fehlt"
+msgstr "Немає пароля Line"
+
+msgid "Line: %s"
+msgstr "Line: %s"
+
+msgid "Live-TV"
+msgstr "Живе ТБ"
+
+msgid "Live-TV · Filme · Serien"
+msgstr "Живе ТБ · Фільми · Серіали"
+
+msgid "Lokale Line"
+msgstr "Локальна Line"
+
+msgid "Lösche Pairing…"
+msgstr "Видаляю парування…"
+
+msgid "Löschen"
+msgstr "Видалити"
+
+msgid "Menü"
+msgstr "Меню"
+
+msgid "Mit dem Panel verbinden"
+msgstr "З'єднатися з панеллю"
+
+msgid "Morgen"
+msgstr "Завтра"
+
+msgid "Nach oben"
+msgstr "Вгору"
+
+msgid "Nach unten"
+msgstr "Вниз"
+
+msgid "Name des neuen Ordners"
+msgstr "Назва нової теки"
+
+msgid "Neu laden"
+msgstr "Перезавантажити"
+
+msgid "Neuer Ordner"
+msgstr "Нова тека"
+
+msgid "Nicht beschreibbar — bitte einen anderen Ordner wählen"
+msgstr "Немає доступу на запис — оберіть іншу теку"
+
+msgid "Nicht gefunden"
+msgstr "Не знайдено"
+
+msgid "Nicht verbunden"
+msgstr "Не з'єднано"
+
+msgid "Nichts ausgeblendet"
+msgstr "Нічого не приховано"
+
+msgid "OK = Abspielen   ·   EXIT = Zurück"
+msgstr "OK = Відтворити   ·   EXIT = Назад"
+
+msgid "OK = Episoden"
+msgstr "OK = Епізоди"
+
+msgid "OK = Episoden   ·   GELB = Trailer"
+msgstr "OK = Епізоди   ·   ЖОВТА = Трейлер"
+
+msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
+msgstr "OK = Інфо    ЧЕРВОНА = Запис    PAUSE = Timeshift    EXIT = Назад"
+
+msgid "OK — %d Provider geladen"
+msgstr "OK — завантажено %d провайдерів"
+
+msgid "Optionen"
+msgstr "Опції"
+
+msgid "Ordner konnte nicht angelegt werden:\n%s"
+msgstr "Не вдалося створити теку:\n%s"
+
+msgid "Pairing"
+msgstr "Парування"
+
+msgid "Pairing gelöscht.\n\nLine + Pairing sind entfernt.\nEnigma2 wird jetzt neu gestartet."
+msgstr "Парування видалено.\n\nLine і парування видалено.\nEnigma2 зараз перезавантажиться."
+
+msgid "Pairing wirklich löschen?\n\nDas löscht deine Line und das Pairing mit dem Webpanel.\nDu musst dich danach neu registrieren."
+msgstr "Справді видалити парування?\n\nЦе видалить вашу Line і парування з вебпанеллю.\nПісля цього треба зареєструватися заново."
+
+msgid "Passwort"
+msgstr "Пароль"
+
+msgid "Passwort falsch — Line bleibt verschlüsselt"
+msgstr "Невірний пароль — Line залишається зашифрованою"
+
+msgid "Passwort übers Handy eingeben:"
+msgstr "Введіть пароль на телефоні:"
+
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
+msgstr "Player-ID:  %s\nПароль:   %s\n\n1. Скануйте QR-код телефоном\n   (або відкрийте panel.smartys.tech у браузері)\n2. Призначте плейлист\n3. Натисніть тут ЧЕРВОНУ (З'єднати)\n\nЖОВТА = видалити парування    ЗЕЛЕНА = Закрити"
+
+msgid "Prüfe Passwort…"
+msgstr "Перевіряю пароль…"
+
+msgid "Reihenfolge des Anbieters"
+msgstr "Порядок провайдера"
+
+msgid "Schreibbar"
+msgstr "Доступний запис"
+
+msgid "Sender konnten nicht geladen werden: %s"
+msgstr "Не вдалося завантажити канали: %s"
+
+msgid "Sender wählen"
+msgstr "Оберіть канал"
+
+msgid "Sendung wählen und mit OK vormerken"
+msgstr "Оберіть програму й натисніть OK для нагадування"
+
+msgid "Serien"
+msgstr "Серіали"
+
+msgid "Server, Benutzer und Line-Passwort aus deinem Panel-Auszug eintragen."
+msgstr "Введіть сервер, користувача й пароль Line з витягу панелі."
+
+msgid "Server-URL"
+msgstr "URL сервера"
+
+msgid "Server-URL (z.B. http://host:port)"
+msgstr "URL сервера (напр. http://host:port)"
+
+msgid "Server-URL muss mit http:// oder https:// beginnen"
+msgstr "URL сервера має починатися з http:// або https://"
+
+msgid "Sicherheits-Passwort"
+msgstr "Пароль безпеки"
+
+msgid "Sicherheits-Passwort (mind. 8 Zeichen)"
+msgstr "Пароль безпеки (мін. 8 символів)"
+
+msgid "Sicherheits-Passwort wiederholen"
+msgstr "Повторіть пароль безпеки"
+
+msgid "Sicherheits-Passwort: mindestens 8 Zeichen"
+msgstr "Пароль безпеки: щонайменше 8 символів"
+
+msgid "Sicherheits-Passwörter stimmen nicht überein"
+msgstr "Паролі безпеки не збігаються"
+
+msgid "Smartys IPTV (Autostart)"
+msgstr "Smartys IPTV (автозапуск)"
+
+msgid "Smartys Suche"
+msgstr "Пошук Smartys"
+
+msgid "Sortierung"
+msgstr "Сортування"
+
+msgid "Sortierung Senderliste:  %s"
+msgstr "Сортування списку каналів:  %s"
+
+msgid "Sortierung: %s"
+msgstr "Сортування: %s"
+
+msgid "Speichern fehlgeschlagen: %s"
+msgstr "Не вдалося зберегти: %s"
+
+msgid "Suchbegriff"
+msgstr "Пошуковий запит"
+
+msgid "Suche"
+msgstr "Пошук"
+
+msgid "Suchen"
+msgstr "Шукати"
+
+msgid "Tag vor"
+msgstr "Наступний день"
+
+msgid "Tag zurück"
+msgstr "Попередній день"
+
+msgid "Timer setzen"
+msgstr "Встановити таймер"
+
+msgid "Timer-Aufnahme"
+msgstr "Запис за таймером"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s"
+msgstr "Запис заплановано:\n%s\n%s"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s–%s%s"
+msgstr "Запис заплановано:\n%s\n%s–%s%s"
+
+msgid "Timer-Aufnahmen"
+msgstr "Записи за таймером"
+
+msgid "Timeshift (Pause = automatische Aufnahme)"
+msgstr "Timeshift (пауза = автоматичний запис)"
+
+msgid "Timeshift fehlgeschlagen: %s"
+msgstr "Timeshift не вдався: %s"
+
+msgid "Timeshift-Wiedergabe (Aufnahme läuft bis Sendungsende)"
+msgstr "Відтворення Timeshift (запис до кінця програми)"
+
+msgid "Timeshift: Aufnahme läuft bis Sendungsende"
+msgstr "Timeshift: запис до кінця програми"
+
+msgid "Trailer konnte nicht geladen werden."
+msgstr "Не вдалося завантажити трейлер."
+
+msgid "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"
+msgstr "Захист перемикання (запит під час запису)"
+
+msgid "Verbinde mit panel.smartys.tech…"
+msgstr "З'єднуюся з panel.smartys.tech…"
+
+msgid "Verbunden"
+msgstr "З'єднано"
+
+msgid "Verbunden · Line verschlüsselt gespeichert"
+msgstr "З'єднано · Line збережено зашифровано"
+
+msgid "Verschieben nicht möglich"
+msgstr "Переміщення неможливе"
+
+msgid "Verschlüssele & speichere…"
+msgstr "Шифрую та зберігаю…"
+
+msgid "Verschlüsselt auf dieser Box"
+msgstr "Зашифровано на цій приставці"
+
+msgid "Video-on-Demand"
+msgstr "Відео на замовлення"
+
+msgid "Vorschau (PIP) in der Senderliste"
+msgstr "Попередній перегляд (PIP) у списку каналів"
+
+msgid "Weiter reicht das EPG nicht (%s)"
+msgstr "EPG далі не сягає (%s)"
+
+msgid "Wiedergabe fehlgeschlagen: %s"
+msgstr "Помилка відтворення: %s"
+
+msgid "Wiederholen"
+msgstr "Повторити"
+
+msgid "Willst du den Player wirklich beenden?"
+msgstr "Справді вийти з плеєра?"
+
+msgid "Zertifikatsprüfung bei HTTPS-Lines"
+msgstr "Перевірка сертифікатів для HTTPS-Lines"
+
+msgid "Zurück"
+msgstr "Назад"
+
+msgid "gemerkte Sender"
+msgstr "збережені канали"
+
+msgid "lädt …"
+msgstr "завантаження …"
+
+msgid "nach oben"
+msgstr "вгору"
+
+msgid "nach unten"
+msgstr "вниз"
+
+msgid "python3-cryptography fehlt — bitte per opkg installieren"
+msgstr "python3-cryptography відсутній — встановіть через opkg"
+
+msgid "sofort aufnehmen"
+msgstr "записати зараз"
+
+msgid "unerwartete Daten der Line"
+msgstr "неочікувані дані від Line"
+
+msgid "Ändern"
+msgstr "Змінити"
+
+msgid "Öffentlich-rechtliche Sender (legal)"
+msgstr "Публічні мовники (легально)"
+
+msgid "Öffnen"
+msgstr "Відкрити"
+
+msgid "Öffnen / Wählen"
+msgstr "Відкрити / Обрати"
+
+msgid "Übernahme fehlgeschlagen: %s"
+msgstr "Не вдалося застосувати: %s"
+
+msgid "Übernehmen"
+msgstr "Застосувати"
+
+msgid "„%s“ %s verschoben"
+msgstr "«%s» переміщено %s"
+
+msgid "„%s“ ausgeblendet"
+msgstr "«%s» приховано"
+
+msgid "„%s“ ist schon am Rand"
+msgstr "«%s» вже на краю"
+
+msgid "„%s“ wieder eingeblendet"
+msgstr "«%s» знову показано"
+
+msgid "▶ Im Demo-Modus starten"
+msgstr "▶ Почати в демо-режимі"
+
+msgid "✓ Verschlüsselt gespeichert — kein Server-Kontakt"
+msgstr "✓ Збережено зашифровано — без контакту із сервером"
+
+msgid "✓ Vom Handy übernommen — Sicherheits-Passwort noch eintippen"
+msgstr "✓ Отримано з телефону — ще введіть пароль безпеки"

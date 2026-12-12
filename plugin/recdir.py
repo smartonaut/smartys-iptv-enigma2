@@ -15,6 +15,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 
+from . import _
 from . import theme
 
 
@@ -64,9 +65,9 @@ class RecDirScreen(Screen):
 
     screen_name = "SmartysRecDir"
     tasten = [
-        (theme.TASTE_OK, "OK", "Öffnen / Wählen"),
-        (theme.TASTE_BLAU, "BLAU", "Neuer Ordner"),
-        (None, "EXIT", "Zurück"),
+        (theme.TASTE_OK, "OK", _("Öffnen / Wählen")),
+        (theme.TASTE_BLAU, "BLAU", _("Neuer Ordner")),
+        (None, "EXIT", _("Zurück")),
     ]
 
     def __init__(self, session, start=None, callback=None):
@@ -115,7 +116,7 @@ class RecDirScreen(Screen):
                 frei = None
             zusatz = ""
             if frei is not None:
-                zusatz = "   (%.1f GB frei)" % frei
+                zusatz = _("   (%.1f GB frei)") % frei
             eintraege.append((name + zusatz, ("nav", voll, None)))
 
         # Der aktuelle Ordner als Auswahl — steht unten, damit man beim
@@ -123,7 +124,7 @@ class RecDirScreen(Screen):
         frei = freier_platz(self.pfad)
         text = _("Diesen Ordner verwenden")
         if frei is not None:
-            text += "   (%.1f GB frei)" % frei
+            text += _("   (%.1f GB frei)") % frei
         eintraege.append((text, ("waehlen", self.pfad, None)))
         return eintraege
 

@@ -1,0 +1,757 @@
+# Smartys IPTV (Enigma2) - Tuerkisch
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartysIPTV\n"
+"PO-Revision-Date: 2026-12-12 15:00+0100\n"
+"Last-Translator: Smartys\n"
+"Language-Team: Smartys\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Smartys IPTV\n"
+
+msgid "\n\nWiederholt sich jede Woche am %s um %s."
+msgstr "\n\nHer hafta %s günü saat %s'de tekrarlanır."
+
+msgid "    ·    Danach: %s  (%s)"
+msgstr "    ·    Sonraki: %s  (%s)"
+
+msgid "   (%.1f GB frei)"
+msgstr "   (%.1f GB boş)"
+
+msgid "  (%.1f GB frei)"
+msgstr "  (%.1f GB boş)"
+
+msgid "  ↻ täglich"
+msgstr "  ↻ günlük"
+
+msgid "  ↻ wöchentlich"
+msgstr "  ↻ haftalık"
+
+msgid "%d Episoden"
+msgstr "%d bölüm"
+
+msgid "%d Filme"
+msgstr "%d film"
+
+msgid "%d Gruppen ausgeblendet — GELB holt einzelne zurück"
+msgstr "%d grup gizli — SARI tek tek geri getirir"
+
+msgid "%d Gruppen wieder eingeblendet"
+msgstr "%d grup yeniden gösterildi"
+
+msgid "%d Kategorien"
+msgstr "%d kategori"
+
+msgid "%d Kategorien · %d ausgeblendet (GELB ein/aus)"
+msgstr "%d kategori · %d gizli (SARI aç/kapat)"
+
+msgid "%d Sender"
+msgstr "%d kanal"
+
+msgid "%d Sender aus dem Cache"
+msgstr "%d kanal önbellekten"
+
+msgid "%d Sender aus dem Cache, lade %d nach …"
+msgstr "%d kanal önbellekten, %d daha yükleniyor …"
+
+msgid "%d Sender · %d Filme · %d Serien — GRÜN für Eingabe, Handy: %s"
+msgstr "%d kanal · %d film · %d dizi — yazmak için YEŞİL, telefon: %s"
+
+msgid "%d Sender — ohne Line testen"
+msgstr "%d kanal — Line olmadan dene"
+
+msgid "%d Sendungen"
+msgstr "%d program"
+
+msgid "%d Sendungen · lade %d/%d Sender …"
+msgstr "%d program · %d/%d kanal yükleniyor …"
+
+msgid "%d Serien"
+msgstr "%d dizi"
+
+msgid "%d Treffer für „%s“"
+msgstr "%d sonuç: “%s”"
+
+msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
+msgstr "%d planlı kayıt — iptal için OK"
+
+msgid "%s ist jetzt Favorit"
+msgstr "%s artık favori"
+
+msgid "%s ist kein Favorit mehr"
+msgstr "%s artık favori değil"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%s · %d Sendungen — GRÜN/GELB blättert Tage"
+msgstr "%s · %d program — YEŞİL/SARI günleri çevirir"
+
+msgid ".. (übergeordnet)"
+msgstr ".. (üst dizin)"
+
+msgid "Abbrechen"
+msgstr "İptal"
+
+msgid "Abspielen"
+msgstr "Oynat"
+
+msgid "Alle"
+msgstr "Tümü"
+
+msgid "Alle Gruppen wieder sichtbar"
+msgstr "Tüm gruplar yeniden görünür"
+
+msgid "Alle aus/an"
+msgstr "Tümü kapalı/açık"
+
+msgid "Alphabetisch A-Z"
+msgstr "Alfabetik A-Z"
+
+msgid "Alphabetisch Z-A"
+msgstr "Alfabetik Z-A"
+
+msgid "Am Handy öffnen: %s"
+msgstr "Telefonda aç: %s"
+
+msgid "Anbieter"
+msgstr "Sağlayıcı"
+
+msgid "Aufnahme"
+msgstr "Kayıt"
+
+msgid "Aufnahme '%s' wirklich abbrechen?"
+msgstr "'%s' kaydı gerçekten iptal edilsin mi?"
+
+msgid "Aufnahme beendet:\n%s"
+msgstr "Kayıt bitti:\n%s"
+
+msgid "Aufnahme fehlgeschlagen: %s"
+msgstr "Kayıt başarısız: %s"
+
+msgid "Aufnahme gestartet:\n%s"
+msgstr "Kayıt başladı:\n%s"
+
+msgid "Aufnahme läuft!\nBeim Umschalten wird sie beendet.\nWirklich umschalten?"
+msgstr "Kayıt sürüyor!\nKanal değiştirilirse kayıt durur.\nYine de değiştirilsin mi?"
+
+msgid "Aufnahme programmieren:\n%s\n%s–%s\n\n%s\n\nFortfahren?"
+msgstr "Kayıt planla:\n%s\n%s–%s\n\n%s\n\nDevam?"
+
+msgid "Aufnahme starten: %s\n\n%s\n\nFortfahren?"
+msgstr "Kaydı başlat: %s\n\n%s\n\nDevam?"
+
+msgid "Aufnahme vormerken:\n\n%s\n%s–%s%s\n\n%s\n\nFortfahren?"
+msgstr "Kayıt hatırlatması:\n\n%s\n%s–%s%s\n\n%s\n\nDevam?"
+
+msgid "Aufnahme-Verzeichnis:  %s%s"
+msgstr "Kayıt klasörü:  %s%s"
+
+msgid "Aufnahmen jetzt nach: %s"
+msgstr "Kayıtlar artık şuraya: %s"
+
+msgid "Aufnahmeverzeichnis"
+msgstr "Kayıt klasörü"
+
+msgid "Ausblenden"
+msgstr "Gizle"
+
+msgid "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)"
+msgstr "Gizli gruplar:  %d  (OK = tümünü göster)"
+
+msgid "Ausgeblendete Gruppen:  keine"
+msgstr "Gizli grup:  yok"
+
+msgid "Auswahl"
+msgstr "Seçim"
+
+msgid "Backend blockt — Filme aus lokalem Speicher"
+msgstr "Sunucu engelliyor — filmler yerel depodan"
+
+msgid "Backend blockt — Liste aus lokalem Speicher (%s)"
+msgstr "Sunucu engelliyor — liste yerel depodan (%s)"
+
+msgid "Backend blockt — Senderliste aus lokalem Speicher (%s)"
+msgstr "Sunucu engelliyor — kanal listesi yerel depodan (%s)"
+
+msgid "Backend blockt — Serien aus lokalem Speicher"
+msgstr "Sunucu engelliyor — diziler yerel depodan"
+
+msgid "Beenden"
+msgstr "Çıkış"
+
+msgid "Benutzername"
+msgstr "Kullanıcı adı"
+
+msgid "Benutzername fehlt"
+msgstr "Kullanıcı adı yok"
+
+msgid "Bis Ende der Sendung (%s)"
+msgstr "Program sonuna kadar (%s)"
+
+msgid "Bitte Passwort eingeben"
+msgstr "Lütfen şifreyi gir"
+
+msgid "Cache & Logos leeren  (EPG/Daten neu laden)"
+msgstr "Önbellek ve logoları sil  (EPG/veriyi yenile)"
+
+msgid "Danach:  %s"
+msgstr "Sonraki:  %s"
+
+msgid "Danach:  %s  %s"
+msgstr "Sonraki:  %s  %s"
+
+msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
+msgstr "Line %d bağlantıya izin veriyor. Kayıt sırasında izlemek için %d kalır — kanal değiştirmeye devam edebilirsin."
+
+msgid "Deine Line erlaubt EINE Verbindung. Während der Aufnahme läuft belegt sie diese — du kannst in dieser Zeit keinen anderen Sender schauen."
+msgstr "Line yalnızca BİR bağlantıya izin veriyor. Kayıt sürerken onu kullanır — bu sürede başka kanal izleyemezsin."
+
+msgid "Deine Line ist AES-256-verschlüsselt gespeichert.\nGib dein Sicherheits-Passwort ein, um sie zu entsperren.\nOhne dieses Passwort ist deine Line nicht wiederherstellbar.\n\n"
+msgstr "Line AES-256 ile şifreli saklanıyor.\nKilidi açmak için güvenlik şifreni gir.\nBu şifre olmadan Line geri getirilemez.\n\n"
+
+msgid "Deine Line wird AES-256-verschlüsselt auf dieser Box gespeichert.\nSie wird NIE an einen Server übertragen — auch nicht an uns.\nOhne dein Sicherheits-Passwort ist sie nicht entschlüsselbar."
+msgstr "Line bu cihazda AES-256 ile şifreli saklanır.\nASLA bir sunucuya gönderilmez — bize bile.\nGüvenlik şifren olmadan çözülemez."
+
+msgid "Demo-Modus"
+msgstr "Demo modu"
+
+msgid "Demo-Modus — öffentliche Sender (ohne Line)"
+msgstr "Demo modu — herkese açık kanallar (Line yok)"
+
+msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
+msgstr "Giriş bundan sonra şurada görünecek: %s.\n\nBu ancak arayüz yenilendikten sonra geçerli olur. Şimdi yenilensin mi?"
+
+msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
+msgstr "Bu gruplar gizli:\n\n%s\n\nTümü yeniden gösterilsin mi?"
+
+msgid "Diese Sendung ist bereits vorbei."
+msgstr "Bu program çoktan bitti."
+
+msgid "Diese Zeile lässt sich nicht ausblenden"
+msgstr "Bu satır gizlenemez"
+
+msgid "Diese Zeile lässt sich nicht verschieben"
+msgstr "Bu satır taşınamaz"
+
+msgid "Diesen Ordner verwenden"
+msgstr "Bu klasörü kullan"
+
+msgid "EPG- und Logo-Cache gelöscht. EPG wird neu geladen."
+msgstr "EPG ve logo önbelleği silindi. EPG yeniden yükleniyor."
+
+msgid "EPG-Übersicht"
+msgstr "EPG görünümü"
+
+msgid "Einblenden"
+msgstr "Göster"
+
+msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
+msgstr "Bir kayıt, Line bağlantılarından birini kullanır. Line yalnızca birine izin veriyorsa kayıt sırasında başka kanal izlenemez."
+
+msgid "Eingabe"
+msgstr "Giriş"
+
+msgid "Eingabe zu lang"
+msgstr "Giriş çok uzun"
+
+msgid "Einstellungen"
+msgstr "Ayarlar"
+
+msgid "Endlos (bis manuell gestoppt)"
+msgstr "Süresiz (elle durdurulana kadar)"
+
+msgid "Entsperren"
+msgstr "Kilidi aç"
+
+msgid "Entsperrt ✓"
+msgstr "Kilit açıldı ✓"
+
+msgid "Erweiterungen (Plugins)"
+msgstr "Eklentiler (Plugins)"
+
+msgid "Favorit"
+msgstr "Favori"
+
+msgid "Favoriten"
+msgstr "Favoriler"
+
+msgid "Favoriten (%d)"
+msgstr "Favoriler (%d)"
+
+msgid "Favoriten zuerst"
+msgstr "Önce favoriler"
+
+msgid "Fehler beim Laden"
+msgstr "Yükleme hatası"
+
+msgid "Fehler: %s"
+msgstr "Hata: %s"
+
+msgid "Filme"
+msgstr "Filmler"
+
+msgid "Filme (VOD)"
+msgstr "Filmler (VOD)"
+
+msgid "Filme + Serien durchsuchen"
+msgstr "Film + dizi ara"
+
+msgid "Filme + Serien durchsuchen — „%s“"
+msgstr "Film + dizi ara — “%s”"
+
+msgid "Filme und Serien werden noch geladen — gleich nochmal"
+msgstr "Filmler ve diziler hâlâ yükleniyor — birazdan tekrar dene"
+
+msgid "GELB = Trailer ansehen"
+msgstr "SARI = fragman izle"
+
+msgid "GRÜN = Entsperren   ·   EXIT = Zurück"
+msgstr "YEŞİL = Kilidi aç   ·   EXIT = Geri"
+
+msgid "GRÜN = Speichern   ·   EXIT = Zurück"
+msgstr "YEŞİL = Kaydet   ·   EXIT = Geri"
+
+msgid "Geplante Aufnahmen"
+msgstr "Planlı kayıtlar"
+
+msgid "Gesperrt — Sicherheits-Passwort eingeben"
+msgstr "Kilitli — güvenlik şifresini gir"
+
+msgid "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."
+msgstr "Line kilidini açmak için güvenlik şifreni gir."
+
+msgid "Gib einen Suchbegriff ein (Film oder Serie)."
+msgstr "Bir arama terimi gir (film veya dizi)."
+
+msgid "Handy"
+msgstr "Telefon"
+
+msgid "Handy-Eingabe nicht verfügbar"
+msgstr "Telefon girişi kullanılamıyor"
+
+msgid "Handy-Eingabe nicht verfügbar — nutze GRÜN"
+msgstr "Telefon girişi kullanılamıyor — YEŞİL kullan"
+
+msgid "Handy: links LAN (%s) · rechts VPN (%s)"
+msgstr "Telefon: sol LAN (%s) · sağ VPN (%s)"
+
+msgid "Hauptmenü"
+msgstr "Ana menü"
+
+msgid "Heute"
+msgstr "Bugün"
+
+msgid "Heutige Sendungen"
+msgstr "Bugünkü programlar"
+
+msgid "IMDb %s"
+msgstr "IMDb %s"
+
+msgid "IPTV-Player für Smartys (Live-TV, Filme, Serien)"
+msgstr "Smartys için IPTV oynatıcı (canlı TV, film, dizi)"
+
+msgid "Im Hauptmenü anzeigen (wie XStreamity)"
+msgstr "Ana menüde göster (XStreamity gibi)"
+
+msgid "In diesen Ordner kann nicht geschrieben werden:\n%s\n\nBitte einen anderen wählen."
+msgstr "Bu klasöre yazılamıyor:\n%s\n\nLütfen başka bir klasör seç."
+
+msgid "Jahr %s"
+msgstr "Yıl %s"
+
+msgid "Jetzt aufnehmen: %s\n\n%s\n\nFortfahren?"
+msgstr "Şimdi kaydet: %s\n\n%s\n\nDevam?"
+
+msgid "Jetzt: %s  (%s–%s)"
+msgstr "Şimdi: %s  (%s–%s)"
+
+msgid "Jetzt: %s  (%s–%s)  [Backup]"
+msgstr "Şimdi: %s  (%s–%s)  [Yedek]"
+
+msgid "Kategorien"
+msgstr "Kategoriler"
+
+msgid "Kein Trailer verfügbar."
+msgstr "Fragman yok."
+
+msgid "Keine Beschreibung"
+msgstr "Açıklama yok"
+
+msgid "Keine EPG-Daten"
+msgstr "EPG verisi yok"
+
+msgid "Keine Gruppen ausgeblendet (in der Kategorienliste mit GELB)"
+msgstr "Gizli grup yok (kategori listesinde SARI)"
+
+msgid "Keine Line eingerichtet."
+msgstr "Line ayarlanmamış."
+
+msgid "Keine Line gespeichert."
+msgstr "Kayıtlı Line yok."
+
+msgid "Keine Playlist zugewiesen"
+msgstr "Çalma listesi atanmamış"
+
+msgid "Keine Sender gefunden"
+msgstr "Kanal bulunamadı"
+
+msgid "Keine geplanten Aufnahmen."
+msgstr "Planlı kayıt yok."
+
+msgid "Keine gültige Zeitangabe."
+msgstr "Geçersiz saat."
+
+msgid "Lade Filme und Serien …"
+msgstr "Filmler ve diziler yükleniyor …"
+
+msgid "Lade Sender …"
+msgstr "Kanallar yükleniyor …"
+
+msgid "Lade Trailer …"
+msgstr "Fragman yükleniyor …"
+
+msgid "Lade …"
+msgstr "Yükleniyor …"
+
+msgid "Line aktualisieren  (Verbindung testen)"
+msgstr "Line güncelle  (bağlantıyı test et)"
+
+msgid "Line eingeben"
+msgstr "Line gir"
+
+msgid "Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."
+msgstr "Line erişilebilir — kanal listesi bir sonraki açılışta yenilenir."
+
+msgid "Line lokal eingeben"
+msgstr "Line yerel gir"
+
+msgid "Line nicht erreichbar — prüfe Internet oder Server"
+msgstr "Line erişilemiyor — interneti veya sunucuyu kontrol et"
+
+msgid "Line verschlüsselt empfangen — Sicherheits-Passwort eingeben"
+msgstr "Line şifreli alındı — güvenlik şifresini gir"
+
+msgid "Line wird geprüft …"
+msgstr "Line kontrol ediliyor …"
+
+msgid "Line-Passwort"
+msgstr "Line şifresi"
+
+msgid "Line-Passwort fehlt"
+msgstr "Line şifresi yok"
+
+msgid "Line: %s"
+msgstr "Line: %s"
+
+msgid "Live-TV"
+msgstr "Canlı TV"
+
+msgid "Live-TV · Filme · Serien"
+msgstr "Canlı TV · Filmler · Diziler"
+
+msgid "Lokale Line"
+msgstr "Yerel Line"
+
+msgid "Lösche Pairing…"
+msgstr "Pairing siliniyor…"
+
+msgid "Löschen"
+msgstr "Sil"
+
+msgid "Menü"
+msgstr "Menü"
+
+msgid "Mit dem Panel verbinden"
+msgstr "Panele bağlan"
+
+msgid "Morgen"
+msgstr "Yarın"
+
+msgid "Nach oben"
+msgstr "Yukarı"
+
+msgid "Nach unten"
+msgstr "Aşağı"
+
+msgid "Name des neuen Ordners"
+msgstr "Yeni klasörün adı"
+
+msgid "Neu laden"
+msgstr "Yenile"
+
+msgid "Neuer Ordner"
+msgstr "Yeni klasör"
+
+msgid "Nicht beschreibbar — bitte einen anderen Ordner wählen"
+msgstr "Yazılamaz — lütfen başka klasör seç"
+
+msgid "Nicht gefunden"
+msgstr "Bulunamadı"
+
+msgid "Nicht verbunden"
+msgstr "Bağlı değil"
+
+msgid "Nichts ausgeblendet"
+msgstr "Hiçbir şey gizli değil"
+
+msgid "OK = Abspielen   ·   EXIT = Zurück"
+msgstr "OK = Oynat   ·   EXIT = Geri"
+
+msgid "OK = Episoden"
+msgstr "OK = Bölümler"
+
+msgid "OK = Episoden   ·   GELB = Trailer"
+msgstr "OK = Bölümler   ·   SARI = Fragman"
+
+msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
+msgstr "OK = Bilgi    KIRMIZI = Kayıt    PAUSE = Timeshift    EXIT = Geri"
+
+msgid "OK — %d Provider geladen"
+msgstr "OK — %d sağlayıcı yüklendi"
+
+msgid "Optionen"
+msgstr "Seçenekler"
+
+msgid "Ordner konnte nicht angelegt werden:\n%s"
+msgstr "Klasör oluşturulamadı:\n%s"
+
+msgid "Pairing"
+msgstr "Pairing"
+
+msgid "Pairing gelöscht.\n\nLine + Pairing sind entfernt.\nEnigma2 wird jetzt neu gestartet."
+msgstr "Pairing silindi.\n\nLine ve Pairing kaldırıldı.\nEnigma2 şimdi yeniden başlatılacak."
+
+msgid "Pairing wirklich löschen?\n\nDas löscht deine Line und das Pairing mit dem Webpanel.\nDu musst dich danach neu registrieren."
+msgstr "Pairing gerçekten silinsin mi?\n\nBu, Line ve web paneliyle Pairing bağlantısını siler.\nSonrasında yeniden kayıt olman gerekir."
+
+msgid "Passwort"
+msgstr "Şifre"
+
+msgid "Passwort falsch — Line bleibt verschlüsselt"
+msgstr "Şifre yanlış — Line şifreli kalır"
+
+msgid "Passwort übers Handy eingeben:"
+msgstr "Şifreyi telefonla gir:"
+
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
+msgstr "Oynatıcı ID:  %s\nŞifre:   %s\n\n1. QR kodu telefonla tara\n   (veya tarayıcıda panel.smartys.tech aç)\n2. Çalma listesi ata\n3. Burada KIRMIZI (Bağlan) tuşuna bas\n\nSARI = Pairing sil    YEŞİL = Kapat"
+
+msgid "Prüfe Passwort…"
+msgstr "Şifre kontrol ediliyor…"
+
+msgid "Reihenfolge des Anbieters"
+msgstr "Sağlayıcı sırası"
+
+msgid "Schreibbar"
+msgstr "Yazılabilir"
+
+msgid "Sender konnten nicht geladen werden: %s"
+msgstr "Kanallar yüklenemedi: %s"
+
+msgid "Sender wählen"
+msgstr "Kanal seç"
+
+msgid "Sendung wählen und mit OK vormerken"
+msgstr "Program seç ve OK ile hatırlat"
+
+msgid "Serien"
+msgstr "Diziler"
+
+msgid "Server, Benutzer und Line-Passwort aus deinem Panel-Auszug eintragen."
+msgstr "Sunucu, kullanıcı ve Line şifresini panel dökümünden gir."
+
+msgid "Server-URL"
+msgstr "Sunucu adresi"
+
+msgid "Server-URL (z.B. http://host:port)"
+msgstr "Sunucu adresi (örn. http://host:port)"
+
+msgid "Server-URL muss mit http:// oder https:// beginnen"
+msgstr "Sunucu adresi http:// veya https:// ile başlamalı"
+
+msgid "Sicherheits-Passwort"
+msgstr "Güvenlik şifresi"
+
+msgid "Sicherheits-Passwort (mind. 8 Zeichen)"
+msgstr "Güvenlik şifresi (en az 8 karakter)"
+
+msgid "Sicherheits-Passwort wiederholen"
+msgstr "Güvenlik şifresini tekrarla"
+
+msgid "Sicherheits-Passwort: mindestens 8 Zeichen"
+msgstr "Güvenlik şifresi: en az 8 karakter"
+
+msgid "Sicherheits-Passwörter stimmen nicht überein"
+msgstr "Güvenlik şifreleri eşleşmiyor"
+
+msgid "Smartys IPTV (Autostart)"
+msgstr "Smartys IPTV (Otomatik başlat)"
+
+msgid "Smartys Suche"
+msgstr "Smartys Arama"
+
+msgid "Sortierung"
+msgstr "Sıralama"
+
+msgid "Sortierung Senderliste:  %s"
+msgstr "Kanal listesi sıralaması:  %s"
+
+msgid "Sortierung: %s"
+msgstr "Sıralama: %s"
+
+msgid "Speichern fehlgeschlagen: %s"
+msgstr "Kaydetme başarısız: %s"
+
+msgid "Suchbegriff"
+msgstr "Arama terimi"
+
+msgid "Suche"
+msgstr "Arama"
+
+msgid "Suchen"
+msgstr "Ara"
+
+msgid "Tag vor"
+msgstr "Sonraki gün"
+
+msgid "Tag zurück"
+msgstr "Önceki gün"
+
+msgid "Timer setzen"
+msgstr "Zamanlayıcı kur"
+
+msgid "Timer-Aufnahme"
+msgstr "Zamanlayıcı kaydı"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s"
+msgstr "Kayıt planlandı:\n%s\n%s"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s–%s%s"
+msgstr "Kayıt planlandı:\n%s\n%s–%s%s"
+
+msgid "Timer-Aufnahmen"
+msgstr "Planlanan kayıtlar"
+
+msgid "Timeshift (Pause = automatische Aufnahme)"
+msgstr "Timeshift (duraklat = otomatik kayıt)"
+
+msgid "Timeshift fehlgeschlagen: %s"
+msgstr "Timeshift başarısız: %s"
+
+msgid "Timeshift-Wiedergabe (Aufnahme läuft bis Sendungsende)"
+msgstr "Timeshift oynatma (kayıt program sonuna kadar sürer)"
+
+msgid "Timeshift: Aufnahme läuft bis Sendungsende"
+msgstr "Timeshift: kayıt program sonuna kadar sürer"
+
+msgid "Trailer konnte nicht geladen werden."
+msgstr "Fragman yüklenemedi."
+
+msgid "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"
+msgstr "Değiştirme koruması (kayıt sürerken sorar)"
+
+msgid "Verbinde mit panel.smartys.tech…"
+msgstr "panel.smartys.tech'e bağlanılıyor…"
+
+msgid "Verbunden"
+msgstr "Bağlı"
+
+msgid "Verbunden · Line verschlüsselt gespeichert"
+msgstr "Bağlı · Line şifreli kayıtlı"
+
+msgid "Verschieben nicht möglich"
+msgstr "Taşınamıyor"
+
+msgid "Verschlüssele & speichere…"
+msgstr "Şifreleniyor ve kaydediliyor…"
+
+msgid "Verschlüsselt auf dieser Box"
+msgstr "Bu cihazda şifreli"
+
+msgid "Video-on-Demand"
+msgstr "İsteğe bağlı video"
+
+msgid "Vorschau (PIP) in der Senderliste"
+msgstr "Kanal listesinde önizleme (PIP)"
+
+msgid "Weiter reicht das EPG nicht (%s)"
+msgstr "EPG bundan ileri gitmiyor (%s)"
+
+msgid "Wiedergabe fehlgeschlagen: %s"
+msgstr "Oynatma başarısız: %s"
+
+msgid "Wiederholen"
+msgstr "Tekrarla"
+
+msgid "Willst du den Player wirklich beenden?"
+msgstr "Oynatıcıdan gerçekten çıkmak istiyor musun?"
+
+msgid "Zertifikatsprüfung bei HTTPS-Lines"
+msgstr "HTTPS Line için sertifika kontrolü"
+
+msgid "Zurück"
+msgstr "Geri"
+
+msgid "gemerkte Sender"
+msgstr "kayıtlı kanallar"
+
+msgid "lädt …"
+msgstr "yükleniyor …"
+
+msgid "nach oben"
+msgstr "yukarı"
+
+msgid "nach unten"
+msgstr "aşağı"
+
+msgid "python3-cryptography fehlt — bitte per opkg installieren"
+msgstr "python3-cryptography eksik — lütfen opkg ile kur"
+
+msgid "sofort aufnehmen"
+msgstr "hemen kaydet"
+
+msgid "unerwartete Daten der Line"
+msgstr "Line'dan beklenmeyen veri"
+
+msgid "Ändern"
+msgstr "Değiştir"
+
+msgid "Öffentlich-rechtliche Sender (legal)"
+msgstr "Kamu yayıncıları (yasal)"
+
+msgid "Öffnen"
+msgstr "Aç"
+
+msgid "Öffnen / Wählen"
+msgstr "Aç / Seç"
+
+msgid "Übernahme fehlgeschlagen: %s"
+msgstr "Aktarma başarısız: %s"
+
+msgid "Übernehmen"
+msgstr "Uygula"
+
+msgid "„%s“ %s verschoben"
+msgstr "“%s” %s taşındı"
+
+msgid "„%s“ ausgeblendet"
+msgstr "“%s” gizlendi"
+
+msgid "„%s“ ist schon am Rand"
+msgstr "“%s” zaten kenarda"
+
+msgid "„%s“ wieder eingeblendet"
+msgstr "“%s” yeniden gösterildi"
+
+msgid "▶ Im Demo-Modus starten"
+msgstr "▶ Demo modunda başlat"
+
+msgid "✓ Verschlüsselt gespeichert — kein Server-Kontakt"
+msgstr "✓ Şifreli kaydedildi — sunucu bağlantısı yok"
+
+msgid "✓ Vom Handy übernommen — Sicherheits-Passwort noch eintippen"
+msgstr "✓ Telefondan alındı — güvenlik şifresi hâlâ girilmeli"

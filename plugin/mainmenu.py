@@ -6,6 +6,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 
+from . import _
 from .config import Config
 from . import theme
 
@@ -71,7 +72,7 @@ class MainMenuScreen(Screen):
     def __init__(self, session):
         self.skin = theme.build_skin(
             "SmartysMainMenu",
-            tasten=[(theme.TASTE_OK, "OK", "Auswahl"), (None, "EXIT", "Beenden")])
+            tasten=[(theme.TASTE_OK, "OK", _("Auswahl")), (None, "EXIT", _("Beenden"))])
         Screen.__init__(self, session)
         self.session = session
         self.cfg = Config().load()
@@ -235,7 +236,7 @@ class MainMenuScreen(Screen):
         from .channellist import LiveListScreen
         self.session.open(
             CategoryListScreen, self.cfg, "live_categories",
-            LiveListScreen, "Live-TV", "Sender wählen")
+            LiveListScreen, _("Live-TV"), _("Sender wählen"))
 
     def open_vod(self):
         if self._unlock_or("vod"):
@@ -244,7 +245,7 @@ class MainMenuScreen(Screen):
         from .vodlist import VodListScreen
         self.session.open(
             CategoryListScreen, self.cfg, "vod_categories",
-            VodListScreen, "Filme", "Video-on-Demand")
+            VodListScreen, _("Filme"), _("Video-on-Demand"))
 
     def open_series(self):
         if self._unlock_or("series"):
@@ -253,7 +254,7 @@ class MainMenuScreen(Screen):
         from .serieslist import SeriesListScreen
         self.session.open(
             CategoryListScreen, self.cfg, "series_categories",
-            SeriesListScreen, "Serien", "Staffeln & Episoden")
+            SeriesListScreen, _("Serien"), "Staffeln & Episoden")
 
     def open_search(self):
         if self._unlock_or("search"):

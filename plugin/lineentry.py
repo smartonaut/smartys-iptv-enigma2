@@ -22,6 +22,7 @@ from Components.config import ConfigText, ConfigPassword, getConfigListEntry
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
 
+from . import _
 from .config import Config
 from . import theme
 from . import crypto as sec
@@ -124,7 +125,7 @@ class UnlockScreen(ConfigListScreen, Screen):
     """
 
     def __init__(self, session, payload=None, target=None):
-        self.skin = _skin("SmartysUnlock", "GRÜN = Entsperren   ·   EXIT = Zurück", qr=True)
+        self.skin = _skin("SmartysUnlock", _("GRÜN = Entsperren   ·   EXIT = Zurück"), qr=True)
         Screen.__init__(self, session)
         self.session = session
         self.cfg = Config().load()
@@ -272,7 +273,7 @@ class LineEntryScreen(ConfigListScreen, Screen):
 
     def __init__(self, session):
         self.skin = _skin("SmartysLineEntry",
-                          "GRÜN = Speichern   ·   EXIT = Zurück",
+                          _("GRÜN = Speichern   ·   EXIT = Zurück"),
                           qr=True, qr_rechts=True, config_h=280)
         Screen.__init__(self, session)
         self.session = session

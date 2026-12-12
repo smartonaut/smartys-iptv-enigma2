@@ -13,6 +13,7 @@ import subprocess
 import time
 import base64
 import json
+from . import _
 
 try:
     from enigma import eTimer
@@ -331,7 +332,7 @@ class TimerScheduler(object):
         # Sprung muss VOR der Schleife stehen — mit festem 1 waere aus
         # "jede Woche" stillschweigend "jeden Tag" geworden.
         schritt = 7 if art == "woechentlich" else 1
-        for _ in range(14):
+        for _i in range(14):
             start = start + datetime.timedelta(days=schritt)
             if art == "werktags" and start.weekday() >= 5:
                 # Samstag/Sonntag ueberspringen
@@ -400,15 +401,15 @@ def verbindungs_hinweis(api):
     """
     max_v = max_verbindungen(api)
     if max_v is None:
-        return ("Eine Aufnahme belegt eine Verbindung deiner Line. "
+        return (_("Eine Aufnahme belegt eine Verbindung deiner Line. "
                 "Lässt die Line nur eine zu, kann während der Aufnahme "
-                "kein anderer Sender geschaut werden.")
+                "kein anderer Sender geschaut werden."))
     if max_v <= 1:
-        return ("Deine Line erlaubt EINE Verbindung. Während der Aufnahme "
+        return (_("Deine Line erlaubt EINE Verbindung. Während der Aufnahme "
                 "läuft belegt sie diese — du kannst in dieser Zeit keinen "
-                "anderen Sender schauen.")
-    return ("Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben "
-            "%d zum Schauen übrig — du kannst also weiter umschalten."
+                "anderen Sender schauen."))
+    return (_("Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben "
+            "%d zum Schauen übrig — du kannst also weiter umschalten.")
             % (max_v, max_v - 1))
 
 

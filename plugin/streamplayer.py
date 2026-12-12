@@ -24,6 +24,7 @@ from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eServiceReference, eTimer
 
+from . import _
 from . import theme
 from . import recorder
 
@@ -384,9 +385,9 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             nxt_start = self._epg_next.get("start_timestamp", "")
             if nxt_start:
                 self["nexttitle"].setText(
-                    "Danach:  %s  %s" % (self._fmt_ts(nxt_start), nxt_title))
+                    _("Danach:  %s  %s") % (self._fmt_ts(nxt_start), nxt_title))
             else:
-                self["nexttitle"].setText("Danach:  %s" % nxt_title)
+                self["nexttitle"].setText(_("Danach:  %s") % nxt_title)
         else:
             self["nexttitle"].setText("")
         self._load_logo()
@@ -556,7 +557,7 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             self["recbadge"].setText("● REC")
             recorder.ask_recording(
                 self.session, self.streamurl,
-                self.stream_name or "Aufnahme",
+                self.stream_name or _("Aufnahme"),
                 api=self.api, stream_id=self.stream_id)
         self._refresh_recbadge()
 

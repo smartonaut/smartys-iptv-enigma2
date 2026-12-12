@@ -13,6 +13,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 
+from . import _
 from . import theme
 from . import recorder
 
@@ -42,7 +43,7 @@ class EpgScreen(Screen):
     def __init__(self, session, api, stream_id, channel_name):
         self.skin = theme.build_skin(
             "SmartysEpg", logo=False,
-            tasten=[(theme.TASTE_ROT, "REC", "Timer-Aufnahme"), (theme.TASTE_OK, "OK", "sofort aufnehmen"), (None, "EXIT", "Zurück")])
+            tasten=[(theme.TASTE_ROT, "REC", _("Timer-Aufnahme")), (theme.TASTE_OK, "OK", _("sofort aufnehmen")), (None, "EXIT", _("Zurück"))])
         Screen.__init__(self, session)
         self.session = session
         self.api = api

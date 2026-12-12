@@ -17,3 +17,5 @@ jobs:
           pip install ruff
       - name: Run Ruff
         run: ruff check plugin
+      - name: Check translations
+        run: python tools/i18n.py pruefen

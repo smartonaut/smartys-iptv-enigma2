@@ -10,6 +10,7 @@ from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
 
+from . import _
 from .screens_base import BaseListScreen
 from . import player as vlc_player
 from . import recorder
@@ -41,18 +42,18 @@ def _fmt_time(s):
 
 class LiveListScreen(BaseListScreen):
     screen_name = "SmartysLiveList"
-    header_text = "Live-TV"
-    subtitle_text = "Sender wählen"
+    header_text = _("Live-TV")
+    subtitle_text = _("Sender wählen")
     preview = True
     epg = True
     picon = True
     from . import theme as _theme
     tasten = [
-        (_theme.TASTE_OK, "OK", "Abspielen"),
-        (_theme.TASTE_ROT, "ROT", "Aufnahme"),
-        (_theme.TASTE_GELB, "GELB", "Favorit"),
-        (_theme.TASTE_BLAU, "BLAU", "Sortierung"),
-        (None, "EXIT", "Zurück"),
+        (_theme.TASTE_OK, "OK", _("Abspielen")),
+        (_theme.TASTE_ROT, "ROT", _("Aufnahme")),
+        (_theme.TASTE_GELB, "GELB", _("Favorit")),
+        (_theme.TASTE_BLAU, "BLAU", _("Sortierung")),
+        (None, "EXIT", _("Zurück")),
     ]
 
     # Sortiermodi in der Reihenfolge, in der BLAU sie durchschaltet.
@@ -60,10 +61,10 @@ class LiveListScreen(BaseListScreen):
     # (HD vor SD, nach Region), deshalb bleibt sie der erste Zustand.
     SORT_MODES = ("original", "az", "za", "fav_first")
     SORT_LABEL = {
-        "original": "Anbieter",
+        "original": _("Anbieter"),
         "az": "A-Z",
         "za": "Z-A",
-        "fav_first": "Favoriten zuerst",
+        "fav_first": _("Favoriten zuerst"),
     }
 
     def __init__(self, session, cfg, category_id=None,

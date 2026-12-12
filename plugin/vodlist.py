@@ -15,6 +15,7 @@ from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
 
+from . import _
 from . import theme
 from . import picon
 from .api import Credentials, XtreamApi
@@ -27,8 +28,8 @@ class VodListScreen(Screen):
                  header_text=None, subtitle_text=None):
         w, h = theme.osd_size()
         bg = theme._images_dir()
-        self._header = header_text or "Filme"
-        self._subtitle = subtitle_text or "Video-on-Demand"
+        self._header = header_text or _("Filme")
+        self._subtitle = subtitle_text or _("Video-on-Demand")
         self.skin = (
             '<screen name="SmartysVodList" position="0,0" size="%d,%d" '
             'backgroundColor="%s" flags="wfNoBorder">'

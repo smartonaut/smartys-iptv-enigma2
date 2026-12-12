@@ -16,6 +16,7 @@ from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
 
+from . import _
 from . import theme
 from . import picon
 from . import player as vlc_player
@@ -61,7 +62,7 @@ class SeriesListScreen(Screen):
                  header_text=None, subtitle_text=None):
         w, h = theme.osd_size()
         bg = theme._images_dir()
-        self._header = header_text or "Serien"
+        self._header = header_text or _("Serien")
         self._subtitle = subtitle_text or "Staffeln & Episoden"
         self.skin = (
             '<screen name="SmartysSeriesList" position="0,0" size="%d,%d" '

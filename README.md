@@ -26,6 +26,7 @@ Voraussetzungen: Enigma2 mit Python 3 (getestet mit openATV 7.6 und 8.1) sowie `
 - Die Eingabe vom Handy läuft über einen kleinen Server im Heimnetz, nur solange das Eingabefenster offen ist. Seine Adresse steht im QR-Code auf dem Fernseher und trägt ein Zugangswort, ohne das er nicht antwortet.
 - Anbieter mit einem eigenen (selbstsignierten) Zertifikat: in den Einstellungen „Zertifikatsprüfung bei HTTPS-Lines“ ausschalten.
 - Fehler und Abläufe des Players werden unter `/home/root/logs/smarty_debug.log` festgehalten, ohne Zugangsdaten.
+- **Sprachen:** Die Texte richten sich nach der im Receiver eingestellten Sprache. Mitgeliefert sind Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Portugiesisch, Türkisch, Ukrainisch und Arabisch. Fehlt ein Text in einer Sprache, erscheint die englische Fassung.
 
 ## Entwicklung
 

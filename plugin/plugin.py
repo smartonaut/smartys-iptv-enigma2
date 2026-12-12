@@ -11,6 +11,7 @@ from Plugins.Plugin import PluginDescriptor
 # initialisiert ist, bevor dieses Plugin registriert wird. Ohne ihn wird
 # das Plugin in openATV 7.6 stillschweigend nicht in die Menüs aufgenommen.
 from Components.PluginComponent import plugins  # noqa: F401
+from . import _
 
 
 def _session_finden(args, kwargs):
@@ -133,7 +134,7 @@ def Plugins(**kwargs):
         # Plugin-Menü (Hauptmenü, direkt oder unter Erweiterungen/Plugins)
         PluginDescriptor(
             name="Smartys IPTV",
-            description="IPTV-Player für Smartys (Live-TV, Filme, Serien)",
+            description=_("IPTV-Player für Smartys (Live-TV, Filme, Serien)"),
             where=_menu_where,
             icon=icon_file,
             fnc=_menu_fnc,
@@ -141,7 +142,7 @@ def Plugins(**kwargs):
         # Erweiterungs-Browser (grüne Taste)
         PluginDescriptor(
             name="Smartys IPTV",
-            description="IPTV-Player für Smartys (Live-TV, Filme, Serien)",
+            description=_("IPTV-Player für Smartys (Live-TV, Filme, Serien)"),
             where=PluginDescriptor.WHERE_EXTENSIONSMENU,
             icon=icon_file,
             fnc=main,
@@ -149,7 +150,7 @@ def Plugins(**kwargs):
         # Autostart + Sessionstart: Timer-Scheduler initialisieren und die
         # Session merken (WHERE_MENU bekommt keine eigene Session).
         PluginDescriptor(
-            name="Smartys IPTV (Autostart)",
+            name=_("Smartys IPTV (Autostart)"),
             where=[PluginDescriptor.WHERE_AUTOSTART,
                    PluginDescriptor.WHERE_SESSIONSTART],
             fnc=sessionstart,

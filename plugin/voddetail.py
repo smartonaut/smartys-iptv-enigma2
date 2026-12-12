@@ -17,6 +17,7 @@ from Components.Pixmap import Pixmap
 from Tools.LoadPixmap import LoadPixmap
 from enigma import eTimer
 
+from . import _
 from . import theme
 from . import player as vlc_player
 from . import picon

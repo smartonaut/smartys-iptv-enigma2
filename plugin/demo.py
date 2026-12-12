@@ -8,6 +8,7 @@ Wichtig: Hier dürfen NUR frei zugängliche, legale Sender-Streams stehen —
 keine privaten Lines, keine Xtream-Credentials, keine HD-Premium-Varianten.
 """
 
+from . import _
 from .screens_base import BaseListScreen
 from . import player as vlc_player
 
@@ -28,9 +29,9 @@ DEMO_CHANNELS = [
 
 class DemoListScreen(BaseListScreen):
     screen_name = "SmartysLiveList"
-    header_text = "Demo-Modus"
-    subtitle_text = "Öffentlich-rechtliche Sender (legal)"
-    footer = "OK = Abspielen   ·   EXIT = Zurück"
+    header_text = _("Demo-Modus")
+    subtitle_text = _("Öffentlich-rechtliche Sender (legal)")
+    footer = _("OK = Abspielen   ·   EXIT = Zurück")
 
     def _build_api(self):
         # Demo braucht kein Xtream-API — Sender kommen direkt aus DEMO_CHANNELS.

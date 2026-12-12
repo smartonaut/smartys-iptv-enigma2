@@ -7,6 +7,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 
+from . import _
 from . import theme
 from .config import Config
 from .recdir import RecDirScreen, freier_platz
@@ -14,20 +15,20 @@ from .recdir import RecDirScreen, freier_platz
 
 # (config-key, Anzeigename) — Boolean-Optionen, die mit OK getoggelt werden.
 OPTIONS = [
-    ("timeshift", "Timeshift (Pause = automatische Aufnahme)"),
-    ("confirm_switch", "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"),
-    ("preview", "Vorschau (PIP) in der Senderliste"),
-    ("show_in_main_menu", "Im Hauptmenü anzeigen (wie XStreamity)"),
-    ("tls_verify", "Zertifikatsprüfung bei HTTPS-Lines"),
+    ("timeshift", _("Timeshift (Pause = automatische Aufnahme)")),
+    ("confirm_switch", _("Umschalt-Schutz (Abfrage bei laufender Aufnahme)")),
+    ("preview", _("Vorschau (PIP) in der Senderliste")),
+    ("show_in_main_menu", _("Im Hauptmenü anzeigen (wie XStreamity)")),
+    ("tls_verify", _("Zertifikatsprüfung bei HTTPS-Lines")),
 ]
 
 # Sortiermodi — muessen zu channellist.LiveListScreen.SORT_MODES passen.
 SORT_REIHENFOLGE = ("original", "az", "za", "fav_first")
 SORT_NAMEN = {
-    "original": "Reihenfolge des Anbieters",
-    "az": "Alphabetisch A-Z",
-    "za": "Alphabetisch Z-A",
-    "fav_first": "Favoriten zuerst",
+    "original": _("Reihenfolge des Anbieters"),
+    "az": _("Alphabetisch A-Z"),
+    "za": _("Alphabetisch Z-A"),
+    "fav_first": _("Favoriten zuerst"),
 }
 
 
@@ -37,7 +38,7 @@ class SettingsScreen(Screen):
         # Enigma2 den Screen mit dem Default-Skin (siehe alle anderen Screens).
         self.skin = theme.build_skin(
             "SmartysSettings", logo=True,
-            tasten=[(theme.TASTE_OK, "OK", "Ändern"), (None, "EXIT", "Zurück")])
+            tasten=[(theme.TASTE_OK, "OK", _("Ändern")), (None, "EXIT", _("Zurück"))])
         Screen.__init__(self, session)
         self.session = session
         self.cfg = Config().load()
@@ -81,15 +82,15 @@ class SettingsScreen(Screen):
         # Aufnahmeverzeichnis — jetzt aenderbar, mit freiem Platz daneben.
         rec_dir = self.cfg.get("rec_dir", "/media/hdd/movie")
         frei = freier_platz(rec_dir)
-        zusatz = "  (%.1f GB frei)" % frei if frei is not None else ""
+        zusatz = _("  (%.1f GB frei)") % frei if frei is not None else ""
         entries.append((
-            "Aufnahme-Verzeichnis:  %s%s" % (rec_dir, zusatz),
+            _("Aufnahme-Verzeichnis:  %s%s") % (rec_dir, zusatz),
             ("rec", None)))
 
         # Sortierung
         modus = self.cfg.get("sort_mode", "original")
         entries.append((
-            "Sortierung Senderliste:  %s"
+            _("Sortierung Senderliste:  %s")
             % SORT_NAMEN.get(modus, SORT_NAMEN["original"]),
             ("sort", None)))
 
@@ -97,18 +98,18 @@ class SettingsScreen(Screen):
         anzahl = sum(len(v) for v in self._versteckte().values())
         if anzahl:
             entries.append((
-                "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)" % anzahl,
+                _("Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)") % anzahl,
                 ("hidden", None)))
         else:
             entries.append((
-                "Ausgeblendete Gruppen:  keine", ("hidden", None)))
+                _("Ausgeblendete Gruppen:  keine"), ("hidden", None)))
 
         entries.append((
-            "Cache & Logos leeren  (EPG/Daten neu laden)", ("cache", None)))
+            _("Cache & Logos leeren  (EPG/Daten neu laden)"), ("cache", None)))
 
         # 0.5.19: Line-Verbindung direkt aus den Einstellungen testen
         entries.append((
-            "Line aktualisieren  (Verbindung testen)", ("line", None)))
+            _("Line aktualisieren  (Verbindung testen)"), ("line", None)))
 
         # 0.5.22: LAN-IP nicht mehr als Listen-Eintrag, sondern im Footer
         # (Statuszeile) zusammen mit WAN-IP und App-Version.
@@ -310,9 +311,9 @@ class SettingsScreen(Screen):
 
     # Bereiche mit eigenen Ausblend-Listen (siehe categories._cfg_key)
     BEREICHE = (
-        ("hidden_categories_live", "Live-TV"),
-        ("hidden_categories_vod", "Filme"),
-        ("hidden_categories_series", "Serien"),
+        ("hidden_categories_live", _("Live-TV")),
+        ("hidden_categories_vod", _("Filme")),
+        ("hidden_categories_series", _("Serien")),
     )
 
     def _versteckte(self):

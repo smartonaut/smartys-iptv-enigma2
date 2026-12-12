@@ -1,0 +1,757 @@
+# Smartys IPTV (Enigma2)
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartysIPTV\n"
+"PO-Revision-Date: 2026-12-12 15:00+0100\n"
+"Last-Translator: Smartys\n"
+"Language-Team: Smartys\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Smartys IPTV\n"
+
+msgid "\n\nWiederholt sich jede Woche am %s um %s."
+msgstr "\n\nSe repite cada semana el %s a las %s."
+
+msgid "    ·    Danach: %s  (%s)"
+msgstr "    ·    Después: %s  (%s)"
+
+msgid "   (%.1f GB frei)"
+msgstr "   (%.1f GB libres)"
+
+msgid "  (%.1f GB frei)"
+msgstr "  (%.1f GB libres)"
+
+msgid "  ↻ täglich"
+msgstr "  ↻ a diario"
+
+msgid "  ↻ wöchentlich"
+msgstr "  ↻ semanal"
+
+msgid "%d Episoden"
+msgstr "%d episodios"
+
+msgid "%d Filme"
+msgstr "%d películas"
+
+msgid "%d Gruppen ausgeblendet — GELB holt einzelne zurück"
+msgstr "%d grupos ocultos — AMARILLO recupera uno a uno"
+
+msgid "%d Gruppen wieder eingeblendet"
+msgstr "%d grupos mostrados de nuevo"
+
+msgid "%d Kategorien"
+msgstr "%d categorías"
+
+msgid "%d Kategorien · %d ausgeblendet (GELB ein/aus)"
+msgstr "%d categorías · %d ocultas (AMARILLO alterna)"
+
+msgid "%d Sender"
+msgstr "%d canales"
+
+msgid "%d Sender aus dem Cache"
+msgstr "%d canales de la caché"
+
+msgid "%d Sender aus dem Cache, lade %d nach …"
+msgstr "%d canales en caché, cargando %d más …"
+
+msgid "%d Sender · %d Filme · %d Serien — GRÜN für Eingabe, Handy: %s"
+msgstr "%d canales · %d películas · %d series — VERDE para escribir, móvil: %s"
+
+msgid "%d Sender — ohne Line testen"
+msgstr "%d canales — probar sin Line"
+
+msgid "%d Sendungen"
+msgstr "%d emisiones"
+
+msgid "%d Sendungen · lade %d/%d Sender …"
+msgstr "%d emisiones · cargando %d/%d canales …"
+
+msgid "%d Serien"
+msgstr "%d series"
+
+msgid "%d Treffer für „%s“"
+msgstr "%d resultados para «%s»"
+
+msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
+msgstr "%d grabación(es) programada(s) — OK para cancelar"
+
+msgid "%s ist jetzt Favorit"
+msgstr "%s ahora es favorito"
+
+msgid "%s ist kein Favorit mehr"
+msgstr "%s ya no es favorito"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%s · %d Sendungen — GRÜN/GELB blättert Tage"
+msgstr "%s · %d emisiones — VERDE/AMARILLO cambia de día"
+
+msgid ".. (übergeordnet)"
+msgstr ".. (superior)"
+
+msgid "Abbrechen"
+msgstr "Cancelar"
+
+msgid "Abspielen"
+msgstr "Reproducir"
+
+msgid "Alle"
+msgstr "Todos"
+
+msgid "Alle Gruppen wieder sichtbar"
+msgstr "Todos los grupos visibles"
+
+msgid "Alle aus/an"
+msgstr "Todos ocultar/mostrar"
+
+msgid "Alphabetisch A-Z"
+msgstr "Alfabético A-Z"
+
+msgid "Alphabetisch Z-A"
+msgstr "Alfabético Z-A"
+
+msgid "Am Handy öffnen: %s"
+msgstr "Abrir en el móvil: %s"
+
+msgid "Anbieter"
+msgstr "Proveedor"
+
+msgid "Aufnahme"
+msgstr "Grabación"
+
+msgid "Aufnahme '%s' wirklich abbrechen?"
+msgstr "¿Cancelar de verdad la grabación «%s»?"
+
+msgid "Aufnahme beendet:\n%s"
+msgstr "Grabación finalizada:\n%s"
+
+msgid "Aufnahme fehlgeschlagen: %s"
+msgstr "Grabación fallida: %s"
+
+msgid "Aufnahme gestartet:\n%s"
+msgstr "Grabación iniciada:\n%s"
+
+msgid "Aufnahme läuft!\nBeim Umschalten wird sie beendet.\nWirklich umschalten?"
+msgstr "¡Grabación en curso!\nAl cambiar de canal se detiene.\n¿Cambiar de todos modos?"
+
+msgid "Aufnahme programmieren:\n%s\n%s–%s\n\n%s\n\nFortfahren?"
+msgstr "Programar grabación:\n%s\n%s–%s\n\n%s\n\n¿Continuar?"
+
+msgid "Aufnahme starten: %s\n\n%s\n\nFortfahren?"
+msgstr "Iniciar grabación: %s\n\n%s\n\n¿Continuar?"
+
+msgid "Aufnahme vormerken:\n\n%s\n%s–%s%s\n\n%s\n\nFortfahren?"
+msgstr "Recordatorio de grabación:\n\n%s\n%s–%s%s\n\n%s\n\n¿Continuar?"
+
+msgid "Aufnahme-Verzeichnis:  %s%s"
+msgstr "Carpeta de grabación:  %s%s"
+
+msgid "Aufnahmen jetzt nach: %s"
+msgstr "Grabaciones ahora en: %s"
+
+msgid "Aufnahmeverzeichnis"
+msgstr "Carpeta de grabación"
+
+msgid "Ausblenden"
+msgstr "Ocultar"
+
+msgid "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)"
+msgstr "Grupos ocultos:  %d  (OK = mostrar todos)"
+
+msgid "Ausgeblendete Gruppen:  keine"
+msgstr "Grupos ocultos:  ninguno"
+
+msgid "Auswahl"
+msgstr "Seleccionar"
+
+msgid "Backend blockt — Filme aus lokalem Speicher"
+msgstr "Servidor bloquea — películas desde local"
+
+msgid "Backend blockt — Liste aus lokalem Speicher (%s)"
+msgstr "Servidor bloquea — lista desde local (%s)"
+
+msgid "Backend blockt — Senderliste aus lokalem Speicher (%s)"
+msgstr "Servidor bloquea — lista de canales desde local (%s)"
+
+msgid "Backend blockt — Serien aus lokalem Speicher"
+msgstr "Servidor bloquea — series desde local"
+
+msgid "Beenden"
+msgstr "Salir"
+
+msgid "Benutzername"
+msgstr "Usuario"
+
+msgid "Benutzername fehlt"
+msgstr "Falta el usuario"
+
+msgid "Bis Ende der Sendung (%s)"
+msgstr "Hasta fin de emisión (%s)"
+
+msgid "Bitte Passwort eingeben"
+msgstr "Introduce la contraseña"
+
+msgid "Cache & Logos leeren  (EPG/Daten neu laden)"
+msgstr "Borrar caché y logos  (recargar EPG/datos)"
+
+msgid "Danach:  %s"
+msgstr "Después:  %s"
+
+msgid "Danach:  %s  %s"
+msgstr "Después:  %s  %s"
+
+msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
+msgstr "Tu Line permite %d conexiones. Durante la grabación quedan %d para ver — puedes seguir cambiando."
+
+msgid "Deine Line erlaubt EINE Verbindung. Während der Aufnahme läuft belegt sie diese — du kannst in dieser Zeit keinen anderen Sender schauen."
+msgstr "Tu Line permite UNA conexión. Mientras grabas la ocupa — en ese tiempo no puedes ver otro canal."
+
+msgid "Deine Line ist AES-256-verschlüsselt gespeichert.\nGib dein Sicherheits-Passwort ein, um sie zu entsperren.\nOhne dieses Passwort ist deine Line nicht wiederherstellbar.\n\n"
+msgstr "Tu Line está guardada cifrada con AES-256.\nIntroduce tu contraseña de seguridad para desbloquearla.\nSin esta contraseña tu Line no se puede recuperar.\n\n"
+
+msgid "Deine Line wird AES-256-verschlüsselt auf dieser Box gespeichert.\nSie wird NIE an einen Server übertragen — auch nicht an uns.\nOhne dein Sicherheits-Passwort ist sie nicht entschlüsselbar."
+msgstr "Tu Line se guarda cifrada con AES-256 en este decodificador.\nNUNCA se envía a un servidor — ni siquiera a nosotros.\nSin tu contraseña de seguridad no se puede descifrar."
+
+msgid "Demo-Modus"
+msgstr "Modo demo"
+
+msgid "Demo-Modus — öffentliche Sender (ohne Line)"
+msgstr "Modo demo — canales públicos (sin Line)"
+
+msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
+msgstr "La entrada aparecerá en: %s.\n\nSurte efecto al recargar la interfaz. ¿Recargar ahora?"
+
+msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
+msgstr "Estos grupos están ocultos:\n\n%s\n\n¿Mostrar todos de nuevo?"
+
+msgid "Diese Sendung ist bereits vorbei."
+msgstr "Esta emisión ya ha terminado."
+
+msgid "Diese Zeile lässt sich nicht ausblenden"
+msgstr "Esta fila no se puede ocultar"
+
+msgid "Diese Zeile lässt sich nicht verschieben"
+msgstr "Esta fila no se puede mover"
+
+msgid "Diesen Ordner verwenden"
+msgstr "Usar esta carpeta"
+
+msgid "EPG- und Logo-Cache gelöscht. EPG wird neu geladen."
+msgstr "Caché de EPG y logos borrada. El EPG se recarga."
+
+msgid "EPG-Übersicht"
+msgstr "Resumen EPG"
+
+msgid "Einblenden"
+msgstr "Mostrar"
+
+msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
+msgstr "Una grabación ocupa una conexión de tu Line. Si solo permite una, no podrás ver otro canal mientras grabas."
+
+msgid "Eingabe"
+msgstr "Entrada"
+
+msgid "Eingabe zu lang"
+msgstr "Entrada demasiado larga"
+
+msgid "Einstellungen"
+msgstr "Ajustes"
+
+msgid "Endlos (bis manuell gestoppt)"
+msgstr "Sin fin (hasta parar a mano)"
+
+msgid "Entsperren"
+msgstr "Desbloquear"
+
+msgid "Entsperrt ✓"
+msgstr "Desbloqueado ✓"
+
+msgid "Erweiterungen (Plugins)"
+msgstr "Extensiones (plugins)"
+
+msgid "Favorit"
+msgstr "Favorito"
+
+msgid "Favoriten"
+msgstr "Favoritos"
+
+msgid "Favoriten (%d)"
+msgstr "Favoritos (%d)"
+
+msgid "Favoriten zuerst"
+msgstr "Favoritos primero"
+
+msgid "Fehler beim Laden"
+msgstr "Error al cargar"
+
+msgid "Fehler: %s"
+msgstr "Error: %s"
+
+msgid "Filme"
+msgstr "Películas"
+
+msgid "Filme (VOD)"
+msgstr "Películas (VOD)"
+
+msgid "Filme + Serien durchsuchen"
+msgstr "Buscar películas y series"
+
+msgid "Filme + Serien durchsuchen — „%s“"
+msgstr "Buscar películas y series — «%s»"
+
+msgid "Filme und Serien werden noch geladen — gleich nochmal"
+msgstr "Películas y series aún cargando — reintenta en un momento"
+
+msgid "GELB = Trailer ansehen"
+msgstr "AMARILLO = ver tráiler"
+
+msgid "GRÜN = Entsperren   ·   EXIT = Zurück"
+msgstr "VERDE = Desbloquear   ·   EXIT = Volver"
+
+msgid "GRÜN = Speichern   ·   EXIT = Zurück"
+msgstr "VERDE = Guardar   ·   EXIT = Volver"
+
+msgid "Geplante Aufnahmen"
+msgstr "Grabaciones programadas"
+
+msgid "Gesperrt — Sicherheits-Passwort eingeben"
+msgstr "Bloqueado — introduce la contraseña de seguridad"
+
+msgid "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."
+msgstr "Introduce tu contraseña de seguridad para desbloquear la Line."
+
+msgid "Gib einen Suchbegriff ein (Film oder Serie)."
+msgstr "Introduce un término de búsqueda (película o serie)."
+
+msgid "Handy"
+msgstr "Móvil"
+
+msgid "Handy-Eingabe nicht verfügbar"
+msgstr "Entrada por móvil no disponible"
+
+msgid "Handy-Eingabe nicht verfügbar — nutze GRÜN"
+msgstr "Entrada por móvil no disponible — usa VERDE"
+
+msgid "Handy: links LAN (%s) · rechts VPN (%s)"
+msgstr "Móvil: izq. LAN (%s) · der. VPN (%s)"
+
+msgid "Hauptmenü"
+msgstr "Menú principal"
+
+msgid "Heute"
+msgstr "Hoy"
+
+msgid "Heutige Sendungen"
+msgstr "Emisiones de hoy"
+
+msgid "IMDb %s"
+msgstr "IMDb %s"
+
+msgid "IPTV-Player für Smartys (Live-TV, Filme, Serien)"
+msgstr "Reproductor IPTV para Smartys (TV en directo, películas, series)"
+
+msgid "Im Hauptmenü anzeigen (wie XStreamity)"
+msgstr "Mostrar en el menú principal (como XStreamity)"
+
+msgid "In diesen Ordner kann nicht geschrieben werden:\n%s\n\nBitte einen anderen wählen."
+msgstr "No se puede escribir en esta carpeta:\n%s\n\nElige otra."
+
+msgid "Jahr %s"
+msgstr "Año %s"
+
+msgid "Jetzt aufnehmen: %s\n\n%s\n\nFortfahren?"
+msgstr "Grabar ahora: %s\n\n%s\n\n¿Continuar?"
+
+msgid "Jetzt: %s  (%s–%s)"
+msgstr "Ahora: %s  (%s–%s)"
+
+msgid "Jetzt: %s  (%s–%s)  [Backup]"
+msgstr "Ahora: %s  (%s–%s)  [Reserva]"
+
+msgid "Kategorien"
+msgstr "Categorías"
+
+msgid "Kein Trailer verfügbar."
+msgstr "No hay tráiler disponible."
+
+msgid "Keine Beschreibung"
+msgstr "Sin descripción"
+
+msgid "Keine EPG-Daten"
+msgstr "Sin datos EPG"
+
+msgid "Keine Gruppen ausgeblendet (in der Kategorienliste mit GELB)"
+msgstr "Ningún grupo oculto (AMARILLO en la lista de categorías)"
+
+msgid "Keine Line eingerichtet."
+msgstr "No hay Line configurada."
+
+msgid "Keine Line gespeichert."
+msgstr "No hay Line guardada."
+
+msgid "Keine Playlist zugewiesen"
+msgstr "Sin lista asignada"
+
+msgid "Keine Sender gefunden"
+msgstr "No se han encontrado canales"
+
+msgid "Keine geplanten Aufnahmen."
+msgstr "No hay grabaciones programadas."
+
+msgid "Keine gültige Zeitangabe."
+msgstr "Hora no válida."
+
+msgid "Lade Filme und Serien …"
+msgstr "Cargando películas y series …"
+
+msgid "Lade Sender …"
+msgstr "Cargando canales …"
+
+msgid "Lade Trailer …"
+msgstr "Cargando tráiler …"
+
+msgid "Lade …"
+msgstr "Cargando …"
+
+msgid "Line aktualisieren  (Verbindung testen)"
+msgstr "Actualizar Line  (probar conexión)"
+
+msgid "Line eingeben"
+msgstr "Introducir Line"
+
+msgid "Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."
+msgstr "Line accesible — la lista se recarga al abrir."
+
+msgid "Line lokal eingeben"
+msgstr "Introducir Line en local"
+
+msgid "Line nicht erreichbar — prüfe Internet oder Server"
+msgstr "Line no accesible — comprueba internet o el servidor"
+
+msgid "Line verschlüsselt empfangen — Sicherheits-Passwort eingeben"
+msgstr "Line recibida cifrada — introduce la contraseña de seguridad"
+
+msgid "Line wird geprüft …"
+msgstr "Comprobando Line …"
+
+msgid "Line-Passwort"
+msgstr "Contraseña de Line"
+
+msgid "Line-Passwort fehlt"
+msgstr "Falta la contraseña de Line"
+
+msgid "Line: %s"
+msgstr "Line: %s"
+
+msgid "Live-TV"
+msgstr "TV en directo"
+
+msgid "Live-TV · Filme · Serien"
+msgstr "TV en directo · Películas · Series"
+
+msgid "Lokale Line"
+msgstr "Line local"
+
+msgid "Lösche Pairing…"
+msgstr "Borrando emparejamiento…"
+
+msgid "Löschen"
+msgstr "Borrar"
+
+msgid "Menü"
+msgstr "Menú"
+
+msgid "Mit dem Panel verbinden"
+msgstr "Conectar con el panel"
+
+msgid "Morgen"
+msgstr "Mañana"
+
+msgid "Nach oben"
+msgstr "Arriba"
+
+msgid "Nach unten"
+msgstr "Abajo"
+
+msgid "Name des neuen Ordners"
+msgstr "Nombre de la nueva carpeta"
+
+msgid "Neu laden"
+msgstr "Recargar"
+
+msgid "Neuer Ordner"
+msgstr "Nueva carpeta"
+
+msgid "Nicht beschreibbar — bitte einen anderen Ordner wählen"
+msgstr "No escribible — elige otra carpeta"
+
+msgid "Nicht gefunden"
+msgstr "No encontrado"
+
+msgid "Nicht verbunden"
+msgstr "Sin conexión"
+
+msgid "Nichts ausgeblendet"
+msgstr "Nada oculto"
+
+msgid "OK = Abspielen   ·   EXIT = Zurück"
+msgstr "OK = Reproducir   ·   EXIT = Volver"
+
+msgid "OK = Episoden"
+msgstr "OK = Episodios"
+
+msgid "OK = Episoden   ·   GELB = Trailer"
+msgstr "OK = Episodios   ·   AMARILLO = Tráiler"
+
+msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
+msgstr "OK = Info    ROJO = Grabar    PAUSE = Timeshift    EXIT = Volver"
+
+msgid "OK — %d Provider geladen"
+msgstr "OK — %d proveedores cargados"
+
+msgid "Optionen"
+msgstr "Opciones"
+
+msgid "Ordner konnte nicht angelegt werden:\n%s"
+msgstr "No se pudo crear la carpeta:\n%s"
+
+msgid "Pairing"
+msgstr "Emparejamiento"
+
+msgid "Pairing gelöscht.\n\nLine + Pairing sind entfernt.\nEnigma2 wird jetzt neu gestartet."
+msgstr "Emparejamiento borrado.\n\nLine y emparejamiento eliminados.\nEnigma2 se reiniciará ahora."
+
+msgid "Pairing wirklich löschen?\n\nDas löscht deine Line und das Pairing mit dem Webpanel.\nDu musst dich danach neu registrieren."
+msgstr "¿Borrar el emparejamiento?\n\nSe borrarán tu Line y el emparejamiento con el panel web.\nDespués tendrás que registrarte de nuevo."
+
+msgid "Passwort"
+msgstr "Contraseña"
+
+msgid "Passwort falsch — Line bleibt verschlüsselt"
+msgstr "Contraseña incorrecta — la Line sigue cifrada"
+
+msgid "Passwort übers Handy eingeben:"
+msgstr "Introduce la contraseña en el móvil:"
+
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
+msgstr "ID de reproductor:  %s\nContraseña:   %s\n\n1. Escanea el QR con el móvil\n   (o abre panel.smartys.tech en el navegador)\n2. Asigna una lista\n3. Pulsa ROJO aquí (Conectar)\n\nAMARILLO = borrar emparejamiento    VERDE = Cerrar"
+
+msgid "Prüfe Passwort…"
+msgstr "Comprobando contraseña…"
+
+msgid "Reihenfolge des Anbieters"
+msgstr "Orden del proveedor"
+
+msgid "Schreibbar"
+msgstr "Escribible"
+
+msgid "Sender konnten nicht geladen werden: %s"
+msgstr "No se pudieron cargar los canales: %s"
+
+msgid "Sender wählen"
+msgstr "Elegir canal"
+
+msgid "Sendung wählen und mit OK vormerken"
+msgstr "Elige una emisión y pulsa OK para recordar"
+
+msgid "Serien"
+msgstr "Series"
+
+msgid "Server, Benutzer und Line-Passwort aus deinem Panel-Auszug eintragen."
+msgstr "Introduce servidor, usuario y contraseña de Line de tu extracto del panel."
+
+msgid "Server-URL"
+msgstr "URL del servidor"
+
+msgid "Server-URL (z.B. http://host:port)"
+msgstr "URL del servidor (ej. http://host:port)"
+
+msgid "Server-URL muss mit http:// oder https:// beginnen"
+msgstr "La URL debe empezar por http:// o https://"
+
+msgid "Sicherheits-Passwort"
+msgstr "Contraseña de seguridad"
+
+msgid "Sicherheits-Passwort (mind. 8 Zeichen)"
+msgstr "Contraseña de seguridad (mín. 8 caracteres)"
+
+msgid "Sicherheits-Passwort wiederholen"
+msgstr "Repetir contraseña de seguridad"
+
+msgid "Sicherheits-Passwort: mindestens 8 Zeichen"
+msgstr "Contraseña de seguridad: mínimo 8 caracteres"
+
+msgid "Sicherheits-Passwörter stimmen nicht überein"
+msgstr "Las contraseñas de seguridad no coinciden"
+
+msgid "Smartys IPTV (Autostart)"
+msgstr "Smartys IPTV (inicio automático)"
+
+msgid "Smartys Suche"
+msgstr "Búsqueda Smartys"
+
+msgid "Sortierung"
+msgstr "Orden"
+
+msgid "Sortierung Senderliste:  %s"
+msgstr "Orden de la lista de canales:  %s"
+
+msgid "Sortierung: %s"
+msgstr "Orden: %s"
+
+msgid "Speichern fehlgeschlagen: %s"
+msgstr "Error al guardar: %s"
+
+msgid "Suchbegriff"
+msgstr "Término de búsqueda"
+
+msgid "Suche"
+msgstr "Búsqueda"
+
+msgid "Suchen"
+msgstr "Buscar"
+
+msgid "Tag vor"
+msgstr "Día siguiente"
+
+msgid "Tag zurück"
+msgstr "Día anterior"
+
+msgid "Timer setzen"
+msgstr "Programar temporizador"
+
+msgid "Timer-Aufnahme"
+msgstr "Grabación por temporizador"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s"
+msgstr "Grabación programada:\n%s\n%s"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s–%s%s"
+msgstr "Grabación programada:\n%s\n%s–%s%s"
+
+msgid "Timer-Aufnahmen"
+msgstr "Grabaciones programadas"
+
+msgid "Timeshift (Pause = automatische Aufnahme)"
+msgstr "Timeshift (pausa = grabación automática)"
+
+msgid "Timeshift fehlgeschlagen: %s"
+msgstr "Timeshift fallido: %s"
+
+msgid "Timeshift-Wiedergabe (Aufnahme läuft bis Sendungsende)"
+msgstr "Reproducción Timeshift (grabación hasta el final)"
+
+msgid "Timeshift: Aufnahme läuft bis Sendungsende"
+msgstr "Timeshift: grabación hasta el final"
+
+msgid "Trailer konnte nicht geladen werden."
+msgstr "No se pudo cargar el tráiler."
+
+msgid "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"
+msgstr "Protección al cambiar (aviso si se graba)"
+
+msgid "Verbinde mit panel.smartys.tech…"
+msgstr "Conectando con panel.smartys.tech…"
+
+msgid "Verbunden"
+msgstr "Conectado"
+
+msgid "Verbunden · Line verschlüsselt gespeichert"
+msgstr "Conectado · Line guardada cifrada"
+
+msgid "Verschieben nicht möglich"
+msgstr "No se puede mover"
+
+msgid "Verschlüssele & speichere…"
+msgstr "Cifrando y guardando…"
+
+msgid "Verschlüsselt auf dieser Box"
+msgstr "Cifrada en este decodificador"
+
+msgid "Video-on-Demand"
+msgstr "Vídeo bajo demanda"
+
+msgid "Vorschau (PIP) in der Senderliste"
+msgstr "Vista previa (PIP) en la lista de canales"
+
+msgid "Weiter reicht das EPG nicht (%s)"
+msgstr "El EPG no llega más allá (%s)"
+
+msgid "Wiedergabe fehlgeschlagen: %s"
+msgstr "Error de reproducción: %s"
+
+msgid "Wiederholen"
+msgstr "Repetir"
+
+msgid "Willst du den Player wirklich beenden?"
+msgstr "¿Quieres salir del reproductor?"
+
+msgid "Zertifikatsprüfung bei HTTPS-Lines"
+msgstr "Verificar certificado en Lines HTTPS"
+
+msgid "Zurück"
+msgstr "Volver"
+
+msgid "gemerkte Sender"
+msgstr "canales guardados"
+
+msgid "lädt …"
+msgstr "cargando …"
+
+msgid "nach oben"
+msgstr "arriba"
+
+msgid "nach unten"
+msgstr "abajo"
+
+msgid "python3-cryptography fehlt — bitte per opkg installieren"
+msgstr "falta python3-cryptography — instalar con opkg"
+
+msgid "sofort aufnehmen"
+msgstr "grabar ahora"
+
+msgid "unerwartete Daten der Line"
+msgstr "datos inesperados de la Line"
+
+msgid "Ändern"
+msgstr "Cambiar"
+
+msgid "Öffentlich-rechtliche Sender (legal)"
+msgstr "Canales públicos (legales)"
+
+msgid "Öffnen"
+msgstr "Abrir"
+
+msgid "Öffnen / Wählen"
+msgstr "Abrir / Seleccionar"
+
+msgid "Übernahme fehlgeschlagen: %s"
+msgstr "Error al importar: %s"
+
+msgid "Übernehmen"
+msgstr "Aplicar"
+
+msgid "„%s“ %s verschoben"
+msgstr "«%s» movido %s"
+
+msgid "„%s“ ausgeblendet"
+msgstr "«%s» ocultado"
+
+msgid "„%s“ ist schon am Rand"
+msgstr "«%s» ya está en el borde"
+
+msgid "„%s“ wieder eingeblendet"
+msgstr "«%s» mostrado de nuevo"
+
+msgid "▶ Im Demo-Modus starten"
+msgstr "▶ Iniciar en modo demo"
+
+msgid "✓ Verschlüsselt gespeichert — kein Server-Kontakt"
+msgstr "✓ Guardada cifrada — sin contacto con servidor"
+
+msgid "✓ Vom Handy übernommen — Sicherheits-Passwort noch eintippen"
+msgstr "✓ Importada del móvil — falta la contraseña de seguridad"

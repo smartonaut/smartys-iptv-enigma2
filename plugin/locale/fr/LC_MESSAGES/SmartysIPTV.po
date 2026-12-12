@@ -1,0 +1,757 @@
+# Smartys IPTV (Enigma2)
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartysIPTV\n"
+"PO-Revision-Date: 2026-12-12 15:00+0100\n"
+"Last-Translator: Smartys\n"
+"Language-Team: Smartys\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Smartys IPTV\n"
+
+msgid "\n\nWiederholt sich jede Woche am %s um %s."
+msgstr "\n\nSe répète chaque semaine le %s à %s."
+
+msgid "    ·    Danach: %s  (%s)"
+msgstr "    ·    Ensuite : %s  (%s)"
+
+msgid "   (%.1f GB frei)"
+msgstr "   (%.1f GB libres)"
+
+msgid "  (%.1f GB frei)"
+msgstr "  (%.1f GB libres)"
+
+msgid "  ↻ täglich"
+msgstr "  ↻ quotidien"
+
+msgid "  ↻ wöchentlich"
+msgstr "  ↻ hebdomadaire"
+
+msgid "%d Episoden"
+msgstr "%d épisodes"
+
+msgid "%d Filme"
+msgstr "%d films"
+
+msgid "%d Gruppen ausgeblendet — GELB holt einzelne zurück"
+msgstr "%d groupes masqués — JAUNE en restaure un"
+
+msgid "%d Gruppen wieder eingeblendet"
+msgstr "%d groupes réaffichés"
+
+msgid "%d Kategorien"
+msgstr "%d catégories"
+
+msgid "%d Kategorien · %d ausgeblendet (GELB ein/aus)"
+msgstr "%d catégories · %d masquées (JAUNE act./dés.)"
+
+msgid "%d Sender"
+msgstr "%d chaînes"
+
+msgid "%d Sender aus dem Cache"
+msgstr "%d chaînes depuis le cache"
+
+msgid "%d Sender aus dem Cache, lade %d nach …"
+msgstr "%d chaînes depuis le cache, chargement de %d …"
+
+msgid "%d Sender · %d Filme · %d Serien — GRÜN für Eingabe, Handy: %s"
+msgstr "%d chaînes · %d films · %d séries — VERT pour la saisie, mobile : %s"
+
+msgid "%d Sender — ohne Line testen"
+msgstr "%d chaînes — tester sans Line"
+
+msgid "%d Sendungen"
+msgstr "%d émissions"
+
+msgid "%d Sendungen · lade %d/%d Sender …"
+msgstr "%d émissions · chargement %d/%d chaînes …"
+
+msgid "%d Serien"
+msgstr "%d séries"
+
+msgid "%d Treffer für „%s“"
+msgstr "%d résultats pour « %s »"
+
+msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
+msgstr "%d enregistrement(s) prévu(s) — OK pour annuler"
+
+msgid "%s ist jetzt Favorit"
+msgstr "%s est maintenant un favori"
+
+msgid "%s ist kein Favorit mehr"
+msgstr "%s n'est plus un favori"
+
+msgid "%s min"
+msgstr "%s min"
+
+msgid "%s · %d Sendungen — GRÜN/GELB blättert Tage"
+msgstr "%s · %d émissions — VERT/JAUNE change de jour"
+
+msgid ".. (übergeordnet)"
+msgstr ".. (parent)"
+
+msgid "Abbrechen"
+msgstr "Annuler"
+
+msgid "Abspielen"
+msgstr "Lire"
+
+msgid "Alle"
+msgstr "Tout"
+
+msgid "Alle Gruppen wieder sichtbar"
+msgstr "Tous les groupes visibles"
+
+msgid "Alle aus/an"
+msgstr "Tout masquer/afficher"
+
+msgid "Alphabetisch A-Z"
+msgstr "Alphabétique A-Z"
+
+msgid "Alphabetisch Z-A"
+msgstr "Alphabétique Z-A"
+
+msgid "Am Handy öffnen: %s"
+msgstr "Ouvrir sur le mobile : %s"
+
+msgid "Anbieter"
+msgstr "Fournisseur"
+
+msgid "Aufnahme"
+msgstr "Enregistrement"
+
+msgid "Aufnahme '%s' wirklich abbrechen?"
+msgstr "Vraiment annuler l'enregistrement '%s' ?"
+
+msgid "Aufnahme beendet:\n%s"
+msgstr "Enregistrement terminé :\n%s"
+
+msgid "Aufnahme fehlgeschlagen: %s"
+msgstr "Échec de l'enregistrement : %s"
+
+msgid "Aufnahme gestartet:\n%s"
+msgstr "Enregistrement démarré :\n%s"
+
+msgid "Aufnahme läuft!\nBeim Umschalten wird sie beendet.\nWirklich umschalten?"
+msgstr "Enregistrement en cours !\nChanger de chaîne l'arrêtera.\nVraiment changer ?"
+
+msgid "Aufnahme programmieren:\n%s\n%s–%s\n\n%s\n\nFortfahren?"
+msgstr "Programmer l'enregistrement :\n%s\n%s–%s\n\n%s\n\nContinuer ?"
+
+msgid "Aufnahme starten: %s\n\n%s\n\nFortfahren?"
+msgstr "Démarrer l'enregistrement : %s\n\n%s\n\nContinuer ?"
+
+msgid "Aufnahme vormerken:\n\n%s\n%s–%s%s\n\n%s\n\nFortfahren?"
+msgstr "Rappel d'enregistrement :\n\n%s\n%s–%s%s\n\n%s\n\nContinuer ?"
+
+msgid "Aufnahme-Verzeichnis:  %s%s"
+msgstr "Dossier d'enregistrement :  %s%s"
+
+msgid "Aufnahmen jetzt nach: %s"
+msgstr "Enregistrements vers : %s"
+
+msgid "Aufnahmeverzeichnis"
+msgstr "Dossier d'enregistrement"
+
+msgid "Ausblenden"
+msgstr "Masquer"
+
+msgid "Ausgeblendete Gruppen:  %d  (OK = alle wieder zeigen)"
+msgstr "Groupes masqués :  %d  (OK = tout réafficher)"
+
+msgid "Ausgeblendete Gruppen:  keine"
+msgstr "Groupes masqués :  aucun"
+
+msgid "Auswahl"
+msgstr "Sélection"
+
+msgid "Backend blockt — Filme aus lokalem Speicher"
+msgstr "Serveur bloque — films en local"
+
+msgid "Backend blockt — Liste aus lokalem Speicher (%s)"
+msgstr "Serveur bloque — liste en local (%s)"
+
+msgid "Backend blockt — Senderliste aus lokalem Speicher (%s)"
+msgstr "Serveur bloque — liste des chaînes en local (%s)"
+
+msgid "Backend blockt — Serien aus lokalem Speicher"
+msgstr "Serveur bloque — séries en local"
+
+msgid "Beenden"
+msgstr "Quitter"
+
+msgid "Benutzername"
+msgstr "Nom d'utilisateur"
+
+msgid "Benutzername fehlt"
+msgstr "Nom d'utilisateur manquant"
+
+msgid "Bis Ende der Sendung (%s)"
+msgstr "Jusqu'à la fin de l'émission (%s)"
+
+msgid "Bitte Passwort eingeben"
+msgstr "Veuillez saisir le mot de passe"
+
+msgid "Cache & Logos leeren  (EPG/Daten neu laden)"
+msgstr "Vider cache et logos  (recharger EPG/données)"
+
+msgid "Danach:  %s"
+msgstr "Ensuite :  %s"
+
+msgid "Danach:  %s  %s"
+msgstr "Ensuite :  %s  %s"
+
+msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
+msgstr "Votre Line autorise %d connexions. Pendant l'enregistrement, il en reste %d pour regarder — vous pouvez donc zapper."
+
+msgid "Deine Line erlaubt EINE Verbindung. Während der Aufnahme läuft belegt sie diese — du kannst in dieser Zeit keinen anderen Sender schauen."
+msgstr "Votre Line autorise UNE connexion. L'enregistrement l'occupe — vous ne pouvez pas regarder une autre chaîne pendant ce temps."
+
+msgid "Deine Line ist AES-256-verschlüsselt gespeichert.\nGib dein Sicherheits-Passwort ein, um sie zu entsperren.\nOhne dieses Passwort ist deine Line nicht wiederherstellbar.\n\n"
+msgstr "Votre Line est stockée chiffrée en AES-256.\nSaisissez votre mot de passe de sécurité pour la déverrouiller.\nSans ce mot de passe, votre Line est irrécupérable.\n\n"
+
+msgid "Deine Line wird AES-256-verschlüsselt auf dieser Box gespeichert.\nSie wird NIE an einen Server übertragen — auch nicht an uns.\nOhne dein Sicherheits-Passwort ist sie nicht entschlüsselbar."
+msgstr "Votre Line est stockée chiffrée en AES-256 sur ce décodeur.\nElle n'est JAMAIS envoyée à un serveur — même pas à nous.\nSans votre mot de passe de sécurité, elle est indéchiffrable."
+
+msgid "Demo-Modus"
+msgstr "Mode démo"
+
+msgid "Demo-Modus — öffentliche Sender (ohne Line)"
+msgstr "Mode démo — chaînes publiques (sans Line)"
+
+msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
+msgstr "L'entrée apparaîtra sous : %s.\n\nEffet seulement après rechargement de l'interface. Recharger ?"
+
+msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
+msgstr "Ces groupes sont masqués :\n\n%s\n\nTout réafficher ?"
+
+msgid "Diese Sendung ist bereits vorbei."
+msgstr "Cette émission est déjà terminée."
+
+msgid "Diese Zeile lässt sich nicht ausblenden"
+msgstr "Cette ligne ne peut pas être masquée"
+
+msgid "Diese Zeile lässt sich nicht verschieben"
+msgstr "Cette ligne ne peut pas être déplacée"
+
+msgid "Diesen Ordner verwenden"
+msgstr "Utiliser ce dossier"
+
+msgid "EPG- und Logo-Cache gelöscht. EPG wird neu geladen."
+msgstr "Cache EPG et logos supprimé. EPG en cours de rechargement."
+
+msgid "EPG-Übersicht"
+msgstr "Aperçu EPG"
+
+msgid "Einblenden"
+msgstr "Afficher"
+
+msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
+msgstr "Un enregistrement occupe une connexion de votre Line. Si elle n'en autorise qu'une, aucune autre chaîne ne peut être regardée pendant l'enregistrement."
+
+msgid "Eingabe"
+msgstr "Saisie"
+
+msgid "Eingabe zu lang"
+msgstr "Saisie trop longue"
+
+msgid "Einstellungen"
+msgstr "Paramètres"
+
+msgid "Endlos (bis manuell gestoppt)"
+msgstr "Sans fin (jusqu'à arrêt manuel)"
+
+msgid "Entsperren"
+msgstr "Déverrouiller"
+
+msgid "Entsperrt ✓"
+msgstr "Déverrouillé ✓"
+
+msgid "Erweiterungen (Plugins)"
+msgstr "Extensions (Plugins)"
+
+msgid "Favorit"
+msgstr "Favori"
+
+msgid "Favoriten"
+msgstr "Favoris"
+
+msgid "Favoriten (%d)"
+msgstr "Favoris (%d)"
+
+msgid "Favoriten zuerst"
+msgstr "Favoris d'abord"
+
+msgid "Fehler beim Laden"
+msgstr "Erreur de chargement"
+
+msgid "Fehler: %s"
+msgstr "Erreur : %s"
+
+msgid "Filme"
+msgstr "Films"
+
+msgid "Filme (VOD)"
+msgstr "Films (VOD)"
+
+msgid "Filme + Serien durchsuchen"
+msgstr "Rechercher films + séries"
+
+msgid "Filme + Serien durchsuchen — „%s“"
+msgstr "Rechercher films + séries — « %s »"
+
+msgid "Filme und Serien werden noch geladen — gleich nochmal"
+msgstr "Films et séries en cours de chargement — réessayez bientôt"
+
+msgid "GELB = Trailer ansehen"
+msgstr "JAUNE = voir bande-annonce"
+
+msgid "GRÜN = Entsperren   ·   EXIT = Zurück"
+msgstr "VERT = Déverrouiller   ·   EXIT = Retour"
+
+msgid "GRÜN = Speichern   ·   EXIT = Zurück"
+msgstr "VERT = Enregistrer   ·   EXIT = Retour"
+
+msgid "Geplante Aufnahmen"
+msgstr "Enregistrements prévus"
+
+msgid "Gesperrt — Sicherheits-Passwort eingeben"
+msgstr "Verrouillé — saisir le mot de passe de sécurité"
+
+msgid "Gib dein Sicherheits-Passwort ein, um die Line zu entsperren."
+msgstr "Saisissez votre mot de passe de sécurité pour déverrouiller la Line."
+
+msgid "Gib einen Suchbegriff ein (Film oder Serie)."
+msgstr "Saisissez un terme de recherche (film ou série)."
+
+msgid "Handy"
+msgstr "Mobile"
+
+msgid "Handy-Eingabe nicht verfügbar"
+msgstr "Saisie mobile indisponible"
+
+msgid "Handy-Eingabe nicht verfügbar — nutze GRÜN"
+msgstr "Saisie mobile indisponible — utilisez VERT"
+
+msgid "Handy: links LAN (%s) · rechts VPN (%s)"
+msgstr "Mobile : gauche LAN (%s) · droite VPN (%s)"
+
+msgid "Hauptmenü"
+msgstr "Menu principal"
+
+msgid "Heute"
+msgstr "Aujourd'hui"
+
+msgid "Heutige Sendungen"
+msgstr "Émissions du jour"
+
+msgid "IMDb %s"
+msgstr "IMDb %s"
+
+msgid "IPTV-Player für Smartys (Live-TV, Filme, Serien)"
+msgstr "Lecteur IPTV pour Smartys (TV en direct, films, séries)"
+
+msgid "Im Hauptmenü anzeigen (wie XStreamity)"
+msgstr "Afficher dans le menu principal (comme XStreamity)"
+
+msgid "In diesen Ordner kann nicht geschrieben werden:\n%s\n\nBitte einen anderen wählen."
+msgstr "Impossible d'écrire dans ce dossier :\n%s\n\nVeuillez en choisir un autre."
+
+msgid "Jahr %s"
+msgstr "Année %s"
+
+msgid "Jetzt aufnehmen: %s\n\n%s\n\nFortfahren?"
+msgstr "Enregistrer maintenant : %s\n\n%s\n\nContinuer ?"
+
+msgid "Jetzt: %s  (%s–%s)"
+msgstr "Maintenant : %s  (%s–%s)"
+
+msgid "Jetzt: %s  (%s–%s)  [Backup]"
+msgstr "Maintenant : %s  (%s–%s)  [Backup]"
+
+msgid "Kategorien"
+msgstr "Catégories"
+
+msgid "Kein Trailer verfügbar."
+msgstr "Aucune bande-annonce disponible."
+
+msgid "Keine Beschreibung"
+msgstr "Pas de description"
+
+msgid "Keine EPG-Daten"
+msgstr "Aucune donnée EPG"
+
+msgid "Keine Gruppen ausgeblendet (in der Kategorienliste mit GELB)"
+msgstr "Aucun groupe masqué (JAUNE dans la liste des catégories)"
+
+msgid "Keine Line eingerichtet."
+msgstr "Aucune Line configurée."
+
+msgid "Keine Line gespeichert."
+msgstr "Aucune Line enregistrée."
+
+msgid "Keine Playlist zugewiesen"
+msgstr "Aucune playlist attribuée"
+
+msgid "Keine Sender gefunden"
+msgstr "Aucune chaîne trouvée"
+
+msgid "Keine geplanten Aufnahmen."
+msgstr "Aucun enregistrement prévu."
+
+msgid "Keine gültige Zeitangabe."
+msgstr "Horaire invalide."
+
+msgid "Lade Filme und Serien …"
+msgstr "Chargement des films et séries …"
+
+msgid "Lade Sender …"
+msgstr "Chargement des chaînes …"
+
+msgid "Lade Trailer …"
+msgstr "Chargement bande-annonce …"
+
+msgid "Lade …"
+msgstr "Chargement …"
+
+msgid "Line aktualisieren  (Verbindung testen)"
+msgstr "Actualiser la Line  (tester la connexion)"
+
+msgid "Line eingeben"
+msgstr "Saisir la Line"
+
+msgid "Line erreichbar — Senderliste lädt beim nächsten Öffnen neu."
+msgstr "Line joignable — la liste des chaînes se rechargera à la prochaine ouverture."
+
+msgid "Line lokal eingeben"
+msgstr "Saisir la Line en local"
+
+msgid "Line nicht erreichbar — prüfe Internet oder Server"
+msgstr "Line injoignable — vérifiez Internet ou le serveur"
+
+msgid "Line verschlüsselt empfangen — Sicherheits-Passwort eingeben"
+msgstr "Line reçue chiffrée — saisir le mot de passe de sécurité"
+
+msgid "Line wird geprüft …"
+msgstr "Vérification de la Line …"
+
+msgid "Line-Passwort"
+msgstr "Mot de passe Line"
+
+msgid "Line-Passwort fehlt"
+msgstr "Mot de passe Line manquant"
+
+msgid "Line: %s"
+msgstr "Line : %s"
+
+msgid "Live-TV"
+msgstr "TV en direct"
+
+msgid "Live-TV · Filme · Serien"
+msgstr "TV en direct · Films · Séries"
+
+msgid "Lokale Line"
+msgstr "Line locale"
+
+msgid "Lösche Pairing…"
+msgstr "Suppression du pairing…"
+
+msgid "Löschen"
+msgstr "Supprimer"
+
+msgid "Menü"
+msgstr "Menu"
+
+msgid "Mit dem Panel verbinden"
+msgstr "Se connecter au panel"
+
+msgid "Morgen"
+msgstr "Demain"
+
+msgid "Nach oben"
+msgstr "Monter"
+
+msgid "Nach unten"
+msgstr "Descendre"
+
+msgid "Name des neuen Ordners"
+msgstr "Nom du nouveau dossier"
+
+msgid "Neu laden"
+msgstr "Recharger"
+
+msgid "Neuer Ordner"
+msgstr "Nouveau dossier"
+
+msgid "Nicht beschreibbar — bitte einen anderen Ordner wählen"
+msgstr "Non accessible en écriture — choisissez un autre dossier"
+
+msgid "Nicht gefunden"
+msgstr "Introuvable"
+
+msgid "Nicht verbunden"
+msgstr "Non connecté"
+
+msgid "Nichts ausgeblendet"
+msgstr "Rien de masqué"
+
+msgid "OK = Abspielen   ·   EXIT = Zurück"
+msgstr "OK = Lire   ·   EXIT = Retour"
+
+msgid "OK = Episoden"
+msgstr "OK = Épisodes"
+
+msgid "OK = Episoden   ·   GELB = Trailer"
+msgstr "OK = Épisodes   ·   JAUNE = Bande-annonce"
+
+msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
+msgstr "OK = Info    ROUGE = Enregistrer    PAUSE = Timeshift    EXIT = Retour"
+
+msgid "OK — %d Provider geladen"
+msgstr "OK — %d fournisseurs chargés"
+
+msgid "Optionen"
+msgstr "Options"
+
+msgid "Ordner konnte nicht angelegt werden:\n%s"
+msgstr "Impossible de créer le dossier :\n%s"
+
+msgid "Pairing"
+msgstr "Pairing"
+
+msgid "Pairing gelöscht.\n\nLine + Pairing sind entfernt.\nEnigma2 wird jetzt neu gestartet."
+msgstr "Pairing supprimé.\n\nLine et Pairing ont été retirés.\nEnigma2 va redémarrer."
+
+msgid "Pairing wirklich löschen?\n\nDas löscht deine Line und das Pairing mit dem Webpanel.\nDu musst dich danach neu registrieren."
+msgstr "Vraiment supprimer le Pairing ?\n\nCela supprime votre Line et le Pairing avec le panneau web.\nVous devrez vous réinscrire ensuite."
+
+msgid "Passwort"
+msgstr "Mot de passe"
+
+msgid "Passwort falsch — Line bleibt verschlüsselt"
+msgstr "Mot de passe incorrect — la Line reste chiffrée"
+
+msgid "Passwort übers Handy eingeben:"
+msgstr "Saisir le mot de passe sur le mobile :"
+
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
+msgstr "ID lecteur :  %s\nMot de passe :   %s\n\n1. Scanner le QR code avec le mobile\n   (ou ouvrir panel.smartys.tech dans un navigateur)\n2. Attribuer une playlist\n3. Appuyer ici sur ROUGE (Connecter)\n\nJAUNE = supprimer le Pairing    VERT = Fermer"
+
+msgid "Prüfe Passwort…"
+msgstr "Vérification du mot de passe…"
+
+msgid "Reihenfolge des Anbieters"
+msgstr "Ordre du fournisseur"
+
+msgid "Schreibbar"
+msgstr "Accessible en écriture"
+
+msgid "Sender konnten nicht geladen werden: %s"
+msgstr "Impossible de charger les chaînes : %s"
+
+msgid "Sender wählen"
+msgstr "Choisir la chaîne"
+
+msgid "Sendung wählen und mit OK vormerken"
+msgstr "Choisir une émission puis OK pour rappel"
+
+msgid "Serien"
+msgstr "Séries"
+
+msgid "Server, Benutzer und Line-Passwort aus deinem Panel-Auszug eintragen."
+msgstr "Saisir serveur, utilisateur et mot de passe Line de votre extrait panel."
+
+msgid "Server-URL"
+msgstr "URL du serveur"
+
+msgid "Server-URL (z.B. http://host:port)"
+msgstr "URL du serveur (ex. http://host:port)"
+
+msgid "Server-URL muss mit http:// oder https:// beginnen"
+msgstr "L'URL du serveur doit commencer par http:// ou https://"
+
+msgid "Sicherheits-Passwort"
+msgstr "Mot de passe de sécurité"
+
+msgid "Sicherheits-Passwort (mind. 8 Zeichen)"
+msgstr "Mot de passe de sécurité (min. 8 caractères)"
+
+msgid "Sicherheits-Passwort wiederholen"
+msgstr "Répéter le mot de passe de sécurité"
+
+msgid "Sicherheits-Passwort: mindestens 8 Zeichen"
+msgstr "Mot de passe de sécurité : au moins 8 caractères"
+
+msgid "Sicherheits-Passwörter stimmen nicht überein"
+msgstr "Les mots de passe de sécurité ne correspondent pas"
+
+msgid "Smartys IPTV (Autostart)"
+msgstr "Smartys IPTV (Autostart)"
+
+msgid "Smartys Suche"
+msgstr "Recherche Smartys"
+
+msgid "Sortierung"
+msgstr "Tri"
+
+msgid "Sortierung Senderliste:  %s"
+msgstr "Tri de la liste des chaînes :  %s"
+
+msgid "Sortierung: %s"
+msgstr "Tri : %s"
+
+msgid "Speichern fehlgeschlagen: %s"
+msgstr "Échec de l'enregistrement : %s"
+
+msgid "Suchbegriff"
+msgstr "Terme de recherche"
+
+msgid "Suche"
+msgstr "Recherche"
+
+msgid "Suchen"
+msgstr "Rechercher"
+
+msgid "Tag vor"
+msgstr "Jour suivant"
+
+msgid "Tag zurück"
+msgstr "Jour précédent"
+
+msgid "Timer setzen"
+msgstr "Programmer un timer"
+
+msgid "Timer-Aufnahme"
+msgstr "Enregistrement programmé"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s"
+msgstr "Enregistrement programmé :\n%s\n%s"
+
+msgid "Timer-Aufnahme geplant:\n%s\n%s–%s%s"
+msgstr "Enregistrement programmé :\n%s\n%s–%s%s"
+
+msgid "Timer-Aufnahmen"
+msgstr "Enregistrements programmés"
+
+msgid "Timeshift (Pause = automatische Aufnahme)"
+msgstr "Timeshift (pause = enregistrement auto)"
+
+msgid "Timeshift fehlgeschlagen: %s"
+msgstr "Échec du Timeshift : %s"
+
+msgid "Timeshift-Wiedergabe (Aufnahme läuft bis Sendungsende)"
+msgstr "Lecture Timeshift (enregistrement jusqu'à la fin de l'émission)"
+
+msgid "Timeshift: Aufnahme läuft bis Sendungsende"
+msgstr "Timeshift : enregistrement jusqu'à la fin de l'émission"
+
+msgid "Trailer konnte nicht geladen werden."
+msgstr "Impossible de charger la bande-annonce."
+
+msgid "Umschalt-Schutz (Abfrage bei laufender Aufnahme)"
+msgstr "Protection de zapping (demande pendant un enregistrement)"
+
+msgid "Verbinde mit panel.smartys.tech…"
+msgstr "Connexion à panel.smartys.tech…"
+
+msgid "Verbunden"
+msgstr "Connecté"
+
+msgid "Verbunden · Line verschlüsselt gespeichert"
+msgstr "Connecté · Line stockée chiffrée"
+
+msgid "Verschieben nicht möglich"
+msgstr "Déplacement impossible"
+
+msgid "Verschlüssele & speichere…"
+msgstr "Chiffrement et sauvegarde…"
+
+msgid "Verschlüsselt auf dieser Box"
+msgstr "Chiffrée sur ce décodeur"
+
+msgid "Video-on-Demand"
+msgstr "Vidéo à la demande"
+
+msgid "Vorschau (PIP) in der Senderliste"
+msgstr "Aperçu (PiP) dans la liste des chaînes"
+
+msgid "Weiter reicht das EPG nicht (%s)"
+msgstr "L'EPG ne va pas plus loin (%s)"
+
+msgid "Wiedergabe fehlgeschlagen: %s"
+msgstr "Échec de la lecture : %s"
+
+msgid "Wiederholen"
+msgstr "Répéter"
+
+msgid "Willst du den Player wirklich beenden?"
+msgstr "Vraiment quitter le lecteur ?"
+
+msgid "Zertifikatsprüfung bei HTTPS-Lines"
+msgstr "Vérification du certificat pour les Lines HTTPS"
+
+msgid "Zurück"
+msgstr "Retour"
+
+msgid "gemerkte Sender"
+msgstr "chaînes mémorisées"
+
+msgid "lädt …"
+msgstr "chargement …"
+
+msgid "nach oben"
+msgstr "vers le haut"
+
+msgid "nach unten"
+msgstr "vers le bas"
+
+msgid "python3-cryptography fehlt — bitte per opkg installieren"
+msgstr "python3-cryptography manquant — installer via opkg"
+
+msgid "sofort aufnehmen"
+msgstr "enregistrer maintenant"
+
+msgid "unerwartete Daten der Line"
+msgstr "données inattendues de la Line"
+
+msgid "Ändern"
+msgstr "Modifier"
+
+msgid "Öffentlich-rechtliche Sender (legal)"
+msgstr "Chaînes publiques (légal)"
+
+msgid "Öffnen"
+msgstr "Ouvrir"
+
+msgid "Öffnen / Wählen"
+msgstr "Ouvrir / Sélectionner"
+
+msgid "Übernahme fehlgeschlagen: %s"
+msgstr "Échec du transfert : %s"
+
+msgid "Übernehmen"
+msgstr "Appliquer"
+
+msgid "„%s“ %s verschoben"
+msgstr "« %s » déplacé %s"
+
+msgid "„%s“ ausgeblendet"
+msgstr "« %s » masqué"
+
+msgid "„%s“ ist schon am Rand"
+msgstr "« %s » est déjà au bord"
+
+msgid "„%s“ wieder eingeblendet"
+msgstr "« %s » réaffiché"
+
+msgid "▶ Im Demo-Modus starten"
+msgstr "▶ Démarrer en mode démo"
+
+msgid "✓ Verschlüsselt gespeichert — kein Server-Kontakt"
+msgstr "✓ Stockée chiffrée — aucun contact serveur"
+
+msgid "✓ Vom Handy übernommen — Sicherheits-Passwort noch eintippen"
+msgstr "✓ Repris du mobile — mot de passe de sécurité à saisir"
