@@ -110,8 +110,13 @@ def hauptprogramm():
     neu = (sys.stdin.read() if sys.argv[2] == "-" else pathlib.Path(sys.argv[2]).read_text()).strip("\n")
     s, ant = send("GET", "/api/posts?filter[discussion]=%s&page[limit]=50" % DISKUSSION,
                   kopf={"Authorization": "Bearer " + token})
-    if s == 200 and any("0.5.35" in (p["attributes"].get("content") or "") for p in ant.get("data", [])):
-        print("0.5.35 steht bereits im Versionslog — nichts geschrieben")
+    # Die Version steht in der Ueberschrift des Textes ("## 0.5.36 — Datum" oder "## [0.5.36] — Datum").
+    fund = re.search(r"^## \[?(\d+\.\d+\.\d+)(?![\d])", neu, re.M)
+    version = fund.group(1) if fund else None
+    if s == 200 and version and any(
+            re.search(r"(?<![\d.])%s(?![\d])" % re.escape(version), p["attributes"].get("content") or "")
+            for p in ant.get("data", [])):
+        print("%s steht bereits im Versionslog — nichts geschrieben" % version)
         return
     s, ant = send("POST", "/api/posts",
                   {"data": {"type": "posts", "attributes": {"content": neu},
@@ -121,8 +126,8 @@ def hauptprogramm():
         raise SystemExit("Schreiben fehlgeschlagen: %s %s" % (s, ant))
     neu_id = str(ant.get("data", {}).get("id"))
     s, kont = send("GET", "/api/posts/%s" % neu_id, kopf={"Authorization": "Bearer " + token})
-    print("Schreiben: HTTP 201 | Kommentar-ID %s | zurueckgelesen: HTTP %s | 0.5.35 enthalten: %s | Zeichen: %s" % (
-        neu_id, s, "0.5.35" in (kont.get("data", {}).get("attributes", {}).get("content") or ""),
+    print("Schreiben: HTTP 201 | Kommentar-ID %s | zurueckgelesen: HTTP %s | %s enthalten: %s | Zeichen: %s" % (
+        neu_id, s, version, version in (kont.get("data", {}).get("attributes", {}).get("content") or "") if version else False,
         len(kont.get("data", {}).get("attributes", {}).get("content") or "")))
 
 

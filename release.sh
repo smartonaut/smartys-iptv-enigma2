@@ -186,7 +186,7 @@ ssh -o ConnectTimeout=8 "$VPS_HOST" "cd $VPS_BASE/iptv-backend \
     && docker compose up -d --build player-site >/dev/null 2>&1" \
     || tot "Website-Neubau fehlgeschlagen"
 # Der neue Stand braucht nach dem Neubau einige Sekunden, bis er ausgeliefert wird.
-for VERSUCH in 1 2 3 4 5; do
+for VERSUCH in 1 2 3 4 5 6 7 8 9 10; do
     sleep 6
     curl -s --max-time 15 "https://player.smartys.tech/?ab=$VERSION-$VERSUCH" | grep -q "v$VERSION" && break
 done
