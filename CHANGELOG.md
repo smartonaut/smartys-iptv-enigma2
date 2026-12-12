@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.33 — 12.12.2026
+
+### Fixes (Box .4 — Standbild nach Player-Ende, kein Rückschalten auf den vorherigen Sender)
+- **Rück-Channel funktioniert jetzt wirklich:** Die in 0.5.30 eingeführte Funktion „vorherigen Sender merken und beim App-Exit zurückholen" lief seitdem nie — auf openATV 8.1 ist `currentlyPlayingServiceReference` eine *Property* (keine Methode), der Code rief sie aber mit `()` auf. Das warf eine Exception, der gemerkte Sender blieb `None`, und beim Beenden wurde nur `stopService()` statt des Rückschaltens ausgeführt. Jetzt wird der Property-Wert korrekt gelesen (mit `callable()`-Fallback für Methods-Builds).
+- **Decoder-Reset beim Exit (Standbild weg):** Nach Ende des Gstreamer-Players verharrt der Kernel-Decoder im `VIDEO_FREEZE`-Zustand (letztes IPTV-Bild = Standbild). Ein nacktes `stopService()` gibt den Decoder nicht frei. Beim Exit wird nun derselbe bewährte Decoder-Reset wie im Vorschau-Pfad (0.5.31) ausgeführt: erst `playService(leere Referenz)` (Decoder wird neu angworfen, `VIDEO_PLAY` statt `FREEZE`), dann `playService(vorheriger Sender)` zurück auf den DVB-Kanal.
+- **Diagnose:** Exit-Pfad und Sender-Merkung loggen jetzt nach `/home/root/logs/smarty_debug.log` (was gemerkt wurde, ob Decoder-Reset und Zap liefen) — der Enigma2-Stdout wird sonst nirgends geloggt.
+
 ## 0.5.32 — 10.12.2026
 
 ### Fix (EPG passt nicht — veralteter Panel-EPG-Cache)
