@@ -688,6 +688,15 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             MessageBox.TYPE_YESNO)
 
     def quit(self):
+        # 0.5.33: Diagnose — EXIT im Video-Player? Wird mit in den
+        # Debug-Log geschrieben, um den Exit-Pfad des Nutzers zu sehen.
+        try:
+            import time as _t
+            with open("/home/root/logs/smarty_debug.log", "a") as _f:
+                _f.write("[%s] streamplayer: quit() — EXIT im Video-Player\n"
+                         % _t.strftime("%Y-%m-%d %H:%M:%S"))
+        except Exception:
+            pass
         try:
             self._progress_timer.stop()
             self._hide_timer.stop()

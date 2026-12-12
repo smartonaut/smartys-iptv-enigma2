@@ -9,6 +9,62 @@ from Components.MenuList import MenuList
 from .config import Config
 from . import theme
 
+# 0.5.33: Hält den verzögerten Re-Zap-Timer am Leben (er muss überleben,
+# dass der Screen schon geschlossen ist).
+_zap_timer = None
+
+
+def _debug(msg):
+    """0.5.33: Anhängen an /home/root/logs/smarty_debug.log.
+
+    Dient der Diagnose der Kanal-Rückkehr beim Player-Ende — der
+    Enigma2-Stdout wird sonst nirgends geloggt.
+    """
+    try:
+        import time as _t
+        with open("/home/root/logs/smarty_debug.log", "a") as _f:
+            _f.write("[%s] %s\n" % (_t.strftime("%Y-%m-%d %H:%M:%S"), msg))
+    except Exception:
+        pass
+
+
+def _ref_is_leer(ref):
+    """True, wenn ref eine leere eServiceReference ist ('nichts läuft').
+
+    playService(mit leerer Referenz) würde nur den Service stoppen
+    (schwarzes Bild) statt zu einem Sender zurückzuschalten.
+    """
+    try:
+        from enigma import eServiceReference
+        return str(ref) == str(eServiceReference())
+    except Exception:
+        return False
+
+
+def _spata_zap(nav, ref):
+    """Verzögerter Re-Zap NACH dem Screen-Close (Belt-and-Braces).
+
+    playService ist asynchron; wenn der erste Zap beim Zuordnen des
+    Screen-Wechsels verloren geht, fängt dieser nach 400 ms ab.
+    """
+    global _zap_timer
+    try:
+        from enigma import eTimer
+
+        def _mach():
+            try:
+                nav.playService(ref)
+                _debug("exit: verspäteter Re-Zap ausgeführt")
+            except Exception as _e:
+                _debug("exit: verspäteter Re-Zap FAILED: %s" % _e)
+
+        t = eTimer()
+        t.timeout.connect(_mach)
+        t.start(400, True)
+        _zap_timer = t
+    except Exception as _e:
+        _debug("exit: Re-Zap-Timer FAILED: %s" % _e)
+
 
 class MainMenuScreen(Screen):
     def __init__(self, session):
@@ -30,8 +86,11 @@ class MainMenuScreen(Screen):
         self._prev_service = None
         try:
             self._prev_service = self.session.nav.currentlyPlayingServiceReference()
-        except Exception:
+        except Exception as _e:
             self._prev_service = None
+            _debug("capture exception: %s" % _e)
+        # 0.5.33: Diagnose — was wurde überhaupt gemerkt?
+        _debug("Hauptmenü geöffnet, prev service: %r" % (self._prev_service,))
 
         self["actions"] = ActionMap(
             ["OkCancelActions", "ColorActions"],
@@ -54,25 +113,40 @@ class MainMenuScreen(Screen):
 
     def _exit_bestaedigt(self, ja):
         if not ja:
+            _debug("exit: abgebrochen (ja=%r)" % (ja,))
             return
         # 0.5.30: Zum TV-Sender zurückschalten, der lief bevor der Player
         # gestartet wurde. Nur wenn wir einen gemerkten Service haben —
         # sonst den aktuellen Service sauber stoppen.
         prev = self._prev_service
-        if prev is not None:
+        nav = self.session.nav
+        # 0.5.33: Eine leere Referenz ('nichts läuft') ist kein gültiges
+        # Ziel — playService(leer) würde nur stoppen (schwarz), nicht
+        # zurückschalten.
+        gueltig = prev is not None and not _ref_is_leer(prev)
+        _debug("exit: prev=%r gueltig=%s" % (prev, gueltig))
+        if gueltig:
             try:
-                self.session.nav.playService(prev)
-            except Exception:
+                nav.playService(prev)
+                _debug("exit: playService(prev) ausgelöst")
+            except Exception as _e:
+                _debug("exit: playService(prev) FAILED: %s" % _e)
                 try:
-                    self.session.nav.stopService()
+                    nav.stopService()
                 except Exception:
                     pass
         else:
+            _debug("exit: kein gültiger prev -> stopService")
             try:
-                self.session.nav.stopService()
+                nav.stopService()
             except Exception:
                 pass
         self.close(True)
+        # 0.5.33: Belt-and-Braces — nach dem Screen-Close (400 ms) noch
+        # einmal zum gemerkten Sender zapfen, falls der erste Zap beim
+        # Screen-Wechsel verloren ging.
+        if gueltig:
+            _spata_zap(nav, prev)
 
     def _refresh(self):
         paired = bool(self.cfg.providers())
