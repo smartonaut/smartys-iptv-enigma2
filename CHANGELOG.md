@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.37] — 12.12.2026
+
+### Paket
+- Die Paket-Beschreibung nennt jetzt die Lizenz des Plugins (MIT). Am Verhalten des Plugins ändert sich nichts.
+
 ## [0.5.36] — 12.12.2026
 
 ### Sprachen

@@ -1,8 +1,9 @@
 Package: enigma2-plugin-extensions-smartysiptv
-Version: 0.5.36
+Version: 0.5.37
 Description: Smartys IPTV-Player (Live-TV, Filme, Serien) für OpenATV/Enigma2 — Beta (lokale Line-Eingabe, AES-256-Verschlüsselung, Handy-Passworteingabe, Pairing löschen, stabile Player-ID)
 Section: extensions
 Priority: optional
 Maintainer: Smartys
 Architecture: all
+License: MIT
 Depends: enigma2, ffmpeg, python3-cryptography
