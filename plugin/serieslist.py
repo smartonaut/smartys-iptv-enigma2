@@ -48,11 +48,18 @@ def _wrap(text, width=52):
 
 
 def _build_api(cfg):
+    # 0.5.41: Eine gewaehlte eigene Wiedergabeliste (M3U) kommt vor dem Anbieter.
+    from . import playlist
+    from . import dvb
+    eigene = playlist.api_fuer(cfg)
+    if eigene is not None:
+        return dvb.umhuellen(cfg, eigene)
     providers = cfg.providers() if cfg else []
     if not providers:
-        return None
+        return dvb.umhuellen(cfg, None)
     p = providers[0]
-    return XtreamApi(Credentials(p["server_url"], p["username"], p["password"]))
+    return dvb.umhuellen(cfg, XtreamApi(
+        Credentials(p["server_url"], p["username"], p["password"])))
 
 
 class SeriesListScreen(Screen):

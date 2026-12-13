@@ -1,0 +1,74 @@
+#!/bin/sh
+# Nach der Installation des Players.
+#
+# 1. Der Smartys-Feed wird als Softwarequelle eingetragen. Damit steht der
+#    Player in der Erweiterungsliste der Box ganz normal drin und Updates
+#    kommen direkt aus dem Feed, ohne dass eine Datei von Hand kopiert
+#    werden muss. Die Quelle bekommt exakt den Namen und Pfad, den die
+#    Erweiterungsliste erwartet: <arch>-smartys-feed.
+#
+# 2. Es wird bewusst kein "opkg update" hier gestartet: opkg would waehrend
+#    der eigenen Installation in eine rekursive Paketverwaltung laufen.
+
+ARCH=$(python3 -c 'import sys
+sys.path.append("/usr/lib/enigma2/python")
+try:
+    from boxbranding import getImageArch
+    print(getImageArch())
+except Exception:
+    print("unknown")' 2>/dev/null)
+
+# Die Adresse des eigenen Feeds steht bewusst nicht als vollstaendiger Text
+# in diesem Paket: das Paket wird oeffentlich veroeffentlicht, der Feed
+# soll aber nicht auffindbar sein.
+FEEDHOST="feed.smartys"
+FEEDHOST="${FEEDHOST}.tech"
+FEEDVERSIONS="7.6 8.0 8.1"
+
+BOXVER=$(grep -a '^version=' /etc/image-version 2>/dev/null | head -1 | cut -d= -f2)
+case "$BOXVER" in
+    7.6*) WANT="7.6" ;;
+    8.0*) WANT="8.0" ;;
+    8.1*) WANT="8.1" ;;
+    *)    WANT="" ;;
+esac
+
+# Passende Feed-Version: exakt, sonst die naechsthoehere, sonst die aelteste.
+FEEDVER=""
+for v in $FEEDVERSIONS; do
+    if [ "$v" = "$WANT" ]; then
+        FEEDVER="$v"
+        break
+    fi
+done
+if [ -z "$FEEDVER" ] && [ -n "$WANT" ]; then
+    WB=${WANT%%.*}
+    WM=${WANT#*.}
+    WM=${WM%%.*}
+    for v in $FEEDVERSIONS; do
+        VB=${v%%.*}
+        VM=${v#*.}
+        VM=${VM%%.*}
+        if [ "$VB" -gt "$WB" ] || { [ "$VB" -eq "$WB" ] && [ "$VM" -gt "$WM" ]; }; then
+            FEEDVER="$v"
+            break
+        fi
+    done
+fi
+[ -z "$FEEDVER" ] && FEEDVER="7.6"
+
+if [ -n "$ARCH" ] && [ "$ARCH" != "unknown" ]; then
+    mkdir -p /etc/opkg
+    # Der Dateiname ENDET auf "-secret-feed.conf" — genau so heisst es die
+    # Standard-Sicherungsliste von openATV:
+    #     ${sysconfdir}/opkg/*-secret-feed.conf
+    # Nur Dateien mit diesem Muster nimmt openATV in die Sicherung auf.
+    # Ohne diesen Namenszusatz ist die Quelle nach einem Image-Update weg
+    # und openATV weiss nicht, woher es den Player wieder ziehen soll.
+    CONF="/etc/opkg/${ARCH}-smartys-secret-feed.conf"
+    echo "src/gz ${ARCH}-smartys-feed https://${FEEDHOST}/${FEEDVER}/${ARCH}" > "$CONF"
+    echo "Smartys-Feed eingetragen: $CONF"
+fi
+
+echo "Smartys IPTV installiert. Bitte Enigma2 neu starten (GUI-Neustart)."
+exit 0

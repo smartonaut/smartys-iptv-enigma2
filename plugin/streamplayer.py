@@ -27,6 +27,7 @@ from enigma import eServiceReference, eTimer
 from . import _
 from . import theme
 from . import recorder
+from . import dvb
 
 
 def _cfg(key, default):
@@ -115,32 +116,32 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             '</screen>' % (
                 w, h,
                 # Infobar-Hintergrund: unten, volle OSD-Breite
-                theme.scale_y(580), w, theme.scale_y(140),
+                theme.scale_y(580 - theme.RAND_UNTEN), w, theme.scale_y(140),
                 # logo (Senderlogo, links unten im eigenen Kasten)
-                theme.scale(36), theme.scale_y(598), logo_b, logo_h,
+                theme.scale(36), theme.scale_y(598 - theme.RAND_UNTEN), logo_b, logo_h,
                 # nowchannel (Sendername, bis vor die Uhr)
-                theme.scale(136), theme.scale_y(592), w - theme.scale(360),
+                theme.scale(136), theme.scale_y(592 - theme.RAND_UNTEN), w - theme.scale(360),
                 theme.scale_y(28), theme.font(23),
                 # nowtime (Uhrzeit, am rechten Bildrand)
-                w - theme.scale(180), theme.scale_y(592), theme.scale(144),
+                w - theme.scale(180), theme.scale_y(592 - theme.RAND_UNTEN), theme.scale(144),
                 theme.scale_y(28), theme.font(21),
                 # recbadge (Aufnahme-Laufanzeige)
-                theme.scale(136), theme.scale_y(622), theme.scale(220),
+                theme.scale(136), theme.scale_y(622 - theme.RAND_UNTEN), theme.scale(220),
                 theme.scale_y(20), theme.font(14),
                 # videoinfo (Auflösung, rechts)
-                w - theme.scale(180), theme.scale_y(622), theme.scale(144),
+                w - theme.scale(180), theme.scale_y(622 - theme.RAND_UNTEN), theme.scale(144),
                 theme.scale_y(20), theme.font(14),
                 # nowtitle (EPG jetzt, mit Zeiten)
-                theme.scale(136), theme.scale_y(646), w - theme.scale(172),
+                theme.scale(136), theme.scale_y(646 - theme.RAND_UNTEN), w - theme.scale(172),
                 theme.scale_y(28), theme.font(18),
                 # nexttitle (EPG danach)
-                theme.scale(136), theme.scale_y(674), w - theme.scale(172),
+                theme.scale(136), theme.scale_y(674 - theme.RAND_UNTEN), w - theme.scale(172),
                 theme.scale_y(20), theme.font(15),
                 # progress (dünner goldener Balken ueber die ganze Breite)
-                theme.scale(36), theme.scale_y(694), w - theme.scale(72),
+                theme.scale(36), theme.scale_y(694 - theme.RAND_UNTEN), w - theme.scale(72),
                 theme.scale_y(4),
                 # help (Tastenerklärung, ganz unten)
-                theme.scale(36), theme.scale_y(704), w - theme.scale(72),
+                theme.scale(36), theme.scale_y(704 - theme.RAND_UNTEN), w - theme.scale(72),
                 theme.scale_y(14), theme.font(13),
             )
         )
@@ -167,8 +168,8 @@ class StreamPlayerScreen(InfoBarBase, Screen):
                 "ok": self.toggle_infobar,
                 "cancel": self._confirm_switch,
                 "stop": self._confirm_switch,
-                "up": self._confirm_switch,
-                "down": self._confirm_switch,
+                "up": self._hoch,
+                "down": self._runter,
                 "red": self.toggle_recording,
                 "pause": self.toggle_timeshift,
                 "playpause": self.toggle_timeshift,
@@ -220,15 +221,25 @@ class StreamPlayerScreen(InfoBarBase, Screen):
     def play_stream(self, watchdog=True):
         if getattr(self, "_closed", False):
             return  # der Player wurde bereits verlassen
+        url = getattr(self, "streamurl", "")
         try:
-            ref = eServiceReference(int(self.servicetype), 0, self.streamurl)
-            ref.setName(self.streamurl)
-            self.session.nav.playService(ref)
+            # 0.5.42: Ein Sender des Empfaengers ist eine Senderreferenz der Box
+            # (Tuner) — sie geht unveraendert an die Wiedergabe.
+            if dvb.ist_ref(url):
+                self.session.nav.playService(eServiceReference(url))
+            else:
+                ref = eServiceReference(int(self.servicetype), 0, url)
+                ref.setName(url)
+                self.session.nav.playService(ref)
         except Exception:
             pass
+        empfaenger = dvb.ist_ref(url)
         self._load_epg()
         self._show_infobar()
-        if watchdog:
+        # Der Verbindungswaechter passt auf Netz-Stroeme auf. Ein Sender des
+        # Empfaengers hat keine Verbindung, die brechen koennte — und bei
+        # einem Radiosender meldet der Decoder keine Bildgroesse.
+        if watchdog and not empfaenger:
             self._watchdog_start()
             self._end_watch_start()
 
@@ -339,6 +350,23 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         self._epg_now = None
         self._epg_next = None
         self._backup_tried = False
+        # 0.5.42: Bei einem Sender des Empfaengers kommt das Programm aus dem
+        # Programmspeicher der Box (mit dem Tuner); er geht vor.
+        von_empfaenger = dvb.ist_ref(getattr(self, "streamurl", ""))
+        if von_empfaenger and getattr(self, "api", None) is not None:
+            try:
+                listings = (self.api.short_epg(getattr(self, "stream_id", None), limit=2) or {}).get(
+                    "epg_listings", []) or []
+                if listings:
+                    self._epg_now = listings[0]
+                if len(listings) > 1:
+                    self._epg_next = listings[1]
+            except Exception as e:
+                from . import diag
+                diag.log("streamplayer._load_epg (Empfänger): %r" % e)
+            if self._epg_now is not None:
+                self._apply_epg()
+                return
         if not self.stream_id:
             return
         if self._try_backup_epg():
@@ -372,6 +400,15 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         """
         try:
             from . import epgbackup
+            # 0.5.42: Zuerst das Programm des eigenen Empfangs — auch fuer einen
+            # Sender der Anbieter-Line, wenn die Box ihn unter diesem Namen
+            # fuehrt. Der Server kommt nur zum Zug, wenn die Box nichts liefert.
+            from . import dvb
+            von_der_box = dvb.programm_fuer_name(getattr(self, "stream_name", "") or "")
+            if von_der_box:
+                self._backup_tried = True
+                self._epg_setzen(von_der_box)
+                return True
             if not epgbackup.ready():
                 epgbackup.ensure_loaded()
                 return False
@@ -380,21 +417,27 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             now_ev, next_ev = res if res else (None, None)
             if not now_ev:
                 return False
+            self._epg_setzen((now_ev, next_ev))
+            return True
+        except Exception as e:
+            print("[SmartysIPTV] EPG-Cache-Fehler: %r" % e)
+            return False
+
+    def _epg_setzen(self, paar):
+        """Setzt Jetzt/Danach aus (beginn, ende, titel)-Eintraegen."""
+        now_ev, next_ev = paar
+        if now_ev:
             self._epg_now = {
                 "title": now_ev[2],
                 "start_timestamp": str(now_ev[0]),
                 "stop_timestamp": str(now_ev[1]),
             }
-            if next_ev:
-                self._epg_next = {
-                    "title": next_ev[2],
-                    "start_timestamp": str(next_ev[0]),
-                    "stop_timestamp": str(next_ev[1]),
-                }
-            return True
-        except Exception as e:
-            print("[SmartysIPTV] EPG-Cache-Fehler: %r" % e)
-            return False
+        if next_ev:
+            self._epg_next = {
+                "title": next_ev[2],
+                "start_timestamp": str(next_ev[0]),
+                "stop_timestamp": str(next_ev[1]),
+            }
 
     def _apply_epg(self):
         """Setzt Sendername, Titel (mit Sendezeit), Danach-Zeile und Balken."""
@@ -606,6 +649,14 @@ class StreamPlayerScreen(InfoBarBase, Screen):
     # --- Aufnahme (ROT) ---
 
     def toggle_recording(self):
+        if dvb.ist_ref(self.streamurl):
+            # Die Aufnahme des Plugins zeichnet einen Netz-Strom auf. Ein
+            # Sender des Empfaengers gehoert der Box; sie nimmt ihn selbst auf.
+            self.session.open(
+                MessageBox,
+                _("Sender des Empfängers nimmt die Box im normalen Fernsehbetrieb auf."),
+                MessageBox.TYPE_INFO, timeout=8)
+            return
         rec = recorder.get_recorder()
         if rec.recording:
             path = rec.stop()
@@ -625,6 +676,14 @@ class StreamPlayerScreen(InfoBarBase, Screen):
 
     def toggle_timeshift(self):
         """PAUSE = Aufnahme in den Buffer starten; nochmal = Buffer abspielen."""
+        if dvb.ist_ref(self.streamurl):
+            # Der Zeitsprung des Plugins haengt an einer Netz-Aufnahme; ein
+            # Sender des Empfaengers bleibt hier ohne Pause.
+            self.session.open(
+                MessageBox,
+                _("Sender des Empfängers nimmt die Box im normalen Fernsehbetrieb auf."),
+                MessageBox.TYPE_INFO, timeout=8)
+            return
         if not _cfg("timeshift", True):
             return
         if self._timeshift_proc is None:
@@ -724,6 +783,35 @@ class StreamPlayerScreen(InfoBarBase, Screen):
                     MessageBox.TYPE_ERROR, timeout=5)
 
     # --- Beenden ---
+
+    def _hoch(self):
+        """UP: der naechste Sender. Bei einem Sender des Empfaengers sofort
+        (er hat keine Verbindungsgrenze); bei einem Netz-Strom mit der
+        gewohnten Rueckfrage vor dem Umschalten."""
+        self._schalten(True)
+
+    def _runter(self):
+        """DOWN: der vorausgehende Sender (siehe _hoch)."""
+        self._schalten(False)
+
+    def _schalten(self, vorwaerts):
+        try:
+            if not dvb.ist_ref(self.streamurl) or self.api is None:
+                self._confirm_switch()
+                return
+            naechster = self.api.nachbar(self.stream_id, vorwaerts)
+            if not naechster:
+                return
+            self.streamurl = naechster["dvb_ref"]
+            self.stream_id = naechster["stream_id"]
+            from .epgbackup import clean_display_title
+            self.stream_name = clean_display_title(naechster.get("name", ""))
+            self.stream_icon = ""
+            self._logo_sid = None
+            self.play_stream()
+        except Exception as e:
+            from . import diag
+            diag.log("streamplayer._schalten: %r" % e)
 
     def _confirm_switch(self):
         """Kanalwechsel/Beenden: vorher bestätigen, wenn eine Aufnahme läuft."""

@@ -28,6 +28,30 @@ RED = "#ff9b9b"       # Fehler
 BLUE = "#6fa8ff"      # Hinweis
 SELECT_BG = "#2a3550" # Auswahl-Hintergrund (Liste)
 
+# Untere Zeile (Tastenleiste, Fusstexte) in Referenz-Einheiten. Fernseher
+# schneiden den unteren Bildrand oft ab; bei 682 war die Leiste auf manchen
+# Geraeten kaum zu lesen. 0.5.42: alles am unteren Rand steht um dieselben
+# 32 Einheiten hoeher.
+FUSS_Y = 650
+RAND_UNTEN = 32
+
+# Layout der Senderliste in Referenz-Einheiten (1280x720): Listenhoehe,
+# Kartenanfang und das Vorschaufenster (x, Abstand vom Kartenanfang, Breite,
+# Hoehe). previewfit.py misst daraus, wo das Video auf dem Bild stehen muss.
+LIST_H = 432
+KARTE_Y = 146
+VORSCHAU = (808, 2, 422, 237)
+
+
+def liste_geometrie(preview):
+    """(list_x, list_w, karte_w, karte_y) der Senderliste."""
+    karte_y = KARTE_Y
+    if preview:
+        list_x, list_w = 48, 744
+    else:
+        list_x, list_w = 48, 1150
+    return list_x, list_w, list_w + 24, karte_y
+
 # Farbtasten der Fernbedienung (für die Tastenleiste unten)
 TASTE_ROT = "#d9534f"
 TASTE_GRUEN = "#5cb85c"
@@ -122,7 +146,7 @@ def _widget(name, x, y, w, h, groesse, farbe, halign="left", z=2):
     )
 
 
-def tastenleiste(eintraege, y=682, dynamisch=()):
+def tastenleiste(eintraege, y=None, dynamisch=()):
     """Farbige Tasten-Hinweise: [("ROT", "Aufnahme"), (GRÜN", "OK"), …].
 
     Jede Taste bekommt ein farbiges Quadrat mit Kürzel und den Text daneben.
@@ -136,6 +160,8 @@ def tastenleiste(eintraege, y=682, dynamisch=()):
     """
     if not eintraege:
         return ""
+    if y is None:
+        y = FUSS_Y
     dyn = set(d.upper() for d in (dynamisch or ()))
     teile = []
     x = 48
@@ -159,7 +185,7 @@ def tastenleiste(eintraege, y=682, dynamisch=()):
 
 def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
                footer="", epg=False, picon=False, tasten=None, karte=True,
-               tasten_dynamisch=()):
+               tasten_dynamisch=(), liste=True):
     """Baut einen vollständigen Vollbild-Skin.
 
     Alle Koordinaten in Referenz-Einheiten (1280x720) und werden skaliert.
@@ -173,7 +199,7 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
     if list_h is None:
         # Vielfaches der Zeilenhoehe (48), damit unten kein Eintrag
         # angeschnitten wird: 9 Zeilen.
-        list_h = 432
+        list_h = LIST_H
     w, h = osd_size()
 
     teile = []
@@ -204,13 +230,7 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
     teile.append(_flaeche(titel_x + 156, 129, 420, 1, BORDER_HELL, z=2))
 
     # Karte hinter der Liste
-    karte_y = 146
-    if preview:
-        list_x, list_w = 48, 744
-        karte_w = list_w + 24
-    else:
-        list_x, list_w = 48, 1150
-        karte_w = list_w + 24
+    list_x, list_w, karte_w, karte_y = liste_geometrie(preview)
 
     if karte:
         teile.append(_flaeche(list_x - 12, karte_y, karte_w, list_h + 24, BORDER, z=1))
@@ -223,22 +243,25 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
         # Video scheint durch.
         teile.append(
             f'<widget source="session.VideoPicture" render="Pig" '
-            f'position="{scale(808)},{scale_y(karte_y + 2)}" '
-            f'size="{scale(422)},{scale_y(237)}" '
+            f'position="{scale(VORSCHAU[0])},{scale_y(karte_y + VORSCHAU[1])}" '
+            f'size="{scale(VORSCHAU[2])},{scale_y(VORSCHAU[3])}" '
             f'backgroundColor="#ff000000" zPosition="5" />'
         )
         # Uhrzeit oben rechts, über dem Vorschaufenster und so breit wie dieses.
         teile.append(_widget("uhr", 808, 28, 422, 44, 32, TEXT, halign="right"))
 
     # Liste
-    teile.append(
-        f'<widget name="list" position="{scale(list_x)},{scale_y(karte_y + 12)}" '
-        f'size="{scale(list_w)},{scale_y(list_h)}" render="Listbox" '
-        f'itemHeight="{scale_y(48)}" scrollbarMode="showOnDemand" '
-        f'foregroundColor="{TEXT}" foregroundColorSelected="{GOLD}" '
-        f'backgroundColor="{CARD}" backgroundColorSelected="{SELECT_BG}" '
-        f'transparent="1" zPosition="2" />'
-    )
+    # liste=False: ein Bildschirm ohne Liste (zum Beispiel die Paarung) bekommt
+    # kein Listengadget — sonst sucht Enigma2 beim Aufbauen vergeblich danach.
+    if liste:
+        teile.append(
+            f'<widget name="list" position="{scale(list_x)},{scale_y(karte_y + 12)}" '
+            f'size="{scale(list_w)},{scale_y(list_h)}" render="Listbox" '
+            f'itemHeight="{scale_y(48)}" scrollbarMode="showOnDemand" '
+            f'foregroundColor="{TEXT}" foregroundColorSelected="{GOLD}" '
+            f'backgroundColor="{CARD}" backgroundColorSelected="{SELECT_BG}" '
+            f'transparent="1" zPosition="2" />'
+        )
 
     # Senderlogo + Programm des markierten Senders
     if picon:
@@ -298,7 +321,7 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
     if tasten:
         teile.append(tastenleiste(tasten, dynamisch=tasten_dynamisch))
     elif footer:
-        teile.append(_text(48, 678, 1184, 30, footer, 15, MUTED))
+        teile.append(_text(48, FUSS_Y - 4, 1184, 30, footer, 15, MUTED))
 
     if extra_widgets:
         teile.append(extra_widgets)

@@ -34,12 +34,18 @@ find "$PLUGIN_DIR" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || 
 # --- control.tar.gz ---------------------------------------------------------
 mkdir -p "$BUILD/ctrl"
 cp CONTROL/control "$BUILD/ctrl/control"
-# postinst: nach Installation Enigma2 zum Neuladen auffordern
-cat > "$BUILD/ctrl/postinst" << 'EOF'
+# postinst: nach Installation den Smartys-Feed als Softwarequelle eintragen
+# und Enigma2 zum Neuladen auffordern. Liegt CONTROL/postinst vor, wird es
+# verwendet, sonst der einfache Hinweis.
+if [ -f CONTROL/postinst ]; then
+    cp CONTROL/postinst "$BUILD/ctrl/postinst"
+else
+    cat > "$BUILD/ctrl/postinst" << 'EOF'
 #!/bin/sh
 echo "Smartys IPTV installiert. Bitte Enigma2 neu starten (GUI-Neustart)."
 exit 0
 EOF
+fi
 chmod 755 "$BUILD/ctrl/postinst"
 (cd "$BUILD/ctrl" && tar czf "$BUILD/control.tar.gz" .)
 

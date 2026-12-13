@@ -15,6 +15,7 @@ ist auf wenige Kilobyte begrenzt, Verbindungen ohne Daten werden
 geschlossen.
 """
 
+import json
 import secrets
 import threading
 import urllib.parse
@@ -25,6 +26,8 @@ PORT = 8080
 
 # Hoechstlaenge der Eingabe in Bytes — die Formulare brauchen wenige hundert.
 MAX_BODY = 8192
+# Hoechstgroesse einer hochgeladenen Datei (Wiedergabeliste) in Bytes.
+MAX_UPLOAD = 32 * 1024 * 1024
 
 _PAGE = """<!DOCTYPE html>
 <html><head><meta charset="utf-8">
@@ -44,14 +47,15 @@ button { width: 100%; padding: 12px; font-size: 16px; background: #ffc94d;
         color: #0b0e14; border: none; border-radius: 8px; font-weight: 600; }
 .ok { color: #6fcf9f; font-weight: 600; }
 .err { color: #ff9b9b; font-weight: 600; }
+.up { border-top: 1px solid #232c42; margin-top: 20px; padding-top: 12px; }
+.uph { margin: 0; }
+.upstatus { min-height: 20px; color: #e8eefc; margin: 8px 0 0; }
 </style></head><body>
 <div class="card">
   <h1>__TITLE__</h1>
   <p>__HINT__</p>
-  <form method="post">
-    __FORM__
-    <button type="submit">__BUTTON__</button>
-  </form>
+  __FORMULAR__
+  __UPLOAD__
   __STATUS__
 </div></body></html>"""
 
@@ -64,6 +68,8 @@ _STANDARD = {
     "placeholder": _("Passwort"),
     "button": _("Entsperren"),
     "form": "",
+    "upload_hint": _("Datei auswählen und hochladen."),
+    "upload_button": _("Hochladen"),
 }
 _params = dict(_STANDARD)
 
@@ -76,6 +82,10 @@ _thread = None
 _callback = None
 # Zugangswort der laufenden Sitzung (leer, solange kein Server laeuft).
 _token = ""
+# Datei-Upload: Callback (dateiname, text) -> (ok, meldung); None = kein Upload.
+_upload = None
+# True: die Seite zeigt nur den Upload, kein Textformular.
+_nur_upload = False
 
 
 def _form_html():
@@ -95,13 +105,65 @@ def _form_html():
     return "".join(teile)
 
 
+def _js_text(text):
+    """Ein Text als JavaScript-Zeichenkette (mit Anfuehrungszeichen)."""
+    return json.dumps(str(text), ensure_ascii=False)
+
+
+def _formular_html():
+    """Das Textformular; bei einer reinen Upload-Seite bleibt es weg."""
+    if _nur_upload:
+        return ""
+    return ('<form method="post">%s<button type="submit">%s</button></form>'
+            % (_form_html(), _params["button"]))
+
+
+def _upload_html():
+    """Datei-Auswahl mit Hochladen-Knopf.
+
+    Der Browser schickt die Datei als Rohdaten an dieselbe Adresse (mit
+    Dateiname als Abfrage); so braucht es kein Zerlegen von Formulardaten
+    und es funktioniert auf Handys wie auf Rechnern.
+    """
+    if not _upload:
+        return ""
+    return (
+        '<div class="up"><p class="uph">%s</p>'
+        '<input type="file" id="datei" accept=".m3u,.m3u8,text/plain,'
+        'application/vnd.apple.mpegurl,audio/x-mpegurl,audio/mpegurl">'
+        '<button type="button" id="senden">%s</button>'
+        '<p id="up_status" class="upstatus"></p></div>'
+        '<script>'
+        'function meldung(t){var b=document.getElementById("senden");'
+        'b.disabled=false;b.textContent=%s;'
+        'document.getElementById("up_status").textContent=t;}'
+        'function hochladen(){'
+        'var f=document.getElementById("datei").files[0];'
+        'if(!f){meldung(%s);return;}'
+        'var b=document.getElementById("senden");b.disabled=true;b.textContent="…";'
+        'var x=new XMLHttpRequest();'
+        'x.open("POST",location.pathname+"?upload="+encodeURIComponent(f.name));'
+        'x.setRequestHeader("Content-Type","application/octet-stream");'
+        'x.onload=function(){try{meldung(JSON.parse(x.responseText).text);}'
+        'catch(e){meldung(%s);}};'
+        'x.onerror=function(){meldung(%s);};'
+        'x.send(f);}'
+        'document.getElementById("senden").addEventListener("click",hochladen);'
+        '</script>'
+        % (_params["upload_hint"], _params["upload_button"], _js_text(_params["upload_button"]),
+           _js_text(_("Wähle zuerst eine Datei aus.")),
+           _js_text(_("Hochladen fehlgeschlagen — erneut versuchen.")),
+           _js_text(_("Hochladen fehlgeschlagen — erneut versuchen."))))
+
+
 class _Handler(BaseHTTPRequestHandler):
     timeout = 10  # eine Verbindung, von der nichts kommt, nicht ewig halten
 
     def _page(self, status):
         html = _PAGE
         werte = dict(_params)
-        werte["form"] = _form_html()
+        werte["formular"] = _formular_html()
+        werte["upload"] = _upload_html()
         for key, val in werte.items():
             html = html.replace("__%s__" % key.upper(), val)
         return html.replace("__STATUS__", status)
@@ -139,6 +201,10 @@ class _Handler(BaseHTTPRequestHandler):
         if not self._berechtigt():
             self._kurz(404, _("Nicht gefunden"))
             return
+        abfrage = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        if "upload" in abfrage:
+            self._hochladen(abfrage["upload"][0])
+            return
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -165,6 +231,39 @@ class _Handler(BaseHTTPRequestHandler):
             status = '<p class="err">Fehler &mdash; versuche es erneut.</p>'
         self._respond(self._page(status))
 
+    def _hochladen(self, name):
+        """Empfaengt eine Datei als Rohdaten und reicht sie dem Bildschirm weiter.
+
+        Antwort immer als JSON {"ok": …, "text": …}; die Seite zeigt den Text.
+        """
+        if not _upload:
+            self._kurz(404, _("Nicht gefunden"))
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            length = -1
+        if length < 0 or length > MAX_UPLOAD:
+            self._kurz(413, _("Datei zu groß"))
+            return
+        daten = self.rfile.read(length) if length > 0 else b""
+        try:
+            ok, meldung = _upload(name, daten.decode("utf-8", "replace"))
+        except Exception as e:
+            ok, meldung = False, str(e)[:120]
+        antwort = json.dumps({"ok": bool(ok), "text": meldung}, ensure_ascii=False)
+        daten = antwort.encode("utf-8")
+        self.close_connection = True
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(daten)))
+        self.end_headers()
+        try:
+            self.wfile.write(daten)
+        except Exception:
+            pass
+
     def _respond(self, html):
         data = html.encode("utf-8")
         self.send_response(200)
@@ -179,15 +278,20 @@ class _Handler(BaseHTTPRequestHandler):
 
 
 def start(callback, title=None, hint=None, field_type=None,
-          placeholder=None, button=None, fields=None):
+          placeholder=None, button=None, fields=None, upload=None,
+          nur_upload=False):
     """Startet den Server in einem Daemon-Thread. Rückgabe: Port.
 
     fields: optionale Liste [(name, label, typ, placeholder), ...] fuer ein
     Formular mit mehreren Feldern. Der Callback bekommt dann ein dict
     {name: wert} statt eines einzelnen Strings. Die gueltige Adresse steht
     danach in urls() (sie traegt das Zugangswort dieser Sitzung).
+
+    upload: Callback (dateiname, text) -> (ok, meldung) fuer eine Datei, die
+    im Browser ausgewaehlt und hochgeladen wird; die Seite bekommt dafuer
+    eine Datei-Auswahl. nur_upload=True blendet das Textformular aus.
     """
-    global _server, _thread, _callback, _fields, _token
+    global _server, _thread, _callback, _fields, _token, _upload, _nur_upload
     stop()
     # Zugangswort je Sitzung neu wuerfeln: es steht nur in der Adresse auf
     # dem Fernseher (QR-Code), nirgends sonst.
@@ -203,9 +307,19 @@ def start(callback, title=None, hint=None, field_type=None,
         _params["field_type"] = field_type
     if placeholder is not None:
         _params["placeholder"] = placeholder
+    if nur_upload:
+        # Reines Hochladen: ohne eigene Vorgaben passen die Worte zur Datei,
+        # nicht zum Passwort.
+        _params["title"] = title or _("Wiedergabeliste hochladen")
+        _params["hint"] = hint or _("Datei auswählen und hochladen.")
+    if nur_upload and upload is None:
+        # Ohne Empfangs-Routine gaebe es eine Seite ohne Dateiauswahl.
+        raise ValueError("nur_upload braucht eine Empfangs-Routine (upload=)")
     if button is not None:
         _params["button"] = button
     _callback = callback
+    _upload = upload
+    _nur_upload = bool(nur_upload)
     _server = HTTPServer(("0.0.0.0", PORT), _Handler)
     _thread = threading.Thread(target=_server.serve_forever, daemon=True)
     _thread.start()
@@ -213,10 +327,12 @@ def start(callback, title=None, hint=None, field_type=None,
 
 
 def stop():
-    global _server, _thread, _callback, _fields, _token
+    global _server, _thread, _callback, _fields, _token, _upload, _nur_upload
     _callback = None
     _fields = None
     _token = ""
+    _upload = None
+    _nur_upload = False
     if _server is not None:
         try:
             _server.shutdown()

@@ -13,6 +13,7 @@ durchsichtig.
 """
 
 import os
+import re
 import subprocess
 import threading
 import urllib.request
@@ -68,6 +69,101 @@ def _ist_png(pfad):
 
 def has_logo(stream_id):
     return _ist_png(logo_path(stream_id))
+
+
+# --- Picons des Receivers ---------------------------------------------------
+# Enigma2 legt die Senderlogos der eigenen Sender (Picons) in einem Ordner
+# „picon“ ab, auf der Box oder auf einem Datentraeger. Die Datei heißt wie die
+# Senderadresse (Felder mit Unterstrich) oder wie der Sendername in
+# Kleinbuchstaben — dieselben Formen sucht der Picon-Renderer von Enigma2.
+# Die Platzhalter („default.png“) der Skins sind keine Senderlogos.
+PICON_ENDUNGEN = (".png", ".jpg")
+_SCHLECHTE_ZEICHEN = str.maketrans({z: "_" for z in '\\/:*?"<>|'})
+_QLITAET_AM_ENDE = re.compile(r"(fhd|uhd|hd|sd|4k)$")
+_ordner = None
+
+
+def picon_ordner():
+    """Vorhandene Picon-Ordner des Receivers (einmal je Lauf ermittelt)."""
+    global _ordner
+    if _ordner is not None:
+        return _ordner
+    import glob
+    erg = []
+    kandidaten = (["/usr/share/enigma2/picon", "/data/picon"]
+                  + sorted(glob.glob("/media/*/picon")) + sorted(glob.glob("/mnt/*/picon")))
+    for pfad in kandidaten:
+        try:
+            namen = os.listdir(pfad)
+        except OSError:
+            continue
+        if any(n.lower().endswith(PICON_ENDUNGEN) and n.lower() != "default.png"
+               for n in namen):
+            erg.append(pfad)
+    _ordner = erg
+    return erg
+
+
+def _picon_namen(ref, name):
+    """Dateinamen (ohne Endung), unter denen das Picon eines Senders liegen
+    kann: Senderadresse in den Formen des Renderers, dann der Name."""
+    erg = []
+
+    def dazu(wert):
+        wert = str(wert or "").strip()
+        if wert and wert not in erg:
+            erg.append(wert)
+    felder = str(ref or "").split(":", 10)[:10]
+    if len(felder) >= 10:
+        dazu("_".join(felder))
+        if not felder[6].endswith("0000"):
+            f = list(felder)
+            f[6] = f[6][:-4] + "0000"  # Unter-Netz aus dem Namensraum
+            dazu("_".join(f))
+    sauber = str(name or "").translate(_SCHLECHTE_ZEICHEN).strip().rstrip(". ").lower()
+    if sauber and "sid 0x" not in sauber:
+        legacy = re.sub(r"[^a-z0-9]", "", sauber.replace("&", "and").replace("+", "plus").replace("*", "star"))
+        for stamm in (sauber, legacy):
+            dazu(stamm)
+            ohne = _QLITAET_AM_ENDE.sub("", stamm).strip()
+            if ohne:
+                dazu(ohne)
+    return erg
+
+
+def lokales_logo(ref, name, ordner=None):
+    """Pfad zum Picon eines eigenen Senders der Box, oder None."""
+    try:
+        namen = _picon_namen(ref, name)
+        for pfad in (picon_ordner() if ordner is None else ordner):
+            for stamm in namen:
+                for endung in PICON_ENDUNGEN:
+                    datei = os.path.join(pfad, stamm + endung)
+                    if os.path.isfile(datei):
+                        return datei
+    except Exception:
+        pass
+    return None
+
+
+def _aus_datei(quelle, ziel):
+    """Übernimmt eine Bilddatei des Receivers (Picon) als PNG in den Cache."""
+    try:
+        with open(quelle, "rb") as f:
+            data = f.read()
+        if not data:
+            return None
+        if data[:8] != PNG_KENNUNG:
+            data = _ffmpeg_to_png(data, ziel[:-4])
+        if not data or data[:8] != PNG_KENNUNG:
+            return None
+        tmp = ziel + ".part"
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, ziel)
+        return ziel
+    except Exception:
+        return None
 
 
 def _ffmpeg_bild(quelle, ziel, filter_=None):
@@ -149,6 +245,9 @@ def _download(icon_url, stream_id, size=None):
         except OSError:
             pass
     _ensure_cache()
+    if os.path.isfile(str(icon_url)):
+        # Ein Picon des Receivers liegt als Datei vor, nicht als Adresse.
+        return _aus_datei(icon_url, path)
     try:
         with _lock:
             if icon_url in _failed:

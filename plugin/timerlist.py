@@ -60,8 +60,9 @@ class TimerListScreen(Screen):
                                     p["password"]))
         # Nach dem Schliessen der Uebersicht die Timer-Liste auffrischen —
         # dort koennen neue Eintraege dazugekommen sein.
-        self.session.openWithCallback(lambda _x: self._refresh(),
-                                       EpgOverviewScreen, api, cfg)
+        self.session.openWithCallback(
+            lambda *_a, **_k: self._refresh(),  # schliesst ohne Argument
+            EpgOverviewScreen, api, cfg)
 
     def _refresh(self):
         pending = recorder.get_scheduler().pending()

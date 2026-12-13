@@ -111,7 +111,7 @@ def _skin(name, footer, qr=False, qr_rechts=False, config_h=None):
         theme.scale(48), theme.scale_y(620), theme.scale(1184), theme.scale_y(30),
         theme.font(16), theme.MUTED,
         footer,
-        theme.scale(48), theme.scale_y(678), theme.scale(1184), theme.scale_y(30),
+        theme.scale(48), theme.scale_y(theme.FUSS_Y - 4), theme.scale(1184), theme.scale_y(30),
         theme.font(15), theme.MUTED, theme.BG,
     ))
 

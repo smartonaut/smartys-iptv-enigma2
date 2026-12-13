@@ -129,8 +129,21 @@ class CategoryListScreen(Screen):
         verschwinden.
         """
         pos = {n: i for i, n in enumerate(self._order())}
+
+        # 0.5.42: Die Bouquets des Empfaengers stehen immer ganz oben, in der
+        # Reihenfolge der Box — sie sind auf der Box zu Hause und wenige.
+        try:
+            from . import dvb
+            eigene = dvb.auswahl(self.cfg)[0]
+        except Exception:
+            eigene = []
+        eigene_pos = {dvb.VORSILBE + k: i for i, k in enumerate(eigene)}
+
         def key(c):
             name = c.get("category_name", "?")
+            kennung = str(c.get("category_id", ""))
+            if kennung in eigene_pos:
+                return (-1, eigene_pos[kennung], "")
             if name in pos:
                 return (0, pos[name], "")
             return (1, 0, name.casefold())
@@ -375,11 +388,18 @@ class CategoryListScreen(Screen):
             self._hide_all()
 
     def _build_api(self):
+        # 0.5.41: Eine gewaehlte eigene Wiedergabeliste (M3U) kommt vor dem Anbieter.
+        from . import playlist
+        from . import dvb
+        eigene = playlist.api_fuer(self.cfg)
+        if eigene is not None:
+            return dvb.umhuellen(self.cfg, eigene)
         providers = self.cfg.providers()
         if not providers:
-            return None
+            return dvb.umhuellen(self.cfg, None)
         p = providers[0]
-        return XtreamApi(Credentials(p["server_url"], p["username"], p["password"]))
+        return dvb.umhuellen(self.cfg, XtreamApi(
+            Credentials(p["server_url"], p["username"], p["password"])))
 
     def _load(self):
         if not self.api:

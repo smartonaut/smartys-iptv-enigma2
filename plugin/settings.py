@@ -94,6 +94,31 @@ class SettingsScreen(Screen):
             % SORT_NAMEN.get(modus, SORT_NAMEN["original"]),
             ("sort", None)))
 
+        # 0.5.41: Eigene Wiedergabeliste (M3U) — der Ordner auf der Box steht
+        # hier im Bild, damit man weiss, wohin die Datei gehoert.
+        from . import playlist
+        anzahl = len(playlist.dateien())
+        entries.append((
+            _("Eigene Wiedergabeliste (M3U):  %s  ·  %s")
+            % (playlist.ORDNER,
+               _("eine Datei") if anzahl == 1 else _("%d Dateien") % anzahl),
+            ("playlist", None)))
+
+        # 0.5.42: Sender des eigenen Empfangs (Bouquets der Box)
+        from . import dvb
+        try:
+            bouquets = dvb.bouquets()
+        except Exception:
+            bouquets = []
+        gewaehlt = dvb.auswahl(self.cfg)[0]
+        if bouquets:
+            entries.append((
+                _("Sender des Empfängers:  %d von %d Bouquets  (OK = wählen)")
+                % (len(gewaehlt), len(bouquets)), ("dvb", None)))
+        else:
+            entries.append((_("Sender des Empfängers:  keine Liste auf der Box gefunden"),
+                            ("dvb", None)))
+
         # Ausgeblendete Gruppen — je Bereich getrennt gezaehlt
         anzahl = sum(len(v) for v in self._versteckte().values())
         if anzahl:
@@ -140,6 +165,18 @@ class SettingsScreen(Screen):
         if art == "line":
             self._line_aktualisieren()
             return
+        if art == "playlist":
+            self._playlists_zeigen()
+            return
+        if art == "dvb":
+            # Bouquets und Sender des Empfaengers waehlen; danach die Zeile
+            # neu aufbauen, damit die Zahl stimmt.
+            from .dvbwahl import DvbWahlScreen
+            # Der Rueckruf kommt ohne Argument, wenn das Menue mit EXIT
+            # schliesst — eine Funktion mit Pflichtfeld liess Enigma2 abstuerzen.
+            self.session.openWithCallback(
+                lambda *_a, **_k: self._rebuild(), DvbWahlScreen)
+            return
         if art == "wanip":
             self._refresh_wan_ip()
             return
@@ -173,6 +210,16 @@ class SettingsScreen(Screen):
         epgbackup.ensure_loaded()
         self["status"].setText(
             _("EPG- und Logo-Cache gelöscht. EPG wird neu geladen."))
+
+    def _playlists_zeigen(self):
+        """OK auf der Zeile der eigenen Wiedergabeliste: neu einlesen und melden."""
+        from . import playlist
+        eigene = playlist.dateien()
+        if not eigene:
+            self["status"].setText(_(
+                "Noch keine Datei. Im Pairing hochladen (Handy oder PC) oder per FTP in den Ordner legen."))
+            return
+        self["status"].setText(_("Gefunden: %s") % ", ".join(name for name, _pfad in eigene))
 
     def _line_aktualisieren(self):
         """0.5.18: Die Line testen und das Ergebnis klar melden.

@@ -12,6 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Smartys IPTV\n"
 
+
 msgid "\n\nWiederholt sich jede Woche am %s um %s."
 msgstr "\n\nRepeats every week on %s at %s."
 
@@ -29,6 +30,9 @@ msgstr "  ↻ daily"
 
 msgid "  ↻ wöchentlich"
 msgstr "  ↻ weekly"
+
+msgid "%d Dateien"
+msgstr "%d files"
 
 msgid "%d Episoden"
 msgstr "%d episodes"
@@ -78,6 +82,12 @@ msgstr "%d results for “%s”"
 msgid "%d geplante Aufnahme(n) — OK zum Abbrechen"
 msgstr "%d scheduled recording(s) — OK to cancel"
 
+msgid "%d von %d Bouquets übernommen"
+msgstr "%d of %d bouquets adopted"
+
+msgid "%d von %d Sendern übernommen"
+msgstr "%d of %d channels adopted"
+
 msgid "%s ist jetzt Favorit"
 msgstr "%s is now a favourite"
 
@@ -107,6 +117,9 @@ msgstr "All groups visible again"
 
 msgid "Alle aus/an"
 msgstr "All off/on"
+
+msgid "Alles übernehmen"
+msgstr "Adopt all"
 
 msgid "Alphabetisch A-Z"
 msgstr "Alphabetical A-Z"
@@ -156,6 +169,9 @@ msgstr "Recordings now go to: %s"
 msgid "Aufnahmeverzeichnis"
 msgstr "Recording folder"
 
+msgid "Aus"
+msgstr "Off"
+
 msgid "Ausblenden"
 msgstr "Hide"
 
@@ -204,6 +220,15 @@ msgstr "Next:  %s"
 msgid "Danach:  %s  %s"
 msgstr "Next:  %s  %s"
 
+msgid "Das ist keine Wiedergabeliste (M3U). Die Datei muss mit #EXTM3U beginnen."
+msgstr "This is not a playlist (M3U). The file must start with #EXTM3U."
+
+msgid "Datei auswählen und hochladen."
+msgstr "Choose a file and upload it."
+
+msgid "Datei zu groß"
+msgstr "File too large"
+
 msgid "Deine Line erlaubt %d Verbindungen. Während der Aufnahme bleiben %d zum Schauen übrig — du kannst also weiter umschalten."
 msgstr "Your line allows %d connections. While recording, %d remain for watching — so you can keep switching."
 
@@ -224,6 +249,12 @@ msgstr "Demo mode — public channels (no line)"
 
 msgid "Der Einstieg erscheint künftig unter: %s.\n\nDas wirkt erst nach einem Neuladen der Oberfläche. Jetzt neu laden?"
 msgstr "The entry will appear under: %s.\n\nThis takes effect after the interface is reloaded. Reload now?"
+
+msgid "Der Ordner für Wiedergabelisten konnte nicht angelegt werden."
+msgstr "The folder for playlists could not be created."
+
+msgid "Die Datei ist zu groß (höchstens 32 MB)."
+msgstr "The file is too large (32 MB at most)."
 
 msgid "Diese Gruppen sind ausgeblendet:\n\n%s\n\nAlle wieder einblenden?"
 msgstr "These groups are hidden:\n\n%s\n\nShow all again?"
@@ -246,11 +277,38 @@ msgstr "EPG and logo cache deleted. EPG will be reloaded."
 msgid "EPG-Übersicht"
 msgstr "EPG overview"
 
+msgid "Eigene M3U-Datei auswählen und hochladen — sie erscheint dann im Hauptmenü unter „Wiedergabeliste“ und ist ohne Line und ohne Panel nutzbar."
+msgstr "Choose your own M3U file and upload it — it then appears in the main menu under “Playlist” and works without a line and without the panel."
+
+msgid "Eigene Wiedergabeliste (M3U):  %s  ·  %s"
+msgstr "Own playlist (M3U):  %s  ·  %s"
+
+msgid "Eigene Wiedergabeliste auf der Box gefunden: %s"
+msgstr "Own playlist found on the receiver: %s"
+
+msgid "Eigener Empfang"
+msgstr "Own reception"
+
+msgid "Eigener Empfang übernommen (%s) · Live-TV öffnen"
+msgstr "Own reception adopted (%s) · open Live TV"
+
+msgid "Eigener Empfang — %s"
+msgstr "Own reception — %s"
+
+msgid "Ein"
+msgstr "On"
+
+msgid "Ein/aus"
+msgstr "On/off"
+
 msgid "Einblenden"
 msgstr "Show"
 
 msgid "Eine Aufnahme belegt eine Verbindung deiner Line. Lässt die Line nur eine zu, kann während der Aufnahme kein anderer Sender geschaut werden."
 msgstr "A recording uses one connection of your line. If the line allows only one, no other channel can be watched while recording."
+
+msgid "Eine Wiedergabeliste hat kein Anbieter-Konto."
+msgstr "A playlist has no provider account."
 
 msgid "Eingabe"
 msgstr "Input"
@@ -260,6 +318,9 @@ msgstr "Input too long"
 
 msgid "Einstellungen"
 msgstr "Settings"
+
+msgid "Empfänger"
+msgstr "Receiver"
 
 msgid "Endlos (bis manuell gestoppt)"
 msgstr "Open-ended (until stopped manually)"
@@ -303,6 +364,9 @@ msgstr "Search movies + series"
 msgid "Filme + Serien durchsuchen — „%s“"
 msgstr "Search movies + series — “%s”"
 
+msgid "Filme und Serien brauchen eine Anbieter-Line. Eigener Empfang und eigene Wiedergabelisten laufen auch ohne Line."
+msgstr "Movies and series need a provider line. Own reception and own playlists also work without a line."
+
 msgid "Filme und Serien werden noch geladen — gleich nochmal"
 msgstr "Movies and series are still loading — try again shortly"
 
@@ -315,8 +379,14 @@ msgstr "GREEN = Unlock   ·   EXIT = Back"
 msgid "GRÜN = Speichern   ·   EXIT = Zurück"
 msgstr "GREEN = Save   ·   EXIT = Back"
 
+msgid "Gefunden: %s"
+msgstr "Found: %s"
+
 msgid "Geplante Aufnahmen"
 msgstr "Scheduled recordings"
+
+msgid "Gespeichert als %s — %d Sender in %d Gruppen"
+msgstr "Saved as %s — %d channels in %d groups"
 
 msgid "Gesperrt — Sicherheits-Passwort eingeben"
 msgstr "Locked — enter security password"
@@ -347,6 +417,15 @@ msgstr "Today"
 
 msgid "Heutige Sendungen"
 msgstr "Today's programmes"
+
+msgid "Hochgeladen: %s"
+msgstr "Uploaded: %s"
+
+msgid "Hochladen"
+msgstr "Upload"
+
+msgid "Hochladen fehlgeschlagen — erneut versuchen."
+msgstr "Upload failed — try again."
 
 msgid "IMDb %s"
 msgstr "IMDb %s"
@@ -396,8 +475,17 @@ msgstr "No line saved."
 msgid "Keine Playlist zugewiesen"
 msgstr "No playlist assigned"
 
+msgid "Keine Sender"
+msgstr "No channels"
+
 msgid "Keine Sender gefunden"
 msgstr "No channels found"
+
+msgid "Keine Sender in diesem Bouquet gefunden"
+msgstr "No channels found in this bouquet"
+
+msgid "Keine Senderliste auf der Box gefunden"
+msgstr "No channel list found on the receiver"
 
 msgid "Keine geplanten Aufnahmen."
 msgstr "No scheduled recordings."
@@ -447,6 +535,9 @@ msgstr "Line password missing"
 msgid "Line: %s"
 msgstr "Line: %s"
 
+msgid "Links: Pairing mit dem Smartys-Kundenbereich\nRechts: eigene Wiedergabeliste hochladen\n(QR-Code mit dem Handy scannen oder Adresse eingeben)"
+msgstr "Left: pairing with the Smartys customer area\nRight: upload your own playlist\n(scan the QR code with your phone or enter the address)"
+
 msgid "Live-TV"
 msgstr "Live TV"
 
@@ -467,6 +558,9 @@ msgstr "Menu"
 
 msgid "Mit dem Panel verbinden"
 msgstr "Connect to panel"
+
+msgid "Mit dem Panel verbinden — oder eigene Wiedergabeliste hochladen"
+msgstr "Connect to the panel — or upload your own playlist"
 
 msgid "Morgen"
 msgstr "Tomorrow"
@@ -492,11 +586,17 @@ msgstr "Not writable — please choose another folder"
 msgid "Nicht gefunden"
 msgstr "Not found"
 
+msgid "Nicht gespeichert: %s"
+msgstr "Not saved: %s"
+
 msgid "Nicht verbunden"
 msgstr "Not connected"
 
 msgid "Nichts ausgeblendet"
 msgstr "Nothing hidden"
+
+msgid "Noch keine Datei. Im Pairing hochladen (Handy oder PC) oder per FTP in den Ordner legen."
+msgstr "No file yet. Upload one under Pairing (phone or PC) or copy it into the folder via FTP."
 
 msgid "OK = Abspielen   ·   EXIT = Zurück"
 msgstr "OK = Play   ·   EXIT = Back"
@@ -509,6 +609,12 @@ msgstr "OK = Episodes   ·   YELLOW = Trailer"
 
 msgid "OK = Info    ROT = Aufnahme    PAUSE = Timeshift    EXIT = Zurück"
 msgstr "OK = Info    RED = Record    PAUSE = Timeshift    EXIT = Back"
+
+msgid "OK = Sender dieses Bouquets zeigen"
+msgstr "OK = show the channels of this bouquet"
+
+msgid "OK oder EXIT = zurück zu den Bouquets"
+msgstr "OK or EXIT = back to the bouquets"
 
 msgid "OK — %d Provider geladen"
 msgstr "OK — %d providers loaded"
@@ -537,6 +643,9 @@ msgstr "Wrong password — line stays encrypted"
 msgid "Passwort übers Handy eingeben:"
 msgstr "Enter the password on your phone:"
 
+msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code links mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\nGELB = Pairing löschen    GRÜN = Schließen\n\nEigene Wiedergabeliste (M3U) — ohne Line, ohne Panel:\nOrdner auf der Box:  %s\nVom PC oder Handy hochladen (QR-Code rechts):  %s"
+msgstr "Player ID:  %s\nPassword:   %s\n\n1. Scan the QR code on the left with your phone\n   (or open panel.smartys.tech in a browser)\n2. Assign a playlist\n3. Press RED (Connect) here\nYELLOW = Delete pairing    GREEN = Close\n\nOwn playlist (M3U) — without a line, without the panel:\nFolder on the receiver:  %s\nUpload from PC or phone (QR code on the right):  %s"
+
 msgid "Player-ID:  %s\nPasswort:   %s\n\n1. QR-Code mit dem Handy scannen\n   (oder panel.smartys.tech im Browser öffnen)\n2. Playlist zuweisen\n3. Hier ROT (Verbinden) drücken\n\nGELB = Pairing löschen    GRÜN = Schließen"
 msgstr "Player ID:  %s\nPassword:   %s\n\n1. Scan the QR code with your phone\n   (or open panel.smartys.tech in a browser)\n2. Assign a playlist\n3. Press RED here (Connect)\n\nYELLOW = Delete pairing    GREEN = Close"
 
@@ -548,6 +657,30 @@ msgstr "Provider order"
 
 msgid "Schreibbar"
 msgstr "Writable"
+
+msgid "Schreiben fehlgeschlagen: %s"
+msgstr "Writing failed: %s"
+
+msgid "Seite ist nur erreichbar, solange dieser Bildschirm offen ist"
+msgstr "The page is reachable only while this screen is open"
+
+msgid "Sender"
+msgstr "Channel"
+
+msgid "Sender des Empfängers für den Player wählen"
+msgstr "Choose the receiver's own channels for the player"
+
+msgid "Sender des Empfängers haben kein Anbieter-Konto"
+msgstr "The receiver's own channels have no provider account"
+
+msgid "Sender des Empfängers nimmt die Box im normalen Fernsehbetrieb auf."
+msgstr "The receiver's own channels are recorded by the box itself in normal TV mode."
+
+msgid "Sender des Empfängers:  %d von %d Bouquets  (OK = wählen)"
+msgstr "Receiver's own channels:  %d of %d bouquets  (OK = choose)"
+
+msgid "Sender des Empfängers:  keine Liste auf der Box gefunden"
+msgstr "Receiver's own channels:  no list found on the receiver"
 
 msgid "Sender konnten nicht geladen werden: %s"
 msgstr "Channels could not be loaded: %s"
@@ -684,17 +817,32 @@ msgstr "The EPG does not go further (%s)"
 msgid "Wiedergabe fehlgeschlagen: %s"
 msgstr "Playback failed: %s"
 
+msgid "Wiedergabeliste"
+msgstr "Playlist"
+
+msgid "Wiedergabeliste hochladen"
+msgstr "Upload playlist"
+
+msgid "Wiedergabeliste: %s"
+msgstr "Playlist: %s"
+
 msgid "Wiederholen"
 msgstr "Repeat"
 
 msgid "Willst du den Player wirklich beenden?"
 msgstr "Really quit the player?"
 
+msgid "Wähle zuerst eine Datei aus."
+msgstr "Choose a file first."
+
 msgid "Zertifikatsprüfung bei HTTPS-Lines"
 msgstr "Certificate check for HTTPS lines"
 
 msgid "Zurück"
 msgstr "Back"
+
+msgid "eine Datei"
+msgstr "one file"
 
 msgid "gemerkte Sender"
 msgstr "saved channels"
@@ -707,6 +855,9 @@ msgstr "up"
 
 msgid "nach unten"
 msgstr "down"
+
+msgid "nicht anlegbar"
+msgstr "cannot be created"
 
 msgid "python3-cryptography fehlt — bitte per opkg installieren"
 msgstr "python3-cryptography missing — please install with opkg"

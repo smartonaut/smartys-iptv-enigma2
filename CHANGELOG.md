@@ -1,5 +1,36 @@
 # Changelog
 
+## [0.5.44] — 13.12.2026
+
+Erste veröffentlichte Fassung seit 0.5.40. Sie enthält alle Änderungen der
+Fassungen 0.5.41 bis 0.5.44.
+
+### Eigener Software-Feed (0.5.43, 0.5.44)
+- Der Player trägt sich beim Installieren selbst als Softwarequelle in der Box ein (`/etc/opkg/<arch>-smartys-secret-feed.conf`). Die Box erkennt die Architektur und die openATV-Version von selbst und nimmt die passende Feed-Adresse.
+- Dadurch steht der Player in der Erweiterungsliste der Box ganz normal drin — wie jedes andere Plugin — und Updates kommen direkt aus dem Feed, ohne dass eine Datei von Hand kopiert werden muss.
+- Der Feed liegt auf einer eigenen Adresse, die bewusst nirgends öffentlich genannt wird. Er ist auch für Suchmaschinen gesperrt.
+- Der Name der Feed-Quelle endet bewusst auf `-secret-feed.conf`: openATV nimmt in seine Sicherung nur Dateien mit diesem Muster auf. Mit einem anderen Namen war die Quelle nach einem Image-Update weg und openATV fand den Player nicht mehr. So steckt die Quelle in jeder Sicherung der Box.
+- Im Feed liegen die letzten drei Fassungen des Players. Ein kleines Skript aus dem Feed holt die gewünschte Fassung und installiert sie über die aktuelle — für den Fall, dass eine neue Fassung etwas mitbringt, das nicht passt.
+
+### Eigener Empfang (Sender der Box) (0.5.42)
+- Die Sender des Empfängers (Satellit, Kabel, Antenne) lassen sich jetzt mit einem Klick in den Player übernehmen. Sie stehen dann als eigene Gruppen neben den Gruppen des Anbieters — auch ohne Line.
+- Senderlogos für die eigenen Bouquets: nur das Picon, das der Receiver selbst im Ordner `picon` bereithält — ohne jeden Zugriff auf die Line, damit die eigenen Bouquets keinen Datenverkehr erzeugen. Die Vorschau sitzt auf Receivern mit anderem Bildmaß automatisch im Rahmen.
+- Zur Wahl: Einstellungen → „Sender des Empfängers“. Dort jedes Bouquet einzeln ein- oder ausschalten, GRÜN übernimmt alles auf einmal, OK zeigt die Sender eines Bouquets, um einzelne davon auszunehmen.
+- Die Video-Vorschau in der Senderliste passt sich von selbst an den Empfänger an: Das Plugin misst, in welchem Maßstab der Receiver sein Menü zeigt, und setzt das Video-Fenster genau in den Rahmen. Auf Empfängern, die Menü und Video bei 1080p unterschiedlich skalieren, stand das Video bisher neben dem Rahmen.
+- In der Senderliste gelten für diese Sender die gewohnten Möglichkeiten: Sortierung, Favoriten, Gruppen ein- und ausblenden, Vorschau.
+- Im Player schaltet UP und DOWN bei diesen Sendern sofort auf den nächsten Sender der Gruppe.
+- Das Programm kommt zuerst vom eigenen Empfang, über den Empfänger. Das gilt auch für Sender aus einer Anbieter-Line, wenn die Box sie unter diesem Namen führt. Der Server liefert nur noch, was der eigene Empfang nicht hat.
+- Aufnahme und Pause gibt es für die Sender des Empfängers im normalen Fernsehbetrieb der Box.
+
+### Eigene Wiedergabeliste (M3U) (0.5.41)
+- Die eigene M3U-Datei kann jetzt direkt auf die Box. Sie wird ohne Line und ohne Panel geöffnet und erscheint im Hauptmenü als eigener Eintrag „Wiedergabeliste“.
+- Der Ordner dafür steht in den Einstellungen und im Pairing-Bildschirm: `/etc/enigma2/smartysiptv-playlist`. Wer mag, legt die Datei dort selbst ab (z. B. per FTP).
+- Im Pairing-Bildschirm gibt es rechts einen zweiten QR-Code. Er öffnet auf dem Handy eine Seite, auf der die eigene Datei ausgewählt und hochgeladen wird; am PC funktioniert dieselbe Adresse im Browser. Die Seite ist nur erreichbar, solange der Pairing-Bildschirm offen ist, und nur im eigenen Netz.
+- Hochgeladene Wiedergabelisten bleiben bei einem Update der Software erhalten.
+
+### Senderliste (0.5.41)
+- In einer eigenen Wiedergabeliste zeigt das Programm den Sender, den die Liste selbst benennt. Fehlt diese Angabe, gilt der angezeigte Name.
+
 ## [0.5.40] — 13.12.2026
 
 ### Programm (EPG)

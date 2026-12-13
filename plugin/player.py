@@ -22,6 +22,12 @@ SERVICE_EXTPLAYER3 = 5002
 def play_service(session, url, servicetype=SERVICE_GSTREAMER):
     """Spielt die URL über playService. Liefert True bei Erfolg."""
     try:
+        from . import dvb
+        if dvb.ist_ref(url):
+            # Sender des Empfaengers: die Adresse ist eine Senderreferenz der
+            # Box; sie geht unveraendert an die Wiedergabe (Tuner).
+            session.nav.playService(eServiceReference(url))
+            return True
         ref = eServiceReference(int(servicetype), 0, url)
         ref.setName(url)
         session.nav.playService(ref)

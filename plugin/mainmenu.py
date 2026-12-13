@@ -180,13 +180,21 @@ class MainMenuScreen(Screen):
             _spata_zap(nav, prev)
 
     def _refresh(self):
+        from . import playlist
+        from . import dvb
         paired = bool(self.cfg.providers())
         locked = self.cfg.is_locked()
+        eigene = playlist.dateien()
         entries = []
         # Der Demo-Einstieg ist nur für Nutzer OHNE Line sinnvoll. Mit
         # hinterlegter Line wäre er ein irreführender Umweg.
         if not paired:
             entries.append((_("▶ Im Demo-Modus starten"), self.open_demo))
+        # 0.5.41: Eigene Wiedergabelisten (M3U) liegen auf der Box und sind
+        # ohne Line nutzbar — jede bekommt ihren eigenen Eintrag.
+        for name, _pfad in eigene:
+            entries.append((_("Wiedergabeliste: %s") % name,
+                            (lambda n=name: self.open_playlist(n))))
         entries += [
             (_("Live-TV"), self.open_live),
             (_("Filme (VOD)"), self.open_vod),
@@ -202,6 +210,14 @@ class MainMenuScreen(Screen):
             self["status"].setText(_("Gesperrt — Sicherheits-Passwort eingeben"))
         elif paired:
             self["status"].setText(_("Verbunden · Line verschlüsselt gespeichert"))
+        elif dvb.aktiv(self.cfg):
+            gewaehlt = set(dvb.auswahl(self.cfg)[0])
+            namen = ", ".join(b["name"] for b in dvb.bouquets() if b["key"] in gewaehlt)
+            self["status"].setText(
+                _("Eigener Empfang übernommen (%s) · Live-TV öffnen") % namen[:60])
+        elif eigene:
+            self["status"].setText(
+                _("Eigene Wiedergabeliste auf der Box gefunden: %s") % eigene[0][0])
         else:
             self["status"].setText(
                 _("Demo-Modus — öffentliche Sender (ohne Line)"))
@@ -224,10 +240,37 @@ class MainMenuScreen(Screen):
         from .demo import DemoListScreen
         self.session.open(DemoListScreen, self.cfg)
 
+    def open_playlist(self, name):
+        """Eigene Wiedergabeliste (M3U) direkt von der Box: Senderliste mit
+        Gruppen, Favoriten, Vorschau und Programm — ohne Line, ohne Panel."""
+        from .categories import CategoryListScreen
+        from .channellist import LiveListScreen
+        self.cfg.playlist_name = name
+        self.session.open(
+            CategoryListScreen, self.cfg, "live_categories",
+            LiveListScreen, _("Wiedergabeliste: %s") % name, _("Sender wählen"))
+
     def open_live(self):
         if self._unlock_or("live"):
             return
+        self.cfg.playlist_name = None
         if not self.cfg.providers():
+            from . import playlist
+            eigene = playlist.dateien()
+            if eigene:
+                # Ohne Line, aber mit eigener Wiedergabeliste: diese zeigen.
+                self.open_playlist(eigene[0][0])
+                return
+            from . import dvb
+            if dvb.aktiv(self.cfg):
+                # Ohne Line, mit Sendern des Empfaengers: sie stehen als
+                # eigene Gruppen in der Senderliste.
+                from .categories import CategoryListScreen
+                from .channellist import LiveListScreen
+                self.session.open(
+                    CategoryListScreen, self.cfg, "live_categories",
+                    LiveListScreen, _("Live-TV"), _("Sender wählen"))
+                return
             # Demo-Modus: legale öffentliche Sender, damit man ohne Line testet.
             from .demo import DemoListScreen
             self.session.open(DemoListScreen, self.cfg)
@@ -241,6 +284,17 @@ class MainMenuScreen(Screen):
     def open_vod(self):
         if self._unlock_or("vod"):
             return
+        self.cfg.playlist_name = None
+        if not self.cfg.providers():
+            # Ohne Line gibt es keine Filme — statt einer Fehlerzeile in der
+            # Liste eine kurze Erklärung.
+            from Screens.MessageBox import MessageBox
+            self.session.open(
+                MessageBox,
+                _("Filme und Serien brauchen eine Anbieter-Line. Eigener Empfang "
+                  "und eigene Wiedergabelisten laufen auch ohne Line."),
+                MessageBox.TYPE_INFO, timeout=8)
+            return
         from .categories import CategoryListScreen
         from .vodlist import VodListScreen
         self.session.open(
@@ -249,6 +303,15 @@ class MainMenuScreen(Screen):
 
     def open_series(self):
         if self._unlock_or("series"):
+            return
+        self.cfg.playlist_name = None
+        if not self.cfg.providers():
+            from Screens.MessageBox import MessageBox
+            self.session.open(
+                MessageBox,
+                _("Filme und Serien brauchen eine Anbieter-Line. Eigener Empfang "
+                  "und eigene Wiedergabelisten laufen auch ohne Line."),
+                MessageBox.TYPE_INFO, timeout=8)
             return
         from .categories import CategoryListScreen
         from .serieslist import SeriesListScreen

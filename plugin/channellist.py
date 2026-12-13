@@ -18,6 +18,7 @@ from . import player as vlc_player
 from . import recorder
 from . import picon
 from . import theme
+from . import previewfit
 
 # Fuehrende Nummerierung in Sendernamen: "1. ", "01 - ", "1) ", "1: ".
 # Nicht "RTL2" oder "3sat" — dort steht die Ziffer mitten im Namen.
@@ -129,6 +130,12 @@ class LiveListScreen(BaseListScreen):
         except Exception:
             self._epg_balken_timer.timeout.connect(self._epg_balken)
 
+        # 0.5.42: Das Vorschaufenster richtet sich nach dem Massstab, in dem
+        # die Box das Menue wirklich zeigt (siehe previewfit.py) — beim ersten
+        # Einblenden und jedes Mal, wenn der Bildschirm wieder sichtbar wird.
+        if self.preview:
+            self.onShow.append(lambda: previewfit.starte(self, 1200))
+
         # Debounce-Timer: Vorschau erst nach kurzem Verharren auf einem Sender.
         self._preview_timer = eTimer()
         try:
@@ -233,6 +240,12 @@ class LiveListScreen(BaseListScreen):
 
     def _on_close(self):
         self._closed = True
+        # Bildschirm zu: keine ausstehende Ausrichtung des Vorschaufensters
+        # mehr (das Video ist wieder im Vollbild).
+        try:
+            previewfit.stoppe()
+        except Exception:
+            pass
         for t in (self._preview_timer, self._epg_timer, self._picon_timer,
                   self._logo_timer, getattr(self, "_open_timer", None)):
             try:
@@ -281,6 +294,13 @@ class LiveListScreen(BaseListScreen):
                     % self.api._list_cache_all().get(self.api.creds.user, {}).get(
                         "saved_at", "?"))
             else:
+                # 0.5.42: Ein Bouquet des Empfaengers ohne Sender ist kein
+                # Fehler der Anbieter-Line — klar benennen.
+                from . import dvb
+                if str(self.category_id or "").startswith(dvb.VORSILBE):
+                    self["list"].setList(
+                        [(_("Keine Sender in diesem Bouquet gefunden"), None)])
+                    return ([], _("Keine Sender"))
                 self["list"].setList([(
                     _("Fehler: %s") % (err or _("unerwartete Daten der Line")), None)])
                 # 0.5.23: CRITICAL FIX fuer "cannot unpack non-iterable":
@@ -439,6 +459,8 @@ class LiveListScreen(BaseListScreen):
         if vlc_player.play_service(
                 self.session, url, servicetype=vlc_player.SERVICE_EXTPLAYER3):
             self._preview_started = True
+            # Nach dem Umschalten setzt Enigma2 das Fenster neu: ausrichten.
+            previewfit.starte(self, 700)
 
     def _uhr_aktualisieren(self):
         """Uhrzeit oben rechts über dem Vorschaufenster (Timer-Aufruf, darf
@@ -619,7 +641,17 @@ class LiveListScreen(BaseListScreen):
                 epgbackup.ensure_loaded()
                 return False
             ch = self._current_stream()
-            now_ev, next_ev = epgbackup.lookup((ch or {}).get("name") or "")
+            # epg_name: bei einer eigenen Wiedergabeliste der dortige Sendername
+            # fuer das Programm (tvg-name/tvg-id); sonst der angezeigte Name.
+            name = (ch or {}).get("epg_name") or (ch or {}).get("name") or ""
+            # 0.5.42: Bei einem Sender des Empfaengers kommt das Programm aus
+            # dem Programmspeicher der Box (geliefert vom Tuner).
+            from . import dvb
+            ref = (ch or {}).get("dvb_ref") or ""
+            # Auch ein Sender der Anbieter-Line bekommt das Programm des eigenen
+            # Empfangs, wenn die Box ihn unter diesem Namen fuehrt.
+            von_der_box = (dvb.jetzt_danach(ref) if ref else None) or dvb.programm_fuer_name(name)
+            now_ev, next_ev = von_der_box if von_der_box else epgbackup.lookup(name)
             if not now_ev:
                 return False
             start, stop, titel = now_ev
