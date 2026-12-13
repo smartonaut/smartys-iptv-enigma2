@@ -249,7 +249,12 @@ def request(icon_url, stream_id, size=None, groesse=None):
         if not any(item[0] == icon_url and item[1] == stream_id
                    and (len(item) < 4 or item[3] == groesse)
                    for item in _queue):
-            _queue.append((icon_url, stream_id, size, groesse))
+            if groesse is None:
+                _queue.append((icon_url, stream_id, size, groesse))
+            else:
+                # Anzeige-Kopien nach vorne: Der Sender, auf dem die Markierung
+                # gerade steht, soll nicht hinter anderen warten.
+                _queue.insert(0, (icon_url, stream_id, size, groesse))
     _wakeup.set()
     if _worker is None:
         _worker = threading.Thread(target=_worker_loop, daemon=True)

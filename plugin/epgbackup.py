@@ -1,15 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Freies EPG als Fallback fuer Kanaele ohne Provider-EPG.
+"""EPG vom eigenen Server, gepeichert auf der Box — und nur im Hintergrund geladen.
 
-Backup-Kette im Player:
-  1. Provider: short_epg (Xtream-API)
-  2. Eigenes Panel: panel.smartys.tech/epg/DE.xml
-  3. Rytec (epg.vuplus-community.net) -- diese Datei
+Reihenfolge der Quellen (0.5.39):
+  1. Cache auf der Box (/etc/enigma2/smartysiptv_epg.json): Die Anzeige liest
+     immer sofort daraus — Senderliste und Einblendung warten auf kein Netz.
+     Befuellt wird er vom eigenen Server (panel.smartys.tech/epg/DE.xml).
+  2. Provider-Line (short_epg): nur wenn der eigene Server den Sender nicht
+     kennt oder nicht erreichbar ist.
+  3. Rytec (epg.vuplus-community.net): nur wenn der eigene Server ganz ausfaellt.
 
-Download + Parse laufen im Hintergrund-Thread, der Index wird als JSON
-gecacht (TTL 24h). lookup() liefert (now_event, next_event) oder None.
+Der Download laeuft im Hintergrund-Thread und wird alle 30 Minuten
+angestossen, sofern der Server einen neueren Stand hat. lookup() liefert
+(now_event, next_event) oder (None, None).
 """
 import datetime
+import gzip
 import json
 import lzma
 import os
@@ -76,11 +81,18 @@ def setze_laender(laender):
 
 
 CACHE_FILE = "/etc/enigma2/smartysiptv_epg.json"
-# 0.5.32: 24 h -> 3 h. Sender bauen ihr Programm tagsueber um; ein ganztages-
-# gueltiger Cache zeigt dann veraltete Sendungen an (gemessen: ProSieben Maxx
-# lieferte abends noch den Vormittags-Stand). 3 h halten den Reload machbar
-# (Panel-XML ~37 MB) und bleiben aktuell genug.
-CACHE_TTL = 3 * 3600
+# Wie oft der Stand im Hintergrund geprueft wird. Die Anzeige liest immer
+# sofort aus dem Cache der Box (Senderliste und Einblendung); nur im
+# Hintergrund wird nachgeladen: alle 30 Minuten. Sender bauen ihr Programm
+# tagsueber um, ein ganztages gueltiger Cache zeigte dann veraltete
+# Sendungen. Neu geladen wird nur, wenn der Server einen neueren Stand hat
+# (Vergleich ueber die Kopfzeile Last-Modified) — sonst kostet die Pruefung
+# nur einen Abruf ohne Download.
+CACHE_TTL = 30 * 60
+# Neben den Sendern steht unter diesem Schluessel der Stand der Datei.
+# Normalisierte Sendernamen enthalten nie einen Unterstrich, es gibt also
+# keine Ueberschneidung mit einem Sendernamen.
+_META = "_meta"
 PANEL_EPG_URL = "https://panel.smartys.tech/epg/DE.xml"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 Chrome/145.0.0.0 Safari/537.36")
@@ -89,9 +101,11 @@ _QUALITY = ("hd", "fhd", "sd", "uhd", "4k", "8k", "fullhd", "h265", "qhd",
             "hevc", "fhd+")
 
 _index = {}        # norm_name -> [[start_ts, stop_ts, title], ...]
+_last_modified = None   # Stand der geladenen Datei (Kopfzeile des Servers)
 _ready = False
 _loading = False
 _lock = threading.Lock()
+_timer = None      # Minuten-Takt fuer den Hintergrund-Nachlauf (Enigma2-Start)
 
 
 def clean_display_title(t):
@@ -160,7 +174,12 @@ def _parse_xz_stream(stream):
             stop = _parse_ts(elem.get("stop") or "")
             ti = elem.find("title")
             title = ti.text if ti is not None and ti.text else ""
-            if ch in channels and start is not None and stop is not None:
+            # Platzhalter ohne Programm ("No Data") zaehlen nicht als Sendung:
+            # sonst zeigt die Anzeige "No Data" statt eines echten Titels und
+            # die Anbieter-Line als Rueckfall gar nicht mehr greift.
+            if title.strip().lower() in ("no data", "nodata", "n/a"):
+                title = ""
+            if ch in channels and start is not None and stop is not None and title:
                 key = normalize(channels[ch])
                 result.setdefault(key, []).append((start, stop, title))
             # Text NACH Zugriff loeschen, dann Element freigeben.
@@ -182,21 +201,37 @@ def _quellen():
 
 
 def _download_panel():
-    """Laedt das freie Panel-EPG und parst den XMLTV-Stream direkt.
+    """Laedt das EPG des eigenen Servers und parst den XMLTV-Stream direkt.
 
     Kein Zwischenspeichern der grossen XML-Datei: ET.iterparse liest aus der
     HTTP-Antwort und haelt nur die kompakten Sendungs-Tupel im Speicher.
+    Rueckgabe: (index, stand) mit dem Stand aus der Kopfzeile "Last-Modified"
+    des Servers; None, wenn der Server keinen neueren Stand hat; ({}, None)
+    wenn der Abruf scheitert.
     """
     if ET is None:
-        return {}
+        return {}, None
     try:
-        req = urllib.request.Request(PANEL_EPG_URL, headers={"User-Agent": UA})
+        # Komprimiert anfordern: rund 6 MB statt 39 MB je Neuladen.
+        req = urllib.request.Request(
+            PANEL_EPG_URL,
+            headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
         # Fuer das eigene Panel bleibt die TLS-Zertifikatspruefung aktiv.
         with urllib.request.urlopen(req, timeout=45) as response:
-            return _parse_xz_stream(response)
+            stand = response.headers.get("Last-Modified")
+            if stand and stand == _last_modified:
+                # Kein neuerer Stand: nichts laden, der Cache gilt weiter.
+                return None
+            if "gzip" in (response.headers.get("Content-Encoding") or "").lower():
+                # urllib packt nicht selbst aus: den Datenstrom vor dem
+                # Einlesen dekomprimieren (stueckweise, ohne alles zu halten).
+                stream = gzip.GzipFile(fileobj=response, mode="rb")
+            else:
+                stream = response
+            return _parse_xz_stream(stream), stand
     except Exception as e:
         print("[SmartysIPTV] Panel-EPG fehlgeschlagen: %r" % e)
-        return {}
+        return {}, None
 
 
 def _download_and_parse(path):
@@ -238,71 +273,143 @@ def ensure_loaded():
     t.start()
 
 
-def refresh_if_stale():
-    """0.5.32: Cache-Aelter-Check beim Senderlisten-Start.
+def _cache_frisch():
+    """True, wenn die Cache-Datei juenger als CACHE_TTL (30 Minuten) ist."""
+    try:
+        return time.time() - os.stat(CACHE_FILE).st_mtime <= CACHE_TTL
+    except OSError:
+        return False
 
-    Ist die Cache-Datei aelter als CACHE_TTL, wird der Lade-Thread neu
-    gestartet. Der alte Index bleibt bis zum fertigen Reload verfuegbar —
-    die Anzeige blockiert nicht (Hintergrund-Refresh).
+
+def refresh_if_stale():
+    """Hintergrund-Nachlauf: Ist der Stand aelter als 30 Minuten, wird er neu geladen.
+
+    Der alte Index bleibt bis zum fertigen Neuladen verfuegbar — die Anzeige
+    blockiert nicht. Laeuft jede Minute (Start-Timer, siehe
+    starte_aktualisierung) und beim Markieren eines Senders; ohne fällige
+    Erneuerung kostet ein Aufruf nur einen Datei-Zeitvergleich.
     """
     global _loading
     try:
-        st = os.stat(CACHE_FILE)
-        if time.time() - st.st_mtime <= CACHE_TTL:
+        with _lock:
+            if _loading:
+                return
+            geladen = _ready
+        if not os.path.exists(CACHE_FILE):
+            ensure_loaded()
             return
-    except OSError:
-        return  # kein Cache -> ensure_loaded() deckt das ab
-    with _lock:
-        if _loading:
+        if not geladen:
+            ensure_loaded()
             return
-        _loading = True
-    t = threading.Thread(target=_worker, daemon=True)
-    t.start()
+        if _cache_frisch():
+            return
+        with _lock:
+            _loading = True
+        threading.Thread(target=_worker, daemon=True).start()
+    except Exception as e:
+        print("[SmartysIPTV] EPG-Hintergrund-Nachlauf: %r" % (e,))
+
+
+def starte_aktualisierung():
+    """Laesst den Hintergrund-Nachlauf laufen: jede Minute eine Pruefung, ob
+    der Stand aelter als 30 Minuten ist — dann wird im Hintergrund neu
+    geladen.
+
+    Einmal beim Enigma2-Start aufrufen (im Hauptthread). Der Timer bleibt
+    auch bestehen, wenn das Plugin geschlossen ist.
+    """
+    global _timer
+    if _timer is not None:
+        return
+    try:
+        from enigma import eTimer
+        timer = eTimer()
+        timer.callback.append(refresh_if_stale)
+        timer.start(60000)
+        _timer = timer
+    except Exception as e:
+        print("[SmartysIPTV] EPG-Nachlauf-Timer nicht gestartet: %r" % (e,))
+
+
+def _schreibe_cache(index, stand):
+    """Schreibt den Index samt Stand-Angabe atomar in die Cache-Datei."""
+    try:
+        daten = dict(index)
+        daten[_META] = {"stand": stand, "zeit": int(time.time())}
+        with open(CACHE_FILE + ".tmp", "w") as f:
+            json.dump(daten, f, separators=(",", ":"))
+        os.replace(CACHE_FILE + ".tmp", CACHE_FILE)
+    except Exception as e:
+        print("[SmartysIPTV] EPG-Cache schreiben fehlgeschlagen: %r" % e)
 
 
 def _worker():
-    global _ready, _loading, _index
+    global _ready, _loading, _index, _last_modified
     try:
-        # Cache zuerst (schnell, kompakt).
-        if _load_cache():
-            with _lock:
+        # Das Neuladen laeuft neben dem Fernsehen: niedrige Prioritaet, damit
+        # die Wiedergabe den Prozessor behaelt (wirkt auf Linux nur fuer
+        # diesen Faden).
+        try:
+            os.nice(5)
+        except Exception:
+            pass
+        # Vorhandener Stand zuerst in den Speicher — auch ein aelterer: Die
+        # Anzeige soll sofort etwas haben, waehrend im Hintergrund neu
+        # geladen wird.
+        _load_cache()
+        with _lock:
+            if _index:
                 _ready = True
-                _loading = False
-            return
-        # Erst das eigene Panel (auf unsere Sender abgeglichen), danach Rytec.
-        merged = _download_panel()
-        if not merged:
-            merged = _download_and_parse(CACHE_FILE)
-        if merged:
-            with _lock:
-                _index = merged
-                _ready = True
-                _loading = False
-            try:
-                with open(CACHE_FILE + ".tmp", "w") as f:
-                    json.dump(merged, f)
-                os.replace(CACHE_FILE + ".tmp", CACHE_FILE)
-            except Exception as e:
-                print("[SmartysIPTV] EPG-Cache schreiben fehlgeschlagen: %r" % e)
-            return
+        if not _cache_frisch():
+            neu = _download_panel()
+            if neu is None:
+                # Der Server hat keinen neueren Stand: Cache gilt weiter, nur
+                # die Zeitmarke erneuern (sonst wuerde jede Minute neu geprueft
+                # und jedes Mal die Datei geladen).
+                try:
+                    if os.path.exists(CACHE_FILE):
+                        os.utime(CACHE_FILE, None)
+                    else:
+                        _schreibe_cache(_index, _last_modified)
+                except Exception as e:
+                    print("[SmartysIPTV] EPG-Cache Zeitmarke: %r" % (e,))
+            else:
+                merged, stand = neu
+                if not merged:
+                    # Der eigene Server liefert nichts: Rytec als Rueckfall.
+                    # Der Stand bleibt unbekannt, damit der eigene Server beim
+                    # naechsten Lauf wieder zuerst versucht wird.
+                    merged = _download_and_parse(CACHE_FILE)
+                    stand = None
+                if merged:
+                    with _lock:
+                        _index = merged
+                        _last_modified = stand
+                        _ready = True
+                    _schreibe_cache(merged, stand)
     except Exception as e:
-        print("[SmartysIPTV] EPG-Backup-Fehler: %r" % e)
+        print("[SmartysIPTV] EPG-Hintergrund-Fehler: %r" % (e,))
     with _lock:
         _loading = False
 
 
 def _load_cache():
-    global _index
+    """Liest die Cache-Datei in den Speicher — auch einen aelteren Stand.
+
+    True, wenn die Datei lesbar war. Das Alter spielt hier keine Rolle: Die
+    Anzeige soll sofort einen Stand haben, das Neuladen laeuft im
+    Hintergrund.
+    """
+    global _index, _last_modified
     try:
-        st = os.stat(CACHE_FILE)
-        if time.time() - st.st_mtime > CACHE_TTL:
-            return False
         with open(CACHE_FILE) as f:
             data = json.load(f)
         if not isinstance(data, dict):
             return False
+        meta = data.pop(_META, None)
         with _lock:
             _index = data
+            _last_modified = meta.get("stand") if isinstance(meta, dict) else None
         return True
     except Exception:
         return False
@@ -310,10 +417,11 @@ def _load_cache():
 
 def clear_cache():
     """Verwirft EPG-RAM-Index und Cache-Datei, ohne die Line anzufassen."""
-    global _index, _ready
+    global _index, _ready, _last_modified
     with _lock:
         _index = {}
         _ready = False
+        _last_modified = None
     for path in (CACHE_FILE, CACHE_FILE + ".tmp"):
         try:
             os.remove(path)

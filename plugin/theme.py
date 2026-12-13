@@ -74,16 +74,17 @@ def font(size):
     w, h = osd_size()
     return int(round(size * w / REF_W))
 
-# Senderlogo-Kasten in Bezugs-Pixeln (1280x720): gleiche Grösse in der
-# Senderliste und in der Einblendung unten. Das Logo wird beim Laden in
-# diesen Kasten eingepasst (picon.anzeige_datei), damit es nie unter die
-# Schrift reicht.
+# Senderlogo-Kasten in Bezugs-Pixeln (1280x720). Das Logo wird beim Laden in
+# seinen Kasten eingepasst (picon.anzeige_datei), damit es nie unter die
+# Schrift reicht. LOGO_KASTEN: Einblendung unten bei der Wiedergabe.
+# LISTE_LOGO_KASTEN: Karte unter dem Vorschaufenster in der Senderliste.
 LOGO_KASTEN = (84, 84)
+LISTE_LOGO_KASTEN = (72, 72)
 
 
-def logo_groesse():
-    """Pixelgrösse des Senderlogo-Kastens für die jetzige Auflösung."""
-    return (scale(LOGO_KASTEN[0]), scale_y(LOGO_KASTEN[1]))
+def logo_groesse(kasten=LOGO_KASTEN):
+    """Pixelgrösse eines Senderlogo-Kastens für die jetzige Auflösung."""
+    return (scale(kasten[0]), scale_y(kasten[1]))
 
 
 def _images_dir():
@@ -226,6 +227,8 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
             f'size="{scale(422)},{scale_y(237)}" '
             f'backgroundColor="#ff000000" zPosition="5" />'
         )
+        # Uhrzeit oben rechts, über dem Vorschaufenster und so breit wie dieses.
+        teile.append(_widget("uhr", 808, 28, 422, 44, 32, TEXT, halign="right"))
 
     # Liste
     teile.append(
@@ -239,28 +242,40 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
 
     # Senderlogo + Programm des markierten Senders
     if picon:
-        logo_b, logo_h = logo_groesse()
         if preview:
-            # Infokarte unter dem Vorschaufenster: Logo, aktueller Titel,
-            # Sendezeit mit Laufzeitbalken, Danach-Titel. Die Karte schliesst
-            # bündig mit der Liste unten ab.
-            info_x, info_y, info_w = 808, 397, 422
-            teile.append(_flaeche(info_x - 12, info_y, info_w + 24, 205, BORDER, z=1))
-            teile.append(_flaeche(info_x - 11, info_y + 1, info_w + 22, 203, CARD, z=1))
+            # Programm unter dem Vorschaufenster: Logo, aktueller Titel,
+            # Laufzeitbalken, Danach-Titel, so breit wie das Vorschaufenster
+            # und ohne eigenes Feld. Der Inhalt steht mit Abstand in einem
+            # Bereich, der so hoch ist wie das Vorschaufenster, mittig.
+            info_x, info_y, info_w, info_h = 808, 397, 422, 237
+            logo_b, logo_h = logo_groesse(LISTE_LOGO_KASTEN)
+            # Auf Wunsch ohne eigenes Feld: Der Hintergrund bleibt voll zu
+            # sehen; nur Logo, Titel, Balken und Danach-Titel stehen dort.
+            # Die Titelzeilen sind zwei Zeilen hoch: Lange Sendungstitel
+            # brechen um, statt abgeschnitten zu werden.
+            ein_x, ein_w = info_x + 10, info_w - 20
+            jetzt_h, danach_h = 52, 48
+            block_h = LISTE_LOGO_KASTEN[1] + 6 + jetzt_h + 6 + 8 + 6 + danach_h
+            block_y = info_y + (info_h - block_h) // 2
             teile.append(
-                f'<widget name="picon" position="{scale(info_x + (info_w - LOGO_KASTEN[0]) // 2)},'
-                f'{scale_y(info_y + 12)}" size="{logo_b},{logo_h}" '
+                f'<widget name="picon" position="{scale(info_x + (info_w - LISTE_LOGO_KASTEN[0]) // 2)},'
+                f'{scale_y(block_y)}" size="{logo_b},{logo_h}" '
                 f'alphatest="blend" transparent="1" zPosition="2" />'
             )
-            teile.append(_widget("epg", info_x, info_y + 100, info_w, 26, 17, GOLD))
+            teile.append(_widget("epg", ein_x, block_y + LISTE_LOGO_KASTEN[1] + 6,
+                                 ein_w, jetzt_h, 16, GOLD))
             teile.append(
-                f'<widget name="epg_progress" position="{scale(info_x)},{scale_y(info_y + 132)}" '
-                f'size="{scale(info_w)},{scale_y(8)}" '
+                f'<widget name="epg_progress" position="{scale(ein_x)},'
+                f'{scale_y(block_y + LISTE_LOGO_KASTEN[1] + 6 + jetzt_h + 6)}" '
+                f'size="{scale(ein_w)},{scale_y(8)}" '
                 f'foregroundColor="{GOLD}" backgroundColor="{BORDER_HELL}" '
                 f'zPosition="2" />'
             )
-            teile.append(_widget("epg_next", info_x, info_y + 150, info_w, 24, 14, TEXT))
+            teile.append(_widget("epg_next", ein_x,
+                                  block_y + LISTE_LOGO_KASTEN[1] + 6 + jetzt_h + 6 + 8 + 6,
+                                  ein_w, danach_h, 14, TEXT))
         else:
+            logo_b, logo_h = logo_groesse()
             teile.append(
                 f'<widget name="picon" position="{scale(48)},{scale_y(596)}" '
                 f'size="{logo_b},{logo_h}" alphatest="blend" '

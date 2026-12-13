@@ -108,6 +108,10 @@ def sessionstart(reason=0, session=None, **kwargs):
         try:
             from . import epgbackup
             epgbackup.ensure_loaded()
+            # 0.5.39: alle 30 Minuten im Hintergrund auf einen neueren Stand
+            # des eigenen Servers pruefen (die Anzeige liest stets aus dem
+            # Cache der Box).
+            epgbackup.starte_aktualisierung()
         except Exception:
             pass
         # Eigenes EPG exportieren, damit der Server es an die anderen Boxen

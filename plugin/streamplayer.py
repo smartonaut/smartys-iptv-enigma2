@@ -329,12 +329,23 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             pass
 
     def _load_epg(self):
-        """Lädt short_epg und setzt Titel + Laufzeit-Daten.
+        """Setzt Titel + Laufzeit-Daten.
 
-        Backup-Kette: Provider short_epg -> freies EPG (Rytec).
+        Reihenfolge (0.5.39): zuerst der Cache der Box — sofort und ohne
+        Netz, gefuellt vom eigenen Server. Die Anbieter-Line (short_epg)
+        kommt nur zum Zug, wenn der eigene Server den Sender nicht kennt
+        oder nicht erreichbar ist.
         """
+        self._epg_now = None
+        self._epg_next = None
         self._backup_tried = False
-        if not self.api or not self.stream_id:
+        if not self.stream_id:
+            return
+        if self._try_backup_epg():
+            self._apply_epg()
+            return
+        if not self.api:
+            self._apply_epg()
             return
         try:
             data = self.api.short_epg(self.stream_id, limit=2)
@@ -353,30 +364,37 @@ class StreamPlayerScreen(InfoBarBase, Screen):
         self._apply_epg()
 
     def _try_backup_epg(self):
-        """Freies EPG (Rytec) als Fallback, wenn der Provider nichts liefert."""
+        """Jetzt/Danach aus dem EPG-Cache der Box (ohne Netz).
+
+        True, wenn der Cache eine laufende Sendung fuer den Sender kennt.
+        False, wenn er sie nicht kennt oder noch nicht geladen ist — dann
+        ist die Anbieter-Line dran.
+        """
         try:
             from . import epgbackup
-            epgbackup.ensure_loaded()
             if not epgbackup.ready():
-                return
+                epgbackup.ensure_loaded()
+                return False
             self._backup_tried = True
             res = epgbackup.lookup(self.stream_name or "")
             now_ev, next_ev = res if res else (None, None)
-            if now_ev:
-                self._epg_now = {
-                    "title": now_ev[2],
-                    "start_timestamp": str(now_ev[0]),
-                    "stop_timestamp": str(now_ev[1]),
-                }
-                print("[SmartysIPTV] EPG-Backup now: %s" % now_ev[2])
+            if not now_ev:
+                return False
+            self._epg_now = {
+                "title": now_ev[2],
+                "start_timestamp": str(now_ev[0]),
+                "stop_timestamp": str(now_ev[1]),
+            }
             if next_ev:
                 self._epg_next = {
                     "title": next_ev[2],
                     "start_timestamp": str(next_ev[0]),
                     "stop_timestamp": str(next_ev[1]),
                 }
+            return True
         except Exception as e:
-            print("[SmartysIPTV] EPG-Backup-Fehler: %r" % e)
+            print("[SmartysIPTV] EPG-Cache-Fehler: %r" % e)
+            return False
 
     def _apply_epg(self):
         """Setzt Sendername, Titel (mit Sendezeit), Danach-Zeile und Balken."""
@@ -431,17 +449,21 @@ class StreamPlayerScreen(InfoBarBase, Screen):
             self["logo"].hide()
             if sid:
                 self._logo_versuche += 1
-                if self._logo_versuche < 10:
-                    self._logo_timer.start(300, True)
+                if self._logo_versuche < 30:
+                    self._logo_timer.start(400, True)
         except Exception:
             self["logo"].hide()
 
     def _logo_nachsehen(self):
         """Logo nachsetzen, aber nur für den Sender, der noch läuft."""
-        if self._closed:
-            return
-        if str(self.stream_id) == self._logo_sid:
-            self._load_logo()
+        # Timer-Aufruf: darf nie eine Ausnahme auslösen (sonst stürzt Enigma2 ab).
+        try:
+            if getattr(self, "_closed", False):
+                return
+            if str(self.stream_id) == getattr(self, "_logo_sid", None):
+                self._load_logo()
+        except Exception:
+            pass
 
     def _load_videoinfo(self):
         """Liest die Video-Auflösung aus dem laufenden Stream."""
@@ -544,6 +566,13 @@ class StreamPlayerScreen(InfoBarBase, Screen):
                 pass
         self._refresh_recbadge()
         self._refresh_clock()
+        # 0.5.39: Beim Einblenden Titel und Danach frisch aus dem Cache der
+        # Box lesen (Programmwechsel, aufgefrischter Stand) — ohne Netz.
+        try:
+            if self._try_backup_epg():
+                self._apply_epg()
+        except Exception:
+            pass
         self._progress_timer.start(30000, False)
         self._hide_timer.start(5000, True)
 

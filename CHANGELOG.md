@@ -1,9 +1,17 @@
 # Changelog
 
-## [0.5.38] — 12.12.2026
+## [0.5.39] — 13.12.2026
+
+### Programm (EPG)
+- Das Programm erscheint sofort: Senderliste und Einblendung lesen es aus dem gespeicherten Programmstand der Box und warten nicht mehr auf eine Abfrage. Quelle ist der EPG-Dienst von Smartys. Die Anbieter-Line wird nur noch gefragt, wenn ein Sender dort fehlt oder der Server nicht erreichbar ist.
+- Der gespeicherte Programmstand wird im Hintergrund alle 30 Minuten auf einen neueren Stand geprüft und bei Bedarf frisch geladen. Der alte Stand bleibt dabei bis zum Abschluss sichtbar.
+
+## [0.5.38] — 13.12.2026
 
 ### Senderliste
-- Senderlogo, laufender Titel, Laufzeitbalken und Danach-Titel stehen jetzt in einer Karte unter dem Vorschaufenster. Ohne Vorschaufenster bleibt die Programmzeile unter der Liste.
+- Oben rechts über dem Vorschaufenster steht jetzt die aktuelle Uhrzeit.
+- Lange Sendungstitel stehen über zwei Zeilen und werden nicht mehr abgeschnitten.
+- Senderlogo, laufender Titel, Laufzeitbalken und Danach-Titel stehen jetzt in einer Fläche unter dem Vorschaufenster, ohne eigenes Feld: Der Hintergrund bleibt dort voll zu sehen. Ohne Vorschaufenster bleibt die Programmzeile unter der Liste.
 - Senderlogos werden passend zu ihrem Platz dargestellt und reichen nicht mehr unter die Schrift.
 
 ### Wiedergabe

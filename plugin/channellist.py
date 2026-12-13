@@ -43,6 +43,15 @@ def _fmt_time(s):
     return s
 
 
+def _uhr(zeitstempel):
+    """Sekunden seit 1970 als HH:MM (leer bei 0)."""
+    try:
+        st = time.localtime(int(zeitstempel))
+        return "%02d:%02d" % (st.tm_hour, st.tm_min)
+    except Exception:
+        return ""
+
+
 def _zahl(wert):
     """Zeitstempel aus der EPG-Antwort als Zahl (0, wenn unbrauchbar)."""
     try:
@@ -96,8 +105,18 @@ class LiveListScreen(BaseListScreen):
         self["epg"] = Label()
         self["picon"] = Pixmap()
 
-        # Infokarte unter dem Vorschaufenster (siehe theme.build_skin):
-        # Danach-Zeile und Laufzeitbalken der laufenden Sendung.
+        # Uhrzeit oben rechts über dem Vorschaufenster (nur mit Vorschau).
+        self._uhr_timer = eTimer()
+        try:
+            self._uhr_timer.callback.append(self._uhr_aktualisieren)
+        except Exception:
+            self._uhr_timer.timeout.connect(self._uhr_aktualisieren)
+        if 'name="uhr"' in (self.skin or ""):
+            self["uhr"] = Label()
+            self._uhr_aktualisieren()
+            self._uhr_timer.start(10000)
+        # Unter dem Vorschaufenster: Danach-Zeile und Laufzeitbalken
+        # der laufenden Sendung (siehe theme.build_skin).
         self._epg_karte = 'name="epg_next"' in (self.skin or "")
         if self._epg_karte:
             self["epg_next"] = Label()
@@ -226,6 +245,14 @@ class LiveListScreen(BaseListScreen):
             pass
         try:
             self._epg_balken_timer.stop()
+        except Exception:
+            pass
+        try:
+            self._uhr_timer.stop()
+        except Exception:
+            pass
+        try:
+            self._epg_cache_timer.stop()
         except Exception:
             pass
         if self._preview_started:
@@ -413,6 +440,14 @@ class LiveListScreen(BaseListScreen):
                 self.session, url, servicetype=vlc_player.SERVICE_EXTPLAYER3):
             self._preview_started = True
 
+    def _uhr_aktualisieren(self):
+        """Uhrzeit oben rechts über dem Vorschaufenster (Timer-Aufruf, darf
+        nie eine Ausnahme auslösen)."""
+        try:
+            self["uhr"].setText(time.strftime("%H:%M"))
+        except Exception:
+            pass
+
     def _update_picon(self):
         """Lädt/zeigt das Senderlogo des markierten Senders (eingepasst in
         seinen Kasten, damit es nicht unter die Schrift reicht)."""
@@ -424,12 +459,13 @@ class LiveListScreen(BaseListScreen):
             self._logo_sid = sid
             self._logo_versuche = 0
         if self._logo_groesse is None:
-            self._logo_groesse = theme.logo_groesse()
+            self._logo_groesse = theme.logo_groesse(theme.LISTE_LOGO_KASTEN)
         self._setze_logo(ch.get("stream_icon", ""), sid)
 
     def _setze_logo(self, icon_url, sid):
         """Setzt das Logo des markierten Senders; kommt es erst im Hintergrund
         an, sieht der Nachsetz-Timer nach kurzer Zeit erneut nach."""
+        # Timer-Aufruf: darf nie eine Ausnahme auslösen (sonst stürzt Enigma2 ab).
         try:
             pfad = picon.anzeige_datei(icon_url, sid, self._logo_groesse)
             if pfad:
@@ -440,22 +476,25 @@ class LiveListScreen(BaseListScreen):
                     return
             # Noch nicht da: das Logo des vorigen Senders nicht stehen lassen.
             self["picon"].hide()
+            self._logo_versuche = getattr(self, "_logo_versuche", 0) + 1
+            if self._logo_versuche < 30:
+                self._logo_timer.start(400, True)
         except Exception:
             pass
-        self._logo_versuche += 1
-        if self._logo_versuche < 10:
-            self._logo_timer.start(300, True)
 
     def _logo_nachsehen(self):
         """Nachsetzen, aber nur für den Sender, der noch markiert ist."""
-        if self._closed:
-            return
-        ch = self._current_stream()
-        if not ch:
-            return
-        sid = str(ch.get("stream_id", ""))
-        if sid == self._logo_sid:
-            self._setze_logo(ch.get("stream_icon", ""), sid)
+        try:
+            if getattr(self, "_closed", False):
+                return
+            ch = self._current_stream()
+            if not ch:
+                return
+            sid = str(ch.get("stream_id", ""))
+            if sid == getattr(self, "_logo_sid", None):
+                self._setze_logo(ch.get("stream_icon", ""), sid)
+        except Exception:
+            pass
 
     def _update_epg(self):
         """Lädt short_epg asynchron (Thread) und zeigt 'Jetzt / Danach' unter der Liste."""
@@ -472,6 +511,11 @@ class LiveListScreen(BaseListScreen):
             self._epg_anzeigen("")
             return
         stream_id = ch.get("stream_id")
+        # 0.5.39: sofort aus dem Cache der Box zeigen (ohne Netz). Die Anbieter-
+        # Line fragt nur noch an, wenn der eigene Server den Sender nicht kennt.
+        self._epg_cache_takt()
+        if self._epg_aus_cache():
+            return
         # Token: eine veraltete Antwort (Nutzer ist weitergescrollt) darf nicht
         # über einem anderen Sender landen.
         self._epg_token = getattr(self, "_epg_token", 0) + 1
@@ -539,6 +583,57 @@ class LiveListScreen(BaseListScreen):
             )
         self._epg_anzeigen(jetzt, danach, _zahl(now.get("start_timestamp")),
                            _zahl(now.get("stop_timestamp")))
+
+    def _epg_aus_cache(self):
+        """Zeigt Jetzt/Danach sofort aus dem EPG-Cache der Box (ohne Netz).
+
+        True, wenn der Cache eine laufende Sendung fuer den Sender kennt —
+        dann braucht es keine Anfrage an die Anbieter-Line. False, wenn er
+        den Sender nicht kennt oder noch nicht geladen ist; dann fragt die
+        Anbieter-Line im Hintergrund.
+        """
+        try:
+            from . import epgbackup
+            if not epgbackup.ready():
+                # Stoesst nur den Hintergrund-Lader an (kein Netz im Mainloop).
+                epgbackup.ensure_loaded()
+                return False
+            ch = self._current_stream()
+            now_ev, next_ev = epgbackup.lookup((ch or {}).get("name") or "")
+            if not now_ev:
+                return False
+            start, stop, titel = now_ev
+            jetzt = _("Jetzt: %s  (%s–%s)") % (titel, _uhr(start), _uhr(stop))
+            danach = ""
+            if next_ev:
+                danach = _("    ·    Danach: %s  (%s)") % (next_ev[2], _uhr(next_ev[0]))
+            self._epg_anzeigen(jetzt, danach, start, stop)
+            return True
+        except Exception:
+            return False
+
+    def _epg_cache_takt(self):
+        """Laesst den Minuten-Takt laufen (wird einmalig angelegt)."""
+        try:
+            if getattr(self, "_epg_cache_timer", None) is None:
+                timer = eTimer()
+                timer.callback.append(self._epg_cache_nachsehen)
+                self._epg_cache_timer = timer
+            self._epg_cache_timer.start(60000)
+        except Exception:
+            pass
+
+    def _epg_cache_nachsehen(self):
+        """Minuetlich (Timer-Aufruf, darf nie eine Ausnahme ausloesen): den
+        markierten Sender neu aus dem Cache lesen — nach einem Programmwechsel
+        oder wenn der Hintergrund einen frischeren Stand geladen hat. Nur
+        Lesen aus dem Cache, keine Anfrage."""
+        try:
+            if getattr(self, "_closed", False):
+                return
+            self._epg_aus_cache()
+        except Exception:
+            pass
 
     def _epg_anzeigen(self, jetzt, danach="", start=0, stop=0):
         """Zeigt das Programm des markierten Senders.
