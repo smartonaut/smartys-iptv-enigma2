@@ -568,18 +568,38 @@ class LiveListScreen(BaseListScreen):
             # Line-Server kein short_epg liefert (gemessen: 0 listings).
             self._epg_backup_show()
             return
+        # Nach der Uhr waehlen, nicht nach Position: Die Antwort kann aelter
+        # sein als die Uhr (die Liste bleibt ja offen, waehrend eine Sendung
+        # endet). Gezeigt wird die Sendung, die jetzt laeuft; fehlt sie in
+        # der Antwort, bleibt der erste Eintrag.
+        jetzt_ts = time.time()
+
+        def _zeit(auf):
+            return _zahl(auf.get("start_timestamp")), _zahl(auf.get("stop_timestamp"))
+
         now = listings[0]
+        for auf in listings:
+            beginn, ende = _zeit(auf)
+            if beginn and beginn <= jetzt_ts < ende:
+                now = auf
+                break
         jetzt = _("Jetzt: %s  (%s–%s)") % (
             _b64(now.get("title", "")),
             _fmt_time(now.get("start", "")),
             _fmt_time(now.get("end", "")),
         )
         danach = ""
-        if len(listings) > 1:
-            nxt = listings[1]
+        folge = None
+        for auf in listings:
+            beginn, _e = _zeit(auf)
+            if beginn > jetzt_ts and (folge is None or beginn < _zeit(folge)[0]):
+                folge = auf
+        if folge is None and len(listings) > 1:
+            folge = listings[1] if listings[1] is not now else None
+        if folge is not None and folge is not now:
             danach = _("    ·    Danach: %s  (%s)") % (
-                _b64(nxt.get("title", "")),
-                _fmt_time(nxt.get("start", "")),
+                _b64(folge.get("title", "")),
+                _fmt_time(folge.get("start", "")),
             )
         self._epg_anzeigen(jetzt, danach, _zahl(now.get("start_timestamp")),
                            _zahl(now.get("stop_timestamp")))
@@ -631,7 +651,14 @@ class LiveListScreen(BaseListScreen):
         try:
             if getattr(self, "_closed", False):
                 return
-            self._epg_aus_cache()
+            if self._epg_aus_cache():
+                return
+            # Der Cache kennt gerade keine laufende Sendung fuer den Sender.
+            # Steht noch eine beendete Sendung aus der Anbieter-Line auf dem
+            # Bildschirm, wird die Line jetzt neu gefragt (hoechstens einmal
+            # je Minute, erst nach dem Ende der angezeigten Sendung).
+            if getattr(self, "_epg_stop", 0) and self._epg_stop <= time.time():
+                self._update_epg()
         except Exception:
             pass
 

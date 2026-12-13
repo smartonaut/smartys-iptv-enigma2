@@ -93,6 +93,10 @@ CACHE_TTL = 30 * 60
 # Normalisierte Sendernamen enthalten nie einen Unterstrich, es gibt also
 # keine Ueberschneidung mit einem Sendernamen.
 _META = "_meta"
+# Fassung des Einlesens. Aendert sich die Art, wie die Datei entsteht, erhaelt
+# sie eine neue Nummer; Dateien mit aelterer Nummer werden neu geladen, auch
+# wenn der Server denselben Stand hat.
+CACHE_FASSUNG = 2
 PANEL_EPG_URL = "https://panel.smartys.tech/epg/DE.xml"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 Chrome/145.0.0.0 Safari/537.36")
@@ -161,13 +165,15 @@ def _parse_xz_stream(stream):
     if ET is None:
         return {}
     result = {}
-    channels = {}
+    ersatz = {}       # Eintraege mit Zahlen-Kennung (z. B. 76614)
+    channels = {}      # Kennung -> (Suchschluessel, ist_Zahl)
     for _event, elem in ET.iterparse(stream, events=("end",)):
         tag = elem.tag
         if tag == "channel":
             dn = elem.find("display-name")
             if dn is not None and dn.text:
-                channels[elem.get("id")] = dn.text
+                cid = elem.get("id")
+                channels[cid] = (normalize(dn.text), cid is not None and cid.isdigit())
         elif tag == "programme":
             ch = elem.get("channel")
             start = _parse_ts(elem.get("start") or "")
@@ -179,11 +185,19 @@ def _parse_xz_stream(stream):
             # die Anbieter-Line als Rueckfall gar nicht mehr greift.
             if title.strip().lower() in ("no data", "nodata", "n/a"):
                 title = ""
-            if ch in channels and start is not None and stop is not None and title:
-                key = normalize(channels[ch])
-                result.setdefault(key, []).append((start, stop, title))
+            ziel = channels.get(ch)
+            if ziel and ziel[0] and start is not None and stop is not None and title:
+                (ersatz if ziel[1] else result).setdefault(ziel[0], []).append((start, stop, title))
             # Text NACH Zugriff loeschen, dann Element freigeben.
             elem.clear()
+    # Die Datei fuehrt manche Sender zweimal (z. B. "sixx.de" und "76614"),
+    # mit um Minuten versetzten Zeitplaenen. Gemischt wuerde "Jetzt" mal den
+    # falschen treffen. Es gilt die Kennung mit Namen; Zahlen-Kennungen
+    # fuellen nur Sender, die sonst fehlen (Vergleich mit der Anbieter-Line
+    # am 13.12.2026: 25 zu 5 Treffer, Widersprueche je Sender 161 -> 12).
+    for key, eintraege in ersatz.items():
+        if key not in result:
+            result[key] = eintraege
     return result
 
 
@@ -335,7 +349,7 @@ def _schreibe_cache(index, stand):
     """Schreibt den Index samt Stand-Angabe atomar in die Cache-Datei."""
     try:
         daten = dict(index)
-        daten[_META] = {"stand": stand, "zeit": int(time.time())}
+        daten[_META] = {"stand": stand, "zeit": int(time.time()), "fassung": CACHE_FASSUNG}
         with open(CACHE_FILE + ".tmp", "w") as f:
             json.dump(daten, f, separators=(",", ":"))
         os.replace(CACHE_FILE + ".tmp", CACHE_FILE)
@@ -407,9 +421,20 @@ def _load_cache():
         if not isinstance(data, dict):
             return False
         meta = data.pop(_META, None)
+        alt = not isinstance(meta, dict) or meta.get("fassung") != CACHE_FASSUNG
         with _lock:
             _index = data
-            _last_modified = meta.get("stand") if isinstance(meta, dict) else None
+            # Den Server-Stand nur uebernehmen, wenn die Datei mit der
+            # jetzigen Fassung eingelesen wurde.
+            _last_modified = meta.get("stand") if isinstance(meta, dict) and not alt else None
+        if alt:
+            # Datei aus einer aelteren Fassung (anders eingelesen): als alt
+            # markieren, damit der Hintergrund sie neu laedt. Sonst bliebe
+            # der Stand bis zum naechsten Wechsel auf dem Server.
+            try:
+                os.utime(CACHE_FILE, (1, 1))
+            except OSError:
+                pass
         return True
     except Exception:
         return False

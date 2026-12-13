@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.40] — 13.12.2026
+
+### Programm (EPG)
+- „Jetzt“ und „Danach“ richten sich immer nach der aktuellen Uhrzeit. Bleibt die Senderliste länger offen, wechselt die Anzeige von selbst, sobald eine Sendung zu Ende ist.
+- Für manche Sender liegen zwei Zeitpläne vor. Es gilt jetzt der eine, der mit dem laufenden Programm übereinstimmt. Dadurch passen Titel und Zeiten wieder zur Uhr.
+
 ## [0.5.39] — 13.12.2026
 
 ### Programm (EPG)
