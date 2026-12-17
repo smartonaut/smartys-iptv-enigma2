@@ -30,7 +30,7 @@ class VodListScreen(Screen):
         bg = theme._images_dir()
         self._header = header_text or _("Filme")
         self._subtitle = subtitle_text or _("Video-on-Demand")
-        self.skin = (
+        self.skin = theme.mit_logo((
             '<screen name="SmartysVodList" position="0,0" size="%d,%d" '
             'backgroundColor="%s" flags="wfNoBorder">'
             '<ePixmap pixmap="%s/background.png" position="0,0" size="%d,%d" '
@@ -80,7 +80,7 @@ class VodListScreen(Screen):
                 theme.scale(48), theme.scale_y(600), theme.scale(1184),
                 theme.scale_y(30), theme.font(15), theme.MUTED,
             )
-        )
+        ))
         Screen.__init__(self, session)
         self.session = session
         self.cfg = cfg

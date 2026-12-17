@@ -56,7 +56,7 @@ class SeriesDetailScreen(Screen):
 
         w, h = theme.osd_size()
         bg = theme._images_dir()
-        self.skin = (
+        self.skin = theme.mit_logo((
             '<screen name="SmartysSeriesDetail" position="0,0" size="%d,%d" '
             'backgroundColor="%s" flags="wfNoBorder">'
             '<ePixmap pixmap="%s/background.png" position="0,0" size="%d,%d" '
@@ -98,7 +98,7 @@ class SeriesDetailScreen(Screen):
                 theme.scale(340), theme.scale_y(620), theme.scale(880),
                 theme.scale_y(30), theme.font(16), theme.GOLD,
             )
-        )
+        ))
         Screen.__init__(self, session)
         self.session = session
         # Trailer-Umfrage anhalten, sobald der Bildschirm geschlossen wird.

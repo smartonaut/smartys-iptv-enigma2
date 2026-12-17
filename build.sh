@@ -28,6 +28,9 @@ cp -r plugin/. "$PLUGIN_DIR/"
 # Die Uebersetzungen liegen in locale/ (lesbar als .po, geladen als .mo).
 find "$PLUGIN_DIR" -name '*.pyc' -delete
 find "$PLUGIN_DIR" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
+# Sicherungen (*.bak.*) und Editor-Reste gehoeren nicht ins Paket: sonst
+# liegen die alten Fassungen mit im Plugin-Ordner der Box.
+find "$PLUGIN_DIR" \( -name '*.bak.*' -o -name '*.bak-*' -o -name '*~' \) -delete
 
 (cd "$BUILD" && tar czf data.tar.gz usr)
 

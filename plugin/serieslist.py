@@ -71,7 +71,7 @@ class SeriesListScreen(Screen):
         bg = theme._images_dir()
         self._header = header_text or _("Serien")
         self._subtitle = subtitle_text or "Staffeln & Episoden"
-        self.skin = (
+        self.skin = theme.mit_logo((
             '<screen name="SmartysSeriesList" position="0,0" size="%d,%d" '
             'backgroundColor="%s" flags="wfNoBorder">'
             '<ePixmap pixmap="%s/background.png" position="0,0" size="%d,%d" '
@@ -115,7 +115,7 @@ class SeriesListScreen(Screen):
                 theme.scale(48), theme.scale_y(600), theme.scale(1184),
                 theme.scale_y(30), theme.font(15), theme.MUTED,
             )
-        )
+        ))
         Screen.__init__(self, session)
         self.session = session
         self.cfg = cfg
@@ -235,7 +235,7 @@ class EpisodeListScreen(Screen):
         self._series_id = series_id
         self._name = name
         self.api = api
-        self.skin = (
+        self.skin = theme.mit_logo((
             '<screen name="SmartysEpisodes" position="0,0" size="%d,%d" '
             'backgroundColor="%s" flags="wfNoBorder">'
             '<ePixmap pixmap="%s/background.png" position="0,0" size="%d,%d" '
@@ -270,7 +270,7 @@ class EpisodeListScreen(Screen):
                 theme.scale(48), theme.scale_y(620), theme.scale(1184),
                 theme.scale_y(30), theme.font(15), theme.MUTED,
             )
-        )
+        ))
         Screen.__init__(self, session)
         self.session = session
         self["header"] = Label(_(name))

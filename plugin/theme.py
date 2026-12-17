@@ -42,6 +42,13 @@ LIST_H = 432
 KARTE_Y = 146
 VORSCHAU = (808, 2, 422, 237)
 
+# Smartys-Logo im Kopf jeder Bildschirmseite: Kantenlaenge und Abstand zum
+# rechten Rand in Referenz-Einheiten. Es steht oben rechts und bleibt
+# ausserhalb des Videobilds (das Vorschaufenster beginnt erst bei KARTE_Y).
+LOGO_B = 64
+LOGO_Y = 34
+LOGO_RAND = 46
+
 
 def liste_geometrie(preview):
     """(list_x, list_w, karte_w, karte_y) der Senderliste."""
@@ -115,6 +122,33 @@ def _images_dir():
     """Absoluter Pfad zum images-Verzeichnis (neben den Plugin-Modulen)."""
     import os
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
+
+
+def logo_x():
+    """Linke Kante des Logos oben rechts in Referenz-Einheiten."""
+    return REF_W - LOGO_RAND - LOGO_B
+
+
+def logo_xml(z=2):
+    """Das Smartys-Logo oben rechts als fertiges ePixmap-Stueck (Skin-XML)."""
+    return (
+        f'<ePixmap pixmap="{_images_dir()}/logo.png" '
+        f'position="{scale(logo_x())},{scale_y(LOGO_Y)}" '
+        f'size="{scale(LOGO_B)},{scale_y(LOGO_B)}" '
+        f'alphatest="blend" transparent="1" zPosition="{z}" />'
+    )
+
+
+def mit_logo(skin):
+    """Haengt das Logo oben rechts in einen selbst zusammengestellten Skin.
+
+    Fuer Bildschirme, die ihr XML als eigenen Text bauen (Filme, Serien,
+    Suche): sie bekommen dasselbe Logo wie alle uebrigen Bildschirme, ohne
+    dass ihre Formatangaben angepasst werden muessen.
+    """
+    if not skin or "</screen>" not in skin:
+        return skin
+    return skin.replace("</screen>", logo_xml() + "</screen>", 1)
 
 
 def _flaeche(x, y, w, h, farbe, z=1):
@@ -213,15 +247,10 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
     # Goldkante am linken Bildrand — Markenzeichen, gibt dem Bild Halt
     teile.append(_flaeche(0, 0, 5, 720, GOLD, z=2))
 
-    # Kopfbereich
+    # Kopfbereich: Logo oben rechts (ausserhalb des Videobilds), Titel links.
     if logo:
-        teile.append(
-            f'<ePixmap pixmap="{_images_dir()}/logo.png" position="{scale(46)},{scale_y(34)}" '
-            f'size="{scale(64)},{scale_y(64)}" alphatest="blend" transparent="1" zPosition="2" />'
-        )
-        titel_x = 126
-    else:
-        titel_x = 48
+        teile.append(logo_xml())
+    titel_x = 48
     teile.append(_text(titel_x, 28, 520, 44, "Smartys IPTV", 30, GOLD))
     teile.append(_widget("header", titel_x, 74, 1100, 30, 20, TEXT))
     teile.append(_widget("subtitle", titel_x, 102, 1100, 22, 14, MUTED))
@@ -247,8 +276,10 @@ def build_skin(name, logo=True, list_h=None, extra_widgets="", preview=False,
             f'size="{scale(VORSCHAU[2])},{scale_y(VORSCHAU[3])}" '
             f'backgroundColor="#ff000000" zPosition="5" />'
         )
-        # Uhrzeit oben rechts, über dem Vorschaufenster und so breit wie dieses.
-        teile.append(_widget("uhr", 808, 28, 422, 44, 32, TEXT, halign="right"))
+        # Uhrzeit oben rechts, aber links neben dem Logo: das Logo steht seit
+        # 0.5.45 oben rechts, deshalb endet die Uhr 16 Einheiten davor.
+        teile.append(_widget("uhr", 808, 28, logo_x() - 16 - 808, 44, 32, TEXT,
+                             halign="right"))
 
     # Liste
     # liste=False: ein Bildschirm ohne Liste (zum Beispiel die Paarung) bekommt

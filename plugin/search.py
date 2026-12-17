@@ -48,7 +48,7 @@ class SearchScreen(Screen):
         self._bg_live = []
         self._bg_fehler = None
 
-        self.skin = (
+        self.skin = theme.mit_logo((
             '<screen name="SmartysSearch" position="0,0" size="%d,%d" '
             'backgroundColor="%s" flags="wfNoBorder">'
             '<ePixmap pixmap="%s/background.png" position="0,0" size="%d,%d" '
@@ -117,7 +117,7 @@ class SearchScreen(Screen):
                     (None, "OK", _("Öffnen")),
                     (None, "EXIT", _("Zurück")),
                 ]),
-            ))
+            )))
 
         Screen.__init__(self, session)
         self.session = session

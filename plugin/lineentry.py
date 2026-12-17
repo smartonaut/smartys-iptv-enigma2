@@ -80,7 +80,7 @@ def _skin(name, footer, qr=False, qr_rechts=False, config_h=None):
     else:
         qr_widget = ""
         config_w = 1184
-    return ("""
+    return theme.mit_logo(("""
         <screen name="%s" position="0,0" size="%d,%d" backgroundColor="%s" flags="wfNoBorder">
             <ePixmap pixmap="%s/images/background.png" position="0,0" size="%d,%d" alphatest="off" zPosition="-1" />
             <eLabel text="Smartys IPTV" position="%d,%d" size="%d,%d" font="Regular;%d" foregroundColor="%s" backgroundColor="%s" halign="left" valign="center" transparent="1" zPosition="2" />
@@ -113,7 +113,7 @@ def _skin(name, footer, qr=False, qr_rechts=False, config_h=None):
         footer,
         theme.scale(48), theme.scale_y(theme.FUSS_Y - 4), theme.scale(1184), theme.scale_y(30),
         theme.font(15), theme.MUTED, theme.BG,
-    ))
+    )))
 
 
 class UnlockScreen(ConfigListScreen, Screen):

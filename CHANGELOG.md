@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.45] — 17.12.2026
+
+### Logo
+- Das Smartys-Logo steht jetzt oben rechts auf jeder Bildschirmseite — bisher stand es oben links neben dem Titel.
+- Der Titel beginnt dadurch wieder am linken Rand; die Uhr in der Senderliste rückt ein Stück nach links, damit sie dem Logo nicht in die Quere kommt.
+- Das Logo sitzt ausschließlich in der Bedienoberfläche. Im Videobild (Wiedergabe) erscheint es nicht.
+- Auch die Bildschirme, die ihr Layout selbst zusammenstellen (Filme, Filme-Detail, Serien, Staffeln, Folgen, Suche, Line-Eingabe, Entsperren), tragen das Logo jetzt oben rechts.
+
 ## [0.5.44] — 13.12.2026
 
 Erste veröffentlichte Fassung seit 0.5.40. Sie enthält alle Änderungen der

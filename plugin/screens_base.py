@@ -97,7 +97,7 @@ class BaseListScreen(Screen):
             k = self["header"].instance
             if k is not None:
                 p, g = k.position(), k.size()
-                kopf = "%d,%d %dx%d (angefragt %d,%d)" % (p.x(), p.y(), g.width(), g.height(), theme.scale(126), theme.scale_y(40))
+                kopf = "%d,%d %dx%d (angefragt %d,%d)" % (p.x(), p.y(), g.width(), g.height(), theme.scale(48), theme.scale_y(40))
         except Exception:
             pass
         try:

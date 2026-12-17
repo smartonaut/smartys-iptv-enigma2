@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 *.ipk
 *.bak-*
+*.bak.*
 
 # Der Feed-Bau bleibt ausserhalb des oeffentlichen Repos: der Feed ist ein
 # interner Kanal und seine Adresse soll nirgends oeffentlich auftauchen.
