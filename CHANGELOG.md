@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.46] — 28.12.2026
+
+### Serien und Filme (Absturz behoben)
+- Mit eingeschalteten „Sendern des Empfängers“ endete der Klick auf eine Serien-Folge in einem Softwarefehler der Box; nach drei solchen Fehlern startet der Receiver von selbst neu. Die Adresse der Folge wird jetzt wieder über die Anbieter-Line aufgelöst, wie bei Sendern ohne eigenen Empfang auch.
+- Dasselbe galt für die Film-Adresse: Filme aus der Line laufen wieder, auch wenn zusätzlich die Sender des Empfängers eingeschaltet sind.
+
 ## [0.5.45] — 17.12.2026
 
 ### Logo

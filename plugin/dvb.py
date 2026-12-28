@@ -331,6 +331,20 @@ class _Konto:
     def stream_url(self, stream_id, ext="ts"):
         return self.quelle.dvb_ref(stream_id)
 
+    def __getattr__(self, name):
+        # Alles, was nur der Anbieter kann (Filme, Serien), holt der eigene
+        # Empfang von der bisherigen Quelle. Fehlt diese Weiterreichung,
+        # endet der Klick auf eine Serien-Folge in einem Attributfehler und
+        # die Box stuerzt ab (`_Konto` hat kein `series_url`).
+        if name.startswith("__"):
+            raise AttributeError(name)
+        quelle = self.__dict__.get("quelle")
+        basis = getattr(quelle, "basis", None)
+        creds = getattr(basis, "creds", None)
+        if creds is not None:
+            return getattr(creds, name)
+        raise AttributeError(name)
+
 
 class Empfaenger:
     """Senderquelle fuer den eigenen Empfang — mit der Schnittstelle einer
